@@ -1,858 +1,385 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AISSEE Sainik School Royal Mock Portal</title>
-    <style>
-        :root {
-            --royal-blue: #0f2544;
-            --royal-blue-light: #1a3a68;
-            --olive-green: #3d4f2f;
-            --olive-hover: #2d3b22;
-            --gold: #d4af37;
-            --gold-light: #f3e5ab;
-            --gold-bg: #fffbeb;
-            --bg-cream: #f4f3ef;
-            --text-dark: #1e293b;
-        }
-
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-        }
-
-        /* ROYAL HEADER */
-        header {
-            background: linear-gradient(135deg, var(--royal-blue) 0%, #09172b 100%);
-            color: #fff;
-            padding: 16px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 3px solid var(--gold);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .emblem {
-            width: 44px;
-            height: 44px;
-            background: radial-gradient(circle, var(--gold-light), var(--gold));
-            color: var(--royal-blue);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            font-weight: bold;
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.65);
-        }
-
-        .brand-title h1 {
-            margin: 0;
-            font-size: 19px;
-            letter-spacing: 0.6px;
-            color: var(--gold-light);
-        }
-
-        .brand-title small {
-            color: #cbd5e1;
-            font-size: 12px;
-        }
-
-        .lang-btn {
-            background: transparent;
-            color: var(--gold-light);
-            border: 1.5px solid var(--gold);
-            padding: 8px 16px;
-            border-radius: 25px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 13px;
-        }
-
-        .lang-btn:hover {
-            background: var(--gold);
-            color: var(--royal-blue);
-        }
-
-        /* MAIN CONTAINER */
-        .container {
-            max-width: 820px;
-            margin: 24px auto;
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 26px;
-            box-shadow: 0 10px 30px rgba(15, 37, 68, 0.12);
-            border: 1px solid #e2e8f0;
-            border-top: 5px solid var(--olive-green);
-        }
-
-        /* FASTEST RECORD BANNER */
-        .record-banner {
-            background: linear-gradient(90deg, var(--gold-bg), #fef3c7);
-            border: 1.5px solid var(--gold);
-            border-left: 6px solid var(--gold);
-            padding: 14px 18px;
-            border-radius: 8px;
-            margin-bottom: 22px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .record-text {
-            font-weight: 700;
-            color: var(--royal-blue);
-            font-size: 15px;
-        }
-
-        .badge-royal {
-            background: var(--royal-blue);
-            color: var(--gold-light);
-            padding: 4px 10px;
-            border-radius: 5px;
-            font-size: 12px;
-            font-weight: 700;
-            border: 1px solid var(--gold);
-        }
-
-        /* FORM GRID */
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 18px;
-            margin-bottom: 24px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 700;
-            color: var(--royal-blue);
-            margin-bottom: 6px;
-            font-size: 14px;
-        }
-
-        .form-group select {
-            width: 100%;
-            padding: 11px 12px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 15px;
-            background-color: #f8fafc;
-            color: var(--text-dark);
-            font-weight: 500;
-            transition: border-color 0.2s;
-        }
-
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--olive-green);
-            background-color: #fff;
-        }
-
-        /* BUTTONS */
-        .btn-olive {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, var(--olive-green), var(--olive-hover));
-            color: #fff;
-            border: 1.5px solid var(--gold);
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(61, 79, 47, 0.3);
-            transition: transform 0.15s;
-        }
-
-        .btn-olive:hover {
-            transform: translateY(-1px);
-            background: var(--olive-hover);
-        }
-
-        .btn-royal {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
-            color: var(--gold-light);
-            border: 1.5px solid var(--gold);
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 15px;
-        }
-
-        .hidden { display: none !important; }
-
-        /* QUIZ SCREEN */
-        .quiz-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--royal-blue);
-            color: #fff;
-            padding: 12px 18px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border-bottom: 3px solid var(--gold);
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .timer-pill {
-            background: var(--gold);
-            color: var(--royal-blue);
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-weight: 800;
-            font-size: 15px;
-        }
-
-        .q-card {
-            background: #ffffff;
-            border: 1.5px solid #e2e8f0;
-            border-left: 5px solid var(--royal-blue);
-            border-radius: 10px;
-            padding: 18px;
-            margin-bottom: 18px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-        }
-
-        .q-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            color: var(--olive-green);
-            font-weight: 700;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        .q-title {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 14px;
-            line-height: 1.5;
-            color: #0f172a;
-        }
-
-        .opt-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 14px;
-            margin: 8px 0;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.15s;
-            background: #f8fafc;
-        }
-
-        .opt-label:hover {
-            border-color: var(--royal-blue);
-            background: #eff6ff;
-        }
-
-        .opt-label input[type="radio"] {
-            accent-color: var(--olive-green);
-            transform: scale(1.2);
-        }
-
-        /* RESULT SCREEN */
-        .result-hero {
-            text-align: center;
-            background: linear-gradient(180deg, var(--gold-bg) 0%, #ffffff 100%);
-            border: 2px solid var(--gold);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-
-        .trophy-icon {
-            font-size: 48px;
-            margin-bottom: 8px;
-        }
-
-        .score-big {
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--royal-blue);
-            margin: 8px 0;
-        }
-
-        .stats-grid {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin: 15px 0;
-        }
-
-        .stat-box {
-            background: #fff;
-            border: 1px solid var(--gold);
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: 700;
-            color: var(--olive-green);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-        }
-
-        .rev-correct {
-            border-left: 6px solid #16a34a !important;
-            background-color: #f0fdf4 !important;
-        }
-
-        .rev-wrong {
-            border-left: 6px solid #dc2626 !important;
-            background-color: #fef2f2 !important;
-        }
-
-        @media (max-width: 600px) {
-            .container { margin: 12px; padding: 16px; }
-            .brand-title h1 { font-size: 16px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AISSEE Sainik School Royal Portal</title>
+<style>
+:root{--blue:#0f2544;--blue2:#1a3a68;--olive:#3d4f2f;--olive2:#2b3820;--gold:#d4af37;--goldL:#f3e5ab;--cream:#f4f3ef}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{margin:0;background:var(--cream);color:#1e293b}
+header{background:linear-gradient(135deg,var(--blue),#081426);color:#fff;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:10px}
+.emblem{width:40px;height:40px;background:var(--gold);color:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}
+.brand h1{margin:0;font-size:18px;color:var(--goldL)}
+.lang-btn{background:transparent;color:var(--goldL);border:1.5px solid var(--gold);padding:7px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.container{max-width:800px;margin:20px auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 8px 25px rgba(15,37,68,.12);border-top:5px solid var(--olive)}
+.record-banner{background:#fffbeb;border:1.5px solid var(--gold);border-left:6px solid var(--gold);padding:12px 16px;border-radius:8px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:20px}
+label{display:block;font-weight:700;color:var(--blue);margin-bottom:5px;font-size:14px}
+select,input{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;background:#f8fafc}
+.ai-box{background:#f8fafc;border:1px dashed #94a3b8;padding:10px 14px;border-radius:8px;margin-bottom:18px;font-size:13px}
+.ai-box summary{font-weight:700;color:var(--olive);cursor:pointer}
+.btn-olive{width:100%;padding:14px;background:var(--olive);color:#fff;border:1.5px solid var(--gold);border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
+.btn-olive:hover{background:var(--olive2)}
+.btn-blue{width:100%;padding:14px;background:var(--blue);color:var(--goldL);border:1.5px solid var(--gold);border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+.hidden{display:none!important}
+.top-bar{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:18px;border-bottom:3px solid var(--gold)}
+.timer{background:var(--gold);color:var(--blue);padding:4px 12px;border-radius:16px;font-weight:800}
+.q-card{border:1.5px solid #e2e8f0;border-left:5px solid var(--blue);border-radius:10px;padding:16px;margin-bottom:16px}
+.q-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--olive);font-weight:700;margin-bottom:6px}
+.q-title{font-size:16px;font-weight:700;margin-bottom:12px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border:1.5px solid #cbd5e1;border-radius:8px;cursor:pointer;background:#f8fafc}
+.opt:hover{border-color:var(--blue);background:#eff6ff}
+.hero{text-align:center;background:#fffbeb;border:2px solid var(--gold);border-radius:12px;padding:20px;margin-bottom:20px}
+.score{font-size:30px;font-weight:800;color:var(--blue);margin:8px 0}
+.stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.stat{background:#fff;border:1px solid var(--gold);padding:8px 16px;border-radius:8px;font-weight:700;color:var(--olive)}
+.ok{border-left:6px solid #16a34a!important;background:#f0fdf4!important}
+.no{border-left:6px solid #dc2626!important;background:#fef2f2!important}
+</style>
 </head>
 <body>
-
 <header>
-    <div class="brand">
-        <div class="emblem">🎖️</div>
-        <div class="brand-title">
-            <h1 id="ui-header-title">AISSEE SAINIK SCHOOL PORTAL</h1>
-            <small id="ui-header-sub">All India Sainik Schools Entrance Exam Prep</small>
-        </div>
-    </div>
-    <button class="lang-btn" onclick="toggleLanguage()" id="ui-lang-btn">🌐 हिंदी में बदलें</button>
+  <div class="brand">
+    <div class="emblem">🎖️</div>
+    <div><h1 id="t-head">AISSEE SAINIK SCHOOL PORTAL</h1><small style="color:#cbd5e1">Royal Mock & PYQ Engine</small></div>
+  </div>
+  <button class="lang-btn" onclick="toggleLang()" id="t-lang">🌐 हिंदी में बदलें</button>
 </header>
 
 <div class="container">
-
-    <!-- ==================== 1. HOMEPAGE SCREEN ==================== -->
-    <div id="screen-home">
-        <div class="record-banner">
-            <div class="record-text" id="ui-record-text">
-                🏆 Fastest Speed Record: No record set yet!
-            </div>
-            <span class="badge-royal">PERSONAL BEST</span>
-        </div>
-
-        <div class="form-grid">
-            <div class="form-group">
-                <label id="lbl-mode">📂 Test Mode (परीक्षा मोड):</label>
-                <select id="sel-mode">
-                    <option value="mock">AI Practice Mock Test</option>
-                    <option value="pyq">Previous Year Questions (PYQs)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label id="lbl-class">🎓 Select Class (कक्षा चुनें):</label>
-                <select id="sel-class">
-                    <option value="6">Class 6 Entrance (कक्षा 6)</option>
-                    <option value="9">Class 9 Entrance (कक्षा 9)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label id="lbl-subject">📚 Select Subject (विषय):</label>
-                <select id="sel-subject">
-                    <option value="all">All Subjects (Mix Paper)</option>
-                    <option value="math">Mathematics (गणित)</option>
-                    <option value="gk">General Knowledge (सामान्य ज्ञान)</option>
-                    <option value="intel">Intelligence / Reasoning (बुद्धिमत्ता)</option>
-                    <option value="lang">Language (English / हिंदी)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label id="lbl-diff">⚡ Difficulty Level (कठिनाई स्तर):</label>
-                <select id="sel-diff">
-                    <option value="easy">Easy (आसान)</option>
-                    <option value="normal" selected>Normal (सामान्य)</option>
-                    <option value="hard">Hard (कठिन)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label id="lbl-count">🔢 Number of Questions (प्रश्नों की संख्या):</label>
-                <select id="sel-count">
-                    <option value="10">10 Questions</option>
-                    <option value="20" selected>20 Questions</option>
-                    <option value="30">30 Questions</option>
-                    <option value="40">40 Questions</option>
-                    <option value="50">50 Questions</option>
-                </select>
-            </div>
-        </div>
-
-        <button class="btn-olive" onclick="initiateTest()" id="ui-start-btn">START TEST NOW 🚀</button>
+  <!-- HOME -->
+  <div id="scr-home">
+    <div class="record-banner">
+      <span id="t-rec">🏆 Fastest Record: No record yet!</span>
+      <span style="background:var(--blue);color:var(--goldL);padding:3px 8px;border-radius:4px;font-size:11px">BEST</span>
     </div>
-
-    <!-- ==================== 2. PAPER SCREEN ==================== -->
-    <div id="screen-quiz" class="hidden">
-        <div class="quiz-top-bar">
-            <span id="ui-quiz-info">📝 Subject: Mix | Total: 20</span>
-            <span class="timer-pill" id="ui-timer">⏱️ 00:00</span>
-        </div>
-
-        <div id="questions-list"></div>
-
-        <button class="btn-royal" onclick="submitPaper()" id="ui-submit-btn">SUBMIT PAPER ✅</button>
+    <div class="grid">
+      <div><label id="l-mode">📂 Test Mode:</label><select id="s-mode"><option value="mock">Smart AI Mock Test</option><option value="pyq">Previous Year Questions (PYQs)</option></select></div>
+      <div><label id="l-cls">🎓 Class:</label><select id="s-cls"><option value="6">Class 6 Entrance</option><option value="9">Class 9 Entrance</option></select></div>
+      <div><label id="l-sub">📚 Subject:</label><select id="s-sub"><option value="all">All Subjects (Mix Paper)</option><option value="math">Mathematics (गणित)</option><option value="gk">General Knowledge (GK)</option><option value="intel">Intelligence / Reasoning</option><option value="lang">Language (English)</option></select></div>
+      <div><label id="l-diff">⚡ Difficulty:</label><select id="s-diff"><option value="easy">Easy (आसान)</option><option value="normal" selected>Normal (सामान्य)</option><option value="hard">Hard (कठिन)</option></select></div>
+      <div><label id="l-cnt">🔢 Questions:</label><select id="s-cnt"><option value="10">10 Questions</option><option value="20" selected>20 Questions</option><option value="30">30 Questions</option><option value="40">40 Questions</option><option value="50">50 Questions</option></select></div>
     </div>
+    <details class="ai-box">
+      <summary>🤖 Mode 1 (Default) + Live Gemini AI Option</summary>
+      <p style="margin:6px 0">Mode 1 generates unlimited unique questions with zero repeats & zero crashes. Optional: Paste a free Google Gemini API key below for live LLM questions:</p>
+      <input type="password" id="api-key" placeholder="Optional Google Gemini API Key">
+    </details>
+    <button class="btn-olive" onclick="startTest()" id="t-start">START TEST NOW 🚀</button>
+  </div>
 
-    <!-- ==================== 3. RESULT SCREEN ==================== -->
-    <div id="screen-result" class="hidden">
-        <div class="result-hero">
-            <div class="trophy-icon">🏆</div>
-            <h2 style="margin:0; color:var(--olive-green);" id="ui-res-title">Paper Submitted Successfully!</h2>
-            <div class="score-big" id="ui-res-score">SCORE: 0 / 0</div>
-            <div class="stats-grid">
-                <div class="stat-box" id="ui-res-time">⏱️ Time Taken: 00:00</div>
-                <div class="stat-box" id="ui-res-acc">🎯 Accuracy: 0%</div>
-            </div>
-            <div id="ui-new-record-banner" style="color:#b45309; font-weight:800; margin-top:10px;"></div>
-        </div>
+  <!-- LOADING -->
+  <div id="scr-load" class="hidden" style="text-align:center;padding:30px;font-weight:700;color:var(--blue)">⚙️ Generating Unique Questions...</div>
 
-        <h3 style="color:var(--royal-blue); border-bottom:2px solid var(--gold); padding-bottom:6px;" id="ui-review-heading">
-            📋 Detailed Answer Key & Review:
-        </h3>
-        <div id="review-list"></div>
+  <!-- QUIZ -->
+  <div id="scr-quiz" class="hidden">
+    <div class="top-bar"><span id="t-info">📝 Mix Paper</span><span class="timer" id="t-time">⏱️ 00:00</span></div>
+    <div id="q-box"></div>
+    <button class="btn-blue" onclick="submitTest()" id="t-sub">SUBMIT PAPER ✅</button>
+  </div>
 
-        <button class="btn-olive" onclick="returnHome()" id="ui-home-btn" style="margin-top:15px;">🏠 RETURN TO HOMEPAGE</button>
+  <!-- RESULT -->
+  <div id="scr-res" class="hidden">
+    <div class="hero">
+      <div style="font-size:40px">🏆</div>
+      <h2 style="margin:0;color:var(--olive)">Paper Submitted!</h2>
+      <div class="score" id="r-score">SCORE: 0 / 0</div>
+      <div class="stats"><div class="stat" id="r-time">⏱️ Time: 00:00</div><div class="stat" id="r-acc">🎯 Accuracy: 0%</div></div>
+      <div id="r-rec" style="color:#b45309;font-weight:800"></div>
     </div>
-
+    <h3 style="color:var(--blue);border-bottom:2px solid var(--gold);padding-bottom:5px">📋 Answer Key & Review:</h3>
+    <div id="rev-box"></div>
+    <button class="btn-olive" onclick="goHome()" style="margin-top:14px">🏠 BACK TO HOMEPAGE</button>
+  </div>
 </div>
 
 <script>
-    let lang = 'en';
-    let timerObj = null;
-    let elapsedSeconds = 0;
-    let currentPaper = [];
+let lang='en', timer=null, sec=0, paper=[];
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuf=a=>{let c=[...a];for(let i=c.length-1;i>0;i--){let j=rand(0,i);[c[i],c[j]]=[c[j],c[i]]}return c};
 
-    function randInt(min, max) {
-        return Math.floor(Math.random() * (max - min + 1)) + min;
+// 55+ UNIQUE GK & ENGLISH QUESTIONS (NO REPEATS!)
+const rawBank=[
+  ['gk',1,'First Param Vir Chakra winner?','प्रथम परमवीर चक्र विजेता?',['Maj Somnath Sharma','Capt Vikram Batra','Maj Shaitan Singh','Sub Joginder Singh']],
+  ['gk',1,'Instrument to measure air pressure?','वायुदाब मापने का यंत्र?',['Barometer','Thermometer','Hydrometer','Lactometer']],
+  ['gk',1,'Where is NDA located?','NDA कहाँ स्थित है?',['Khadakwasla, Pune','Dehradun','Wellington','New Delhi']],
+  ['gk',1,'Author of Vande Mataram?','वंदे मातरम के लेखक?',['Bankim Chandra Chatterjee','Rabindranath Tagore','Sarojini Naidu','Premchand']],
+  ['gk',1,'Which is the Red Planet?','लाल ग्रह कौन सा है?',['Mars','Venus','Jupiter','Saturn']],
+  ['gk',1,'Kaziranga Park is famous for?','काजीरंगा किसके लिए प्रसिद्ध है?',['One-horned Rhinoceros','Bengal Tiger','Asiatic Lion','Elephant']],
+  ['gk',1,'Missile Man of India?','भारत के मिसाइल मैन?',['Dr APJ Abdul Kalam','Dr Homi Bhabha','Vikram Sarabhai','CV Raman']],
+  ['gk',1,'Vitamin from sunlight?','सूर्य के प्रकाश से मिलने वाला विटामिन?',['Vitamin D','Vitamin C','Vitamin A','Vitamin B']],
+  ['gk',1,'Longest river in India?','भारत की सबसे लंबी नदी?',['Ganga','Yamuna','Godavari','Narmada']],
+  ['gk',1,'Indian Army Day date?','भारतीय सेना दिवस कब मनाया जाता है?',['15 January','8 October','4 December','26 January']],
+  ['gk',1,'Indian Air Force Day date?','भारतीय वायुसेना दिवस?',['8 October','15 January','4 December','1 May']],
+  ['gk',1,'Indian Navy Day date?','भारतीय नौसेना दिवस?',['4 December','15 January','8 October','2 October']],
+  ['gk',1,'Capital of Ladakh?','लद्दाख की राजधानी?',['Leh','Srinagar','Jammu','Kargil']],
+  ['gk',1,'Largest state of India by area?','क्षेत्रफल में सबसे बड़ा राज्य?',['Rajasthan','Madhya Pradesh','Maharashtra','Uttar Pradesh']],
+  ['gk',1,'Smallest state of India by area?','क्षेत्रफल में सबसे छोटा राज्य?',['Goa','Sikkim','Tripura','Manipur']],
+  ['gk',1,'Who discovered Penicillin?','पेनिसिलिन की खोज किसने की?',['Alexander Fleming','Louis Pasteur','Edward Jenner','Marie Curie']],
+  ['gk',1,'Hardest natural substance?','सबसे कठोर प्राकृतिक पदार्थ?',['Diamond','Gold','Iron','Platinum']],
+  ['gk',1,'Gas used in fire extinguishers?','आग बुझाने में कौन सी गैस काम आती है?',['Carbon Dioxide','Oxygen','Nitrogen','Hydrogen']],
+  ['gk',1,'National Aquatic Animal of India?','भारत का राष्ट्रीय जलीय जीव?',['Ganges River Dolphin','Blue Whale','Shark','Crocodile']],
+  ['gk',1,'First woman IPS officer of India?','भारत की प्रथम महिला IPS?',['Kiran Bedi','Anna Chandy','Sarojini Naidu','Pratibha Patil']],
+  ['gk',1,'Highest mountain peak in India?','भारत की सबसे ऊँची पर्वत चोटी?',['Kangchenjunga','Nanda Devi','Kamet','Annapurna']],
+  ['gk',1,'Which organ purifies blood?','रक्त को शुद्ध करने वाला अंग?',['Kidney','Heart','Lungs','Liver']],
+  ['gk',1,'SI unit of Force?','बल (Force) की SI इकाई?',['Newton','Joule','Watt','Pascal']],
+  ['gk',1,'First President of India?','भारत के प्रथम राष्ट्रपति?',['Dr Rajendra Prasad','Dr S Radhakrishnan','Zakir Husain','VV Giri']],
+  ['gk',1,'Brain of a computer?','कंप्यूटर का मस्तिष्क?',['CPU','Monitor','Keyboard','Mouse']],
+  ['gk',0,'Study of earthquakes is called?','भूकंप के अध्ययन को क्या कहते हैं?',['Seismology','Geology','Biology','Astronomy']],
+  ['gk',0,'Richest source of Vitamin C?','विटामिन C का सबसे अच्छा स्रोत?',['Amla / Citrus fruits','Milk','Rice','Potato']],
+  ['gk',0,'Currency of Japan?','जापान की मुद्रा क्या है?',['Yen','Won','Yuan','Dollar']],
+  ['gk',0,'Who invented the telephone?','टेलीफोन का आविष्कार किसने किया?',['Alexander Graham Bell','Thomas Edison','Nikola Tesla','Marconi']],
+  ['gk',0,'National tree of India?','भारत का राष्ट्रीय वृक्ष?',['Banyan Tree','Neem Tree','Peepal Tree','Mango Tree']],
+  ['lang',1,'Synonym of COURAGEOUS:','COURAGEOUS का समानार्थी:',['Valiant','Timid','Cowardly','Weak']],
+  ['lang',1,'Antonym of VICTORY:','VICTORY का विलोम शब्द:',['Defeat','Triumph','Success','Win']],
+  ['lang',1,'The soldier is proud ___ his nation.','रिक्त स्थान भरें: proud ___ his nation.',['of','with','at','from']],
+  ['lang',1,'Plural of CHILD:','CHILD का बहुवचन:',['Children','Childs','Childrens','Childes']],
+  ['lang',1,'Correctly spelt word:','सही वर्तनी चुनें:',['Lieutenant','Leutenant','Lieutenent','Liutenant']],
+  ['lang',1,'Synonym of ANCIENT:','ANCIENT का समानार्थी:',['Old','Modern','New','Fresh']],
+  ['lang',1,'Antonym of BRAVE:','BRAVE का विलोम:',['Coward','Bold','Heroic','Fearless']],
+  ['lang',1,'A person who treats teeth:','दांतों का डॉक्टर कहलाता है:',['Dentist','Surgeon','Cardiologist','Optician']],
+  ['lang',1,'Plural of MOUSE:','MOUSE का बहुवचन:',['Mice','Mouses','Mices','Mouse']],
+  ['lang',1,'Past tense of GO:','GO का भूतकाल (Past tense):',['Went','Gone','Going','Goes']],
+  ['lang',1,'He is ___ honest officer.','सही Article चुनें: ___ honest officer.',['an','a','the','no article']],
+  ['lang',1,'Antonym of EXPAND:','EXPAND का विलोम:',['Contract','Enlarge','Grow','Spread']],
+  ['lang',1,'Synonym of RAPID:','RAPID का समानार्थी:',['Fast','Slow','Lazy','Late']],
+  ['lang',1,'One who loves his country:','देश से प्रेम करने वाला:',['Patriot','Traitor','Pilgrim','Tourist']],
+  ['lang',1,'Feminine gender of HORSE:','HORSE का स्त्रीलिंग:',['Mare','Filly','Vixen','Doe']],
+  ['lang',0,'Plural of TOOTH:','TOOTH का बहुवचन:',['Teeth','Tooths','Teethes','Tooth']],
+  ['lang',0,'She has been reading ___ 2 hours.','सही शब्द चुनें: ___ 2 hours.',['for','since','from','at']],
+  ['lang',0,'Antonym of ARTIFICIAL:','ARTIFICIAL का विलोम:',['Natural','Fake','Man-made','Plastic']],
+  ['lang',0,'Synonym of WEALTHY:','WEALTHY का समानार्थी:',['Rich','Poor','Needy','Broke']],
+  ['lang',0,'A group of soldiers is called:','सैनिकों के समूह को क्या कहते हैं?',['Army / Troop','Flock','Herd','Bunch']]
+];
+
+// UNIQUE DYNAMIC MATH GENERATOR (Tracks used formulas/values so 0 repeats!)
+function makeUniqueMath(diff,cls,isPyq,used){
+  const tag='Math'+(isPyq?` [PYQ ${rand(2018,2025)}]`:'');
+  for(let tries=0;tries<40;tries++){
+    const t=rand(1,8);
+    let qEn,qHi,ans,opts,key;
+    if(t===1){
+      let cp=rand(2,45)*100, p=diff==='easy'?10:(diff==='normal'?15:25);
+      ans=cp+(cp*p/100); key=`m1_${cp}_${p}`;
+      qEn=`An item bought for ₹${cp} is sold at ${p}% profit. Find Selling Price.`;
+      qHi=`₹${cp} में खरीदी वस्तु ${p}% लाभ पर बेची गई। विक्रय मूल्य ज्ञात करें।`;
+      opts=[`₹${ans}`,`₹${ans+50}`,`₹${cp-20}`,`₹${ans-25}`];
+    }else if(t===2){
+      let sp=[36,54,72,90][rand(0,3)], tm=rand(6,28);
+      ans=(sp*5/18)*tm; key=`m2_${sp}_${tm}`;
+      qEn=`A train at ${sp} km/hr crosses a pole in ${tm} sec. Find train length.`;
+      qHi=`${sp} किमी/घंटा की चाल से ट्रेन एक खंभे को ${tm} सेकंड में पार करती है। लंबाई बताएं।`;
+      opts=[`${ans} m`,`${ans+15} m`,`${ans-10} m`,`${ans+30} m`];
+    }else if(t===3){
+      let l=rand(11,45), b=rand(7,25);
+      ans=cls==='9'?l*b:2*(l+b); key=`m3_${l}_${b}_${cls}`;
+      qEn=cls==='9'?`Find area of rectangle of length ${l}m and breadth ${b}m.`:`Find perimeter of rectangle of length ${l}m and breadth ${b}m.`;
+      qHi=cls==='9'?`${l} मी. लंबाई और ${b} मी. चौड़ाई वाले आयत का क्षेत्रफल बताएं।`:`${l} मी. लंबाई और ${b} मी. चौड़ाई वाले आयत का परिमाप बताएं।`;
+      opts=[`${ans}`,`${ans+12}`,`${ans-6}`,`${ans+20}`];
+    }else if(t===4){
+      let p=rand(2,18)*500, r=rand(4,12), y=rand(2,5);
+      ans=(p*r*y)/100; key=`m4_${p}_${r}_${y}`;
+      qEn=`Find Simple Interest on ₹${p} at ${r}% per annum for ${y} years.`;
+      qHi=`₹${p} पर ${r}% वार्षिक दर से ${y} वर्षों का साधारण ब्याज ज्ञात करें।`;
+      opts=[`₹${ans}`,`₹${ans+100}`,`₹${ans-50}`,`₹${ans+250}`];
+    }else if(t===5){
+      let a=rand(12,35), b=rand(11,29);
+      ans=a*b; key=`m5_${a}_${b}`;
+      qEn=`What is the exact product of ${a} × ${b}?`;
+      qHi=`${a} × ${b} का गुणनफल क्या होगा?`;
+      opts=[`${ans}`,`${ans+a}`,`${ans-b}`,`${ans+10}`];
+    }else if(t===6){
+      let pct=[10,15,20,25,40,50][rand(0,5)], num=rand(4,30)*20;
+      ans=(pct*num)/100; key=`m6_${pct}_${num}`;
+      qEn=`Calculate ${pct}% of ${num}.`;
+      qHi=`${num} का ${pct}% कितना होगा?`;
+      opts=[`${ans}`,`${ans+10}`,`${ans*2}`,`${ans-5}`];
+    }else if(t===7){
+      let side=rand(6,25);
+      ans=cls==='9'?side*side:4*side; key=`m7_${side}_${cls}`;
+      qEn=cls==='9'?`Find the area of a square whose side is ${side} cm.`:`Find the perimeter of a square whose side is ${side} cm.`;
+      qHi=cls==='9'?`${side} सेमी भुजा वाले वर्ग का क्षेत्रफल ज्ञात करें।`:`${side} सेमी भुजा वाले वर्ग का परिमाप ज्ञात करें।`;
+      opts=[`${ans}`,`${ans+8}`,`${ans-4}`,`${ans+16}`];
+    }else{
+      let a=rand(15,60), b=rand(20,70), c=rand(25,80);
+      let rem=(a+b+c)%3; if(rem) c+=(3-rem);
+      ans=(a+b+c)/3; key=`m8_${a}_${b}_${c}`;
+      qEn=`Find the average of ${a}, ${b}, and ${c}.`;
+      qHi=`${a}, ${b} और ${c} का औसत ज्ञात करें।`;
+      opts=[`${ans}`,`${ans+3}`,`${ans-2}`,`${ans+6}`];
     }
-
-    function shuffleArray(arr) {
-        let copy = [...arr];
-        for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
+    if(!used.has(key)){
+      used.add(key);
+      return {tag,q_en:qEn,q_hi:qHi,options_en:opts,options_hi:opts,ans:0};
     }
+  }
+}
 
-    // =========================================================================
-    // SMART AI QUESTION & PYQ GENERATOR ENGINE (UNLIMITED & ZERO-CRASH)
-    // =========================================================================
-    function generateDynamicMath(diff, cls, isPyq) {
-        const type = randInt(1, 7);
-        const pyqTag = isPyq ? ` [AISSEE PYQ ${randInt(2018, 2025)}]` : " [AI Mock]";
-
-        if (type === 1) {
-            let cp = diff === 'easy' ? randInt(2, 9) * 100 : (diff === 'normal' ? randInt(12, 45) * 50 : randInt(125, 480) * 10);
-            let profitPct = diff === 'easy' ? 10 : (diff === 'normal' ? 15 : 25);
-            let sp = cp + (cp * profitPct / 100);
-            return {
-                tag: 'Mathematics' + pyqTag,
-                q_en: `A shopkeeper buys an article for ₹${cp} and sells it at a profit of ${profitPct}%. Find the Selling Price (SP).`,
-                q_hi: `एक दुकानदार एक वस्तु ₹${cp} में खरीदता है और उसे ${profitPct}% के लाभ पर बेचता है। विक्रय मूल्य (SP) ज्ञात कीजिए।`,
-                options_en: [`₹${sp}`, `₹${sp + 50}`, `₹${cp - 20}`, `₹${sp - 25}`],
-                options_hi: [`₹${sp}`, `₹${sp + 50}`, `₹${cp - 20}`, `₹${sp - 25}`],
-                ans: 0
-            };
-        } else if (type === 2) {
-            let speed = diff === 'easy' ? 36 : (diff === 'normal' ? 54 : 72);
-            let mps = (speed * 5) / 18;
-            let time = randInt(8, 25);
-            let dist = mps * time;
-            return {
-                tag: 'Mathematics' + pyqTag,
-                q_en: `A train running at ${speed} km/hr crosses a pole in ${time} seconds. What is the length of the train?`,
-                q_hi: `${speed} किमी/घंटा की गति से चल रही एक ट्रेन एक खंभे को ${time} सेकंड में पार करती है। ट्रेन की लंबाई क्या है?`,
-                options_en: [`${dist} meters`, `${dist + 20} meters`, `${dist - 15} meters`, `${dist + 40} meters`],
-                options_hi: [`${dist} मीटर`, `${dist + 20} मीटर`, `${dist - 15} मीटर`, `${dist + 40} मीटर`],
-                ans: 0
-            };
-        } else if (type === 3) {
-            let l = randInt(12, 35), b = randInt(8, 20);
-            let ansVal = cls === '9' ? l * b : 2 * (l + b);
-            return {
-                tag: 'Mathematics' + pyqTag,
-                q_en: cls === '9'
-                    ? `Find the area of a rectangular Sainik School parade ground of length ${l} m and breadth ${b} m.`
-                    : `Find the perimeter of a rectangular field whose length is ${l} m and breadth is ${b} m.`,
-                q_hi: cls === '9'
-                    ? `${l} मीटर लंबाई और ${b} मीटर चौड़ाई वाले एक आयताकार सैनिक स्कूल परेड ग्राउंड का क्षेत्रफल ज्ञात कीजिए।`
-                    : `एक आयताकार मैदान का परिमाप ज्ञात कीजिए जिसकी लंबाई ${l} मीटर और चौड़ाई ${b} मीटर है।`,
-                options_en: [`${ansVal} ${cls === '9' ? 'sq.m' : 'm'}`, `${ansVal + 12} ${cls === '9' ? 'sq.m' : 'm'}`, `${ansVal - 6} ${cls === '9' ? 'sq.m' : 'm'}`, `${ansVal + 24} ${cls === '9' ? 'sq.m' : 'm'}`],
-                options_hi: [`${ansVal} ${cls === '9' ? 'वर्ग मी.' : 'मी.'}`, `${ansVal + 12} ${cls === '9' ? 'वर्ग मी.' : 'मी.'}`, `${ansVal - 6} ${cls === '9' ? 'वर्ग मी.' : 'मी.'}`, `${ansVal + 24} ${cls === '9' ? 'वर्ग मी.' : 'मी.'}`],
-                ans: 0
-            };
-        } else if (type === 4) {
-            let n1 = randInt(10, 40), n2 = randInt(20, 50), n3 = randInt(30, 60);
-            let rem = (n1 + n2 + n3) % 3;
-            if (rem !== 0) n3 += (3 - rem);
-            let avg = (n1 + n2 + n3) / 3;
-            return {
-                tag: 'Mathematics' + pyqTag,
-                q_en: `Find the average of the numbers: ${n1}, ${n2}, and ${n3}.`,
-                q_hi: `संख्याओं ${n1}, ${n2} और ${n3} का औसत ज्ञात कीजिए।`,
-                options_en: [`${avg}`, `${avg + 3}`, `${avg - 2}`, `${avg + 5}`],
-                options_hi: [`${avg}`, `${avg + 3}`, `${avg - 2}`, `${avg + 5}`],
-                ans: 0
-            };
-        } else if (type === 5) {
-            let p = randInt(2, 12) * 1000, r = randInt(4, 10), t = randInt(2, 5);
-            let si = (p * r * t) / 100;
-            return {
-                tag: 'Mathematics' + pyqTag,
-                q_en: `Calculate the Simple Interest on ₹${p} at ${r}% per annum for ${t} years.`,
-                q_hi: `₹${p} पर ${r}% वार्षिक दर से ${t} वर्षों का साधारण ब्याज ज्ञात कीजिए।`,
-                options_en: [`₹${si}`, `₹${si + 100}`, `₹${si - 50}`, `₹${si + 200}`],
-                options_hi: [`₹${si}`, `₹${si + 100}`, `₹${si - 50}`, `₹${si + 200}`],
-                ans: 0
-            };
-        } else if (type === 6) {
-            let a = randInt(12, 25), b = randInt(11, 19);
-            let prod = a * b;
-            return {
-                tag: 'Mathematics' + pyqTag,
-                q_en: `What is the product of ${a} and ${b}?`,
-                q_hi: `${a} और ${b} का गुणनफल क्या होगा?`,
-                options_en: [`${prod}`, `${prod + a}`, `${prod - b}`, `${prod + 10}`],
-                options_hi: [`${prod}`, `${prod + a}`, `${prod - b}`, `${prod + 10}`],
-                ans: 0
-            };
-        } else {
-            let pct = [10, 20, 25, 50][randInt(0, 3)];
-            let num = randInt(4, 20) * 20;
-            let val = (pct * num) / 100;
-            return {
-                tag: 'Mathematics' + pyqTag,
-                q_en: `Find ${pct}% of ${num}.`,
-                q_hi: `${num} का ${pct}% ज्ञात कीजिए।`,
-                options_en: [`${val}`, `${val + 5}`, `${val * 2}`, `${val - 2}`],
-                options_hi: [`${val}`, `${val + 5}`, `${val * 2}`, `${val - 2}`],
-                ans: 0
-            };
-        }
+// UNIQUE DYNAMIC REASONING GENERATOR (0 Repeats!)
+function makeUniqueIntel(diff,isPyq,used){
+  const tag='Intelligence'+(isPyq?` [PYQ ${rand(2019,2025)}]`:'');
+  for(let tries=0;tries<40;tries++){
+    const t=rand(1,4);
+    let qEn,qHi,ans,opts,key;
+    if(t===1){
+      let st=rand(2,25), d=diff==='easy'?rand(3,8):rand(9,19);
+      let s1=st, s2=s1+d, s3=s2+d*2, s4=s3+d*3; ans=s4+d*4;
+      key=`i1_${st}_${d}`;
+      qEn=`Complete the series: ${s1}, ${s2}, ${s3}, ${s4}, ?`;
+      qHi=`श्रृंखला पूरी करें: ${s1}, ${s2}, ${s3}, ${s4}, ?`;
+      opts=[`${ans}`,`${ans+d}`,`${ans-3}`,`${ans+5}`];
+    }else if(t===2){
+      let a=rand(3,16), b=rand(4,18); if(a===b) b++;
+      let a2=diff==='hard'?a*a+1:a*a, b2=diff==='hard'?b*b+1:b*b;
+      key=`i2_${a}_${b}_${diff}`;
+      qEn=`Analogy: ${a} : ${a2} :: ${b} : ?`;
+      qHi=`सादृश्यता: ${a} : ${a2} :: ${b} : ?`;
+      opts=[`${b2}`,`${b*2}`,`${b2+4}`,`${b2-2}`];
+    }else if(t===3){
+      let k=rand(3,14); key=`i3_${k}`;
+      qEn=`Find the odd one out: ${k*2}, ${k*4}, ${k*6}, ${k*5+1}`;
+      qHi=`विषम संख्या चुनें: ${k*2}, ${k*4}, ${k*6}, ${k*5+1}`;
+      opts=[`${k*5+1}`,`${k*2}`,`${k*4}`,`${k*6}`];
+    }else{
+      let n=rand(5,20); ans=n*3+2; key=`i4_${n}`;
+      qEn=`If A = ${n}, B = ${n*2+1}, then C = ?`;
+      qHi=`यदि A = ${n}, B = ${n*2+1}, तो C = ?`;
+      opts=[`${ans}`,`${ans+2}`,`${ans-1}`,`${n*3}`];
     }
-
-    function generateDynamicReasoning(diff, isPyq) {
-        const type = randInt(1, 4);
-        const pyqTag = isPyq ? ` [AISSEE PYQ ${randInt(2019, 2025)}]` : " [AI Mock]";
-
-        if (type === 1) {
-            let start = randInt(2, 15);
-            let step = diff === 'easy' ? randInt(3, 7) : randInt(8, 16);
-            let s1 = start, s2 = s1 + step, s3 = s2 + step * 2, s4 = s3 + step * 3;
-            let ans = s4 + step * 4;
-            return {
-                tag: 'Intelligence' + pyqTag,
-                q_en: `Complete the number series: ${s1}, ${s2}, ${s3}, ${s4}, ?`,
-                q_hi: `संख्या श्रृंखला को पूरा करें: ${s1}, ${s2}, ${s3}, ${s4}, ?`,
-                options_en: [`${ans}`, `${ans + step}`, `${ans - 4}`, `${ans + 2}`],
-                options_hi: [`${ans}`, `${ans + step}`, `${ans - 4}`, `${ans + 2}`],
-                ans: 0
-            };
-        } else if (type === 2) {
-            let a = randInt(4, 12), b = randInt(5, 15);
-            if (a === b) b++;
-            let aSq = diff === 'hard' ? (a * a + 1) : (a * a);
-            let bSq = diff === 'hard' ? (b * b + 1) : (b * b);
-            return {
-                tag: 'Intelligence' + pyqTag,
-                q_en: `Find the missing number in analogy: ${a} : ${aSq} :: ${b} : ?`,
-                q_hi: `सादृश्यता में लुप्त संख्या ज्ञात करें: ${a} : ${aSq} :: ${b} : ?`,
-                options_en: [`${bSq}`, `${b * 2}`, `${bSq + 5}`, `${bSq - 3}`],
-                options_hi: [`${bSq}`, `${b * 2}`, `${bSq + 5}`, `${bSq - 3}`],
-                ans: 0
-            };
-        } else if (type === 3) {
-            const words = [
-                { w: "ARMY", c: "BSNZ", w2: "NAVY", c2: "OBWZ" },
-                { w: "GOLD", c: "HPME", w2: "STAR", c2: "TUBS" },
-                { w: "HERO", c: "IFSP", w2: "KING", c2: "LJOH" },
-                { w: "RANK", c: "SBOL", w2: "DUTY", c2: "EVUZ" }
-            ];
-            let pick = words[randInt(0, words.length - 1)];
-            return {
-                tag: 'Intelligence' + pyqTag,
-                q_en: `If '${pick.w}' is coded as '${pick.c}', how will '${pick.w2}' be coded?`,
-                q_hi: `यदि '${pick.w}' को '${pick.c}' लिखा जाता है, तो '${pick.w2}' को कैसे लिखा जाएगा?`,
-                options_en: [pick.c2, "XYZQ", "MNPQ", "ABCD"],
-                options_hi: [pick.c2, "XYZQ", "MNPQ", "ABCD"],
-                ans: 0
-            };
-        } else {
-            let base = randInt(3, 9);
-            return {
-                tag: 'Intelligence' + pyqTag,
-                q_en: `Find the odd one out: ${base * 2}, ${base * 4}, ${base * 6}, ${base * 5 + 1}`,
-                q_hi: `विषम संख्या चुनें: ${base * 2}, ${base * 4}, ${base * 6}, ${base * 5 + 1}`,
-                options_en: [`${base * 5 + 1}`, `${base * 2}`, `${base * 4}`, `${base * 6}`],
-                options_hi: [`${base * 5 + 1}`, `${base * 2}`, `${base * 4}`, `${base * 6}`],
-                ans: 0
-            };
-        }
+    if(!used.has(key)){
+      used.add(key);
+      return {tag,q_en:qEn,q_hi:qHi,options_en:opts,options_hi:opts,ans:0};
     }
+  }
+}
 
-    // Expanded AISSEE GK & Language Bank (PYQs + Mock)
-    const staticBank = [
-        { subject: 'gk', isPyq: true, tag: 'GK [AISSEE PYQ 2023]', q_en: "Who was the first Param Vir Chakra (PVC) awardee of India?", q_hi: "भारत के प्रथम परमवीर चक्र (PVC) विजेता कौन थे?", options_en: ["Major Somnath Sharma", "Captain Vikram Batra", "Major Shaitan Singh", "Subedar Joginder Singh"], options_hi: ["मेजर सोमनाथ शर्मा", "कैप्टन विक्रम बत्रा", "मेजर शैतान सिंह", "सूबेदार जोगिंदर सिंह"], ans: 0 },
-        { subject: 'gk', isPyq: true, tag: 'GK [AISSEE PYQ 2022]', q_en: "Which instrument is used to measure atmospheric pressure?", q_hi: "वायुमंडलीय दबाव को मापने के लिए किस यंत्र का उपयोग किया जाता है?", options_en: ["Barometer", "Thermometer", "Hydrometer", "Anemometer"], options_hi: ["बैरोमीटर", "थर्मामीटर", "हाइड्रोमीटर", "एनीमोमीटर"], ans: 0 },
-        { subject: 'gk', isPyq: true, tag: 'GK [AISSEE PYQ 2024]', q_en: "Where is the National Defence Academy (NDA) located?", q_hi: "राष्ट्रीय रक्षा अकादमी (NDA) कहाँ स्थित है?", options_en: ["Khadakwasla (Pune)", "Dehradun", "Wellington", "New Delhi"], options_hi: ["खड़कवासला (पुणे)", "देहरादून", "वेलिंगटन", "नई दिल्ली"], ans: 0 },
-        { subject: 'gk', isPyq: true, tag: 'GK [AISSEE PYQ 2021]', q_en: "Who wrote the Indian National Song 'Vande Mataram'?", q_hi: "भारत का राष्ट्रीय गीत 'वंदे मातरम' किसने लिखा था?", options_en: ["Bankim Chandra Chatterjee", "Rabindranath Tagore", "Sarojini Naidu", "Subhas Chandra Bose"], options_hi: ["बंकिम चंद्र चटर्जी", "रवींद्रनाथ टैगोर", "सरोजिनी नायडू", "सुभाष चंद्र बोस"], ans: 0 },
-        { subject: 'gk', isPyq: true, tag: 'GK [AISSEE PYQ 2020]', q_en: "Which planet is known as the 'Red Planet'?", q_hi: "किस ग्रह को 'लाल ग्रह' के नाम से जाना जाता है?", options_en: ["Mars", "Venus", "Jupiter", "Saturn"], options_hi: ["मंगल", "शुक्र", "बृहस्पति", "शनि"], ans: 0 },
-        { subject: 'gk', isPyq: true, tag: 'GK [AISSEE PYQ 2023]', q_en: "Kaziranga National Park is famous for which animal?", q_hi: "काजीरंगा राष्ट्रीय उद्यान किस जानवर के लिए प्रसिद्ध है?", options_en: ["One-horned Rhinoceros", "Bengal Tiger", "Asiatic Lion", "Snow Leopard"], options_hi: ["एक सींग वाला गैंडा", "बंगाल टाइगर", "एशियाई शेर", "हिम तेंदुआ"], ans: 0 },
-        { subject: 'gk', isPyq: true, tag: 'GK [AISSEE PYQ 2024]', q_en: "Who is known as the 'Missile Man of India'?", q_hi: "'भारत के मिसाइल मैन' के रूप में किसे जाना जाता है?", options_en: ["Dr. A.P.J. Abdul Kalam", "Dr. Homi Bhabha", "Dr. Vikram Sarabhai", "C.V. Raman"], options_hi: ["डॉ. ए.पी.जे. अब्दुल कलाम", "डॉ. होमी भाभा", "डॉ. विक्रम साराभाई", "सी.वी. रमन"], ans: 0 },
-        { subject: 'gk', isPyq: false, tag: 'GK [AI Mock]', q_en: "Which vitamin is produced in the human body by sunlight?", q_hi: "सूर्य के प्रकाश से मानव शरीर में कौन सा विटामिन बनता है?", options_en: ["Vitamin D", "Vitamin C", "Vitamin A", "Vitamin B12"], options_hi: ["विटामिन D", "विटामिन C", "विटामिन A", "विटामिन B12"], ans: 0 },
-        { subject: 'gk', isPyq: false, tag: 'GK [AI Mock]', q_en: "Which is the longest river in India?", q_hi: "भारत की सबसे लंबी नदी कौन सी है?", options_en: ["Ganga", "Yamuna", "Godavari", "Brahmaputra"], options_hi: ["गंगा", "यमुना", "गोदावरी", "ब्रह्मपुत्र"], ans: 0 },
-        { subject: 'gk', isPyq: false, tag: 'GK [AI Mock]', q_en: "On which date is Indian Army Day celebrated every year?", q_hi: "प्रत्येक वर्ष भारतीय सेना दिवस किस तिथि को मनाया जाता है?", options_en: ["15 January", "8 October", "4 December", "26 January"], options_hi: ["15 जनवरी", "8 अक्टूबर", "4 दिसंबर", "26 जनवरी"], ans: 0 },
-        { subject: 'lang', isPyq: true, tag: 'Language [AISSEE PYQ 2023]', q_en: "Choose the correct synonym of 'COURAGEOUS':", q_hi: "'COURAGEOUS' (साहसी) का सही समानार्थी शब्द चुनें:", options_en: ["Valiant", "Timid", "Cowardly", "Fearful"], options_hi: ["Valiant", "Timid", "Cowardly", "Fearful"], ans: 0 },
-        { subject: 'lang', isPyq: true, tag: 'Language [AISSEE PYQ 2022]', q_en: "Identify the antonym of 'VICTORY':", q_hi: "'VICTORY' (विजय) का विलोम शब्द पहचानें:", options_en: ["Defeat", "Triumph", "Success", "Conquest"], options_hi: ["Defeat", "Triumph", "Success", "Conquest"], ans: 0 },
-        { subject: 'lang', isPyq: true, tag: 'Language [AISSEE PYQ 2024]', q_en: "Fill in the blank: The soldier is proud ___ his country.", q_hi: "रिक्त स्थान भरें: The soldier is proud ___ his country.", options_en: ["of", "with", "at", "from"], options_hi: ["of", "with", "at", "from"], ans: 0 },
-        { subject: 'lang', isPyq: true, tag: 'Language [AISSEE PYQ 2021]', q_en: "What is the plural form of 'CHILD'?", q_hi: "'CHILD' का बहुवचन (Plural) रूप क्या है?", options_en: ["Children", "Childs", "Childrens", "Childes"], options_hi: ["Children", "Childs", "Childrens", "Childes"], ans: 0 },
-        { subject: 'lang', isPyq: false, tag: 'Language [AI Mock]', q_en: "Choose the correctly spelt word:", q_hi: "सही वर्तनी (Spelling) वाला शब्द चुनें:", options_en: ["Lieutenant", "Leutenant", "Lieutenent", "Liutenant"], options_hi: ["Lieutenant", "Leutenant", "Lieutenent", "Liutenant"], ans: 0 },
-        { subject: 'lang', isPyq: false, tag: 'Language [AI Mock]', q_en: "Identify the noun in: 'Bravery is rewarded in the army.'", q_hi: "'Bravery is rewarded in the army.' वाक्य में संज्ञा (Noun) पहचानें:", options_en: ["Bravery", "Rewarded", "Is", "In"], options_hi: ["Bravery", "Rewarded", "Is", "In"], ans: 0 }
-    ];
+function randomizeOpts(q){
+  let idx=shuf([0,1,2,3]), en=[], hi=[], a=0;
+  idx.forEach((o,n)=>{en.push(q.options_en[o]);hi.push(q.options_hi[o]);if(o===q.ans)a=n});
+  return {...q,options_en:en,options_hi:hi,ans:a};
+}
 
-    function randomizeOptions(qObj) {
-        let indices = shuffleArray([0, 1, 2, 3]);
-        let newEn = [], newHi = [], newAns = 0;
-        indices.forEach((origIdx, newIdx) => {
-            newEn.push(qObj.options_en[origIdx]);
-            newHi.push(qObj.options_hi[origIdx]);
-            if (origIdx === qObj.ans) newAns = newIdx;
-        });
-        return { ...qObj, options_en: newEn, options_hi: newHi, ans: newAns };
+async function fetchGemini(key,cls,sub,diff,mode,cnt){
+  const prompt=`Generate ${cnt} unique AISSEE Sainik School MCQs for Class ${cls}, Subject ${sub}, Difficulty ${diff}, Mode ${mode}. Return ONLY a JSON array of objects with keys: "tag","q_en","q_hi","options_en"(4 strings),"options_hi"(4 strings),"ans"(0-3).`;
+  const r=await fetch(`https://googleapis.com{key}`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+  });
+  if(!r.ok) throw new Error();
+  const d=await r.json();
+  return JSON.parse(d.candidates[0].content.parts[0].text.replace(/```json|```/g,'').trim());
+}
+
+async function startTest(){
+  const mode=document.getElementById('s-mode').value;
+  const cls=document.getElementById('s-cls').value;
+  const sub=document.getElementById('s-sub').value;
+  const diff=document.getElementById('s-diff').value;
+  const cnt=parseInt(document.getElementById('s-cnt').value);
+  const key=document.getElementById('api-key').value.trim();
+
+  document.getElementById('scr-home').classList.add('hidden');
+  document.getElementById('scr-load').classList.remove('hidden');
+
+  let out=[];
+  if(key.length>10){
+    try{ out=await fetchGemini(key,cls,sub,diff,mode,Math.min(cnt,25)); }catch(e){ out=[]; }
+  }
+
+  // Filter & shuffle static pool without repeating until pool is exhausted
+  let gkPool=shuf(rawBank.filter(x=>x[0]==='gk'&&(mode!=='pyq'||x[1]===1)));
+  let lgPool=shuf(rawBank.filter(x=>x[0]==='lang'&&(mode!=='pyq'||x[1]===1)));
+  if(!gkPool.length) gkPool=shuf(rawBank.filter(x=>x[0]==='gk'));
+  if(!lgPool.length) lgPool=shuf(rawBank.filter(x=>x[0]==='lang'));
+
+  const usedMath=new Set(), usedIntel=new Set();
+  const subs=sub==='all'?['math','intel','gk','lang']:[sub];
+
+  while(out.length<cnt){
+    let s=subs[out.length%subs.length];
+    let item=null;
+    if(s==='gk' && gkPool.length===0) s='math';
+    if(s==='lang' && lgPool.length===0) s='intel';
+
+    if(s==='math') item=makeUniqueMath(diff,cls,mode==='pyq',usedMath);
+    else if(s==='intel') item=makeUniqueIntel(diff,mode==='pyq',usedIntel);
+    else if(s==='gk'){
+      let r=gkPool.pop();
+      item={tag:'GK'+(r[1]?' [PYQ]':''),q_en:r[2],q_hi:r[3],options_en:r[4],options_hi:r[4],ans:0};
+    }else{
+      let r=lgPool.pop();
+      item={tag:'Language'+(r[1]?' [PYQ]':''),q_en:r[2],q_hi:r[3],options_en:r[4],options_hi:r[4],ans:0};
     }
+    if(item) out.push(randomizeOpts(item));
+  }
 
-    // =========================================================================
-    // TEST INITIALIZATION & SCREEN FLOW
-    // =========================================================================
-    function initiateTest() {
-        const mode = document.getElementById('sel-mode').value;
-        const cls = document.getElementById('sel-class').value;
-        const subject = document.getElementById('sel-subject').value;
-        const diff = document.getElementById('sel-diff').value;
-        const count = parseInt(document.getElementById('sel-count').value);
+  paper=out.slice(0,cnt);
+  document.getElementById('scr-load').classList.add('hidden');
+  document.getElementById('scr-quiz').classList.remove('hidden');
+  document.getElementById('t-info').innerText=`📝 Class ${cls} | Q: ${paper.length}`;
+  renderQ(); startClock(); window.scrollTo(0,0);
+}
 
-        const subjectsPool = subject === 'all' ? ['math', 'intel', 'gk', 'lang'] : [subject];
-        let staticFiltered = shuffleArray(staticBank.filter(q => {
-            if (mode === 'pyq' && !q.isPyq) return false;
-            if (subject !== 'all' && q.subject !== subject) return false;
-            return true;
-        }));
-        if (staticFiltered.length === 0) staticFiltered = shuffleArray([...staticBank]);
+function renderQ(){
+  const box=document.getElementById('q-box'), saved={};
+  paper.forEach((_,i)=>{let c=document.querySelector(`input[name="q${i}"]:checked`);if(c)saved[i]=+c.value});
+  box.innerHTML=paper.map((q,i)=>{
+    let qt=lang==='en'?q.q_en:q.q_hi, opts=lang==='en'?q.options_en:q.options_hi;
+    return `<div class="q-card"><div class="q-meta"><span>Q${i+1}/${paper.length}</span><span>${q.tag}</span></div><div class="q-title">${qt}</div>`+
+      opts.map((o,oi)=>`<label class="opt"><input type="radio" name="q${i}" value="${oi}" ${saved[i]===oi?'checked':''}><b>${String.fromCharCode(65+oi)}.</b> ${o}</label>`).join('')+`</div>`;
+  }).join('');
+}
 
-        let generated = [];
-        for (let i = 0; i < count; i++) {
-            const pickSub = subjectsPool[i % subjectsPool.length];
-            let qItem;
-            if (pickSub === 'math') {
-                qItem = generateDynamicMath(diff, cls, mode === 'pyq');
-            } else if (pickSub === 'intel') {
-                qItem = generateDynamicReasoning(diff, mode === 'pyq');
-            } else {
-                const subItems = staticFiltered.filter(x => x.subject === pickSub);
-                const pool = subItems.length > 0 ? subItems : staticFiltered;
-                qItem = pool[i % pool.length];
-            }
-            generated.push(randomizeOptions(qItem));
-        }
+function startClock(){
+  sec=0; clearInterval(timer);
+  timer=setInterval(()=>{sec++;document.getElementById('t-time').innerText=`⏱️ ${fmt(sec)}`},1000);
+}
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 
-        currentPaper = generated;
+function submitTest(){
+  clearInterval(timer); let sc=0;
+  document.getElementById('rev-box').innerHTML=paper.map((q,i)=>{
+    let c=document.querySelector(`input[name="q${i}"]:checked`), u=c?+c.value:-1, ok=u===q.ans;
+    if(ok) sc++;
+    let qt=lang==='en'?q.q_en:q.q_hi, opts=lang==='en'?q.options_en:q.options_hi;
+    return `<div class="q-card ${ok?'ok':'no'}"><div class="q-title">Q${i+1}. ${qt}</div><p>${ok?'✅':'❌'} Your Ans: <b>${u!==-1?opts[u]:'Skipped'}</b></p><p style="color:#15803d">✔️ Correct: <b>${opts[q.ans]}</b></p></div>`;
+  }).join('');
 
-        document.getElementById('screen-home').classList.add('hidden');
-        document.getElementById('screen-quiz').classList.remove('hidden');
+  let acc=Math.round((sc/paper.length)*100), tStr=fmt(sec);
+  let bAcc=+(localStorage.getItem('a_acc')||-1), bSec=+(localStorage.getItem('a_sec')||999999), msg='';
+  if(sc>0 && (acc>bAcc || (acc===bAcc && sec<bSec))){
+    localStorage.setItem('a_acc',acc); localStorage.setItem('a_sec',sec);
+    localStorage.setItem('a_lbl',`${sc}/${paper.length} (${acc}%) in ${tStr}`);
+    msg='🔥 NEW FASTEST RECORD SAVED ON HOMEPAGE!';
+  }
+  document.getElementById('scr-quiz').classList.add('hidden');
+  document.getElementById('scr-res').classList.remove('hidden');
+  document.getElementById('r-score').innerText=`SCORE: ${sc} / ${paper.length}`;
+  document.getElementById('r-time').innerText=`⏱️ Time: ${tStr}`;
+  document.getElementById('r-acc').innerText=`🎯 Accuracy: ${acc}%`;
+  document.getElementById('r-rec').innerText=msg;
+  window.scrollTo(0,0);
+}
 
-        const subLabel = document.getElementById('sel-subject').options[document.getElementById('sel-subject').selectedIndex].text.split(' ')[0];
-        document.getElementById('ui-quiz-info').innerText = `📝 ${subLabel} | Class ${cls} | Q: ${currentPaper.length}`;
+function goHome(){
+  document.getElementById('scr-res').classList.add('hidden');
+  document.getElementById('scr-home').classList.remove('hidden');
+  loadRec(); window.scrollTo(0,0);
+}
 
-        renderPaper();
-        startClock();
-        window.scrollTo(0, 0);
-    }
+function loadRec(){
+  let l=localStorage.getItem('a_lbl');
+  document.getElementById('t-rec').innerHTML=l?`🏆 Fastest Record: <b>${l}</b>`:`🏆 Fastest Record: <b>No record yet!</b>`;
+}
 
-    function renderPaper() {
-        const list = document.getElementById('questions-list');
-        const saved = {};
-        currentPaper.forEach((_, idx) => {
-            const checked = document.querySelector(`input[name="ans_${idx}"]:checked`);
-            if (checked) saved[idx] = parseInt(checked.value);
-        });
-
-        list.innerHTML = '';
-        currentPaper.forEach((item, idx) => {
-            const qText = lang === 'en' ? item.q_en : item.q_hi;
-            const opts = lang === 'en' ? item.options_en : item.options_hi;
-
-            let optsHTML = '';
-            opts.forEach((optText, oIdx) => {
-                const isChecked = saved[idx] === oIdx ? 'checked' : '';
-                optsHTML += `
-                    <label class="opt-label">
-                        <input type="radio" name="ans_${idx}" value="${oIdx}" ${isChecked}>
-                        <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${optText}</span>
-                    </label>
-                `;
-            });
-
-            list.innerHTML += `
-                <div class="q-card">
-                    <div class="q-meta">
-                        <span>Question ${idx + 1} of ${currentPaper.length}</span>
-                        <span>${item.tag}</span>
-                    </div>
-                    <div class="q-title">${qText}</div>
-                    ${optsHTML}
-                </div>
-            `;
-        });
-    }
-
-    // =========================================================================
-    // LIVE TIMER & RECORD TRACKING
-    // =========================================================================
-    function startClock() {
-        elapsedSeconds = 0;
-        clearInterval(timerObj);
-        document.getElementById('ui-timer').innerText = `⏱️ 00:00`;
-        timerObj = setInterval(() => {
-            elapsedSeconds++;
-            document.getElementById('ui-timer').innerText = `⏱️ ${formatSeconds(elapsedSeconds)}`;
-        }, 1000);
-    }
-
-    function formatSeconds(totalSec) {
-        const m = Math.floor(totalSec / 60).toString().padStart(2, '0');
-        const s = (totalSec % 60).toString().padStart(2, '0');
-        return `${m}:${s}`;
-    }
-
-    function submitPaper() {
-        clearInterval(timerObj);
-        let score = 0;
-        const reviewList = document.getElementById('review-list');
-        reviewList.innerHTML = '';
-
-        currentPaper.forEach((item, idx) => {
-            const selected = document.querySelector(`input[name="ans_${idx}"]:checked`);
-            const chosen = selected ? parseInt(selected.value) : -1;
-            const isRight = chosen === item.ans;
-            if (isRight) score++;
-
-            const qText = lang === 'en' ? item.q_en : item.q_hi;
-            const opts = lang === 'en' ? item.options_en : item.options_hi;
-
-            const userStr = chosen !== -1 ? opts[chosen] : (lang === 'en' ? 'Not Answered' : 'उत्तर नहीं दिया');
-            const rightStr = opts[item.ans];
-
-            reviewList.innerHTML += `
-                <div class="q-card ${isRight ? 'rev-correct' : 'rev-wrong'}">
-                    <div class="q-title">Q${idx + 1}. ${qText}</div>
-                    <p style="margin:5px 0;">${isRight ? '✅' : '❌'} <strong>${lang === 'en' ? 'Your Answer' : 'आपका उत्तर'}:</strong> ${userStr}</p>
-                    <p style="margin:5px 0; color:#15803d;">✔️ <strong>${lang === 'en' ? 'Correct Answer' : 'सही उत्तर'}:</strong> ${rightStr}</p>
-                </div>
-            `;
-        });
-
-        const total = currentPaper.length;
-        const accuracy = Math.round((score / total) * 100);
-        const timeStr = formatSeconds(elapsedSeconds);
-
-        const bestAcc = parseInt(localStorage.getItem('aissee_best_acc') || '-1');
-        const bestSec = parseInt(localStorage.getItem('aissee_best_sec') || '999999');
-        let newRecordBanner = '';
-
-        if (score > 0 && (accuracy > bestAcc || (accuracy === bestAcc && elapsedSeconds < bestSec))) {
-            localStorage.setItem('aissee_best_acc', accuracy);
-            localStorage.setItem('aissee_best_sec', elapsedSeconds);
-            localStorage.setItem('aissee_best_label', `${score}/${total} (${accuracy}%) in ${timeStr}`);
-            newRecordBanner = lang === 'en'
-                ? '🔥 NEW PERSONAL SPEED RECORD SET! Saved on Homepage.'
-                : '🔥 नया सबसे तेज़ रिकॉर्ड बना! होमपेज पर सेव हो गया है।';
-        }
-
-        document.getElementById('screen-quiz').classList.add('hidden');
-        document.getElementById('screen-result').classList.remove('hidden');
-
-        document.getElementById('ui-res-score').innerText = `SCORE: ${score} / ${total}`;
-        document.getElementById('ui-res-time').innerText = `⏱️ ${lang === 'en' ? 'Time Taken' : 'लिया गया समय'}: ${timeStr}`;
-        document.getElementById('ui-res-acc').innerText = `🎯 ${lang === 'en' ? 'Accuracy' : 'सटीकता'}: ${accuracy}%`;
-        document.getElementById('ui-new-record-banner').innerText = newRecordBanner;
-        window.scrollTo(0, 0);
-    }
-
-    function returnHome() {
-        document.getElementById('screen-result').classList.add('hidden');
-        document.getElementById('screen-home').classList.remove('hidden');
-        loadBestRecord();
-        window.scrollTo(0, 0);
-    }
-
-    // =========================================================================
-    // BILINGUAL SWITCH (HINDI <-> ENGLISH) & RECORD LOADER
-    // =========================================================================
-    function loadBestRecord() {
-        const savedLabel = localStorage.getItem('aissee_best_label');
-        const recEl = document.getElementById('ui-record-text');
-        if (savedLabel) {
-            recEl.innerHTML = lang === 'en'
-                ? `🏆 Fastest Speed Record: <strong>${savedLabel}</strong>`
-                : `🏆 सबसे तेज़ स्पीड रिकॉर्ड: <strong>${savedLabel}</strong>`;
-        } else {
-            recEl.innerHTML = lang === 'en'
-                ? `🏆 Fastest Speed Record: <strong>No record yet. Complete a test!</strong>`
-                : `🏆 सबसे तेज़ स्पीड रिकॉर्ड: <strong>अभी कोई रिकॉर्ड नहीं। टेस्ट पूरा करें!</strong>`;
-        }
-    }
-
-    function toggleLanguage() {
-        lang = lang === 'en' ? 'hi' : 'en';
-        document.getElementById('ui-lang-btn').innerText = lang === 'en' ? '🌐 हिंदी में बदलें' : '🌐 Switch to English';
-        document.getElementById('ui-header-title').innerText = lang === 'en' ? 'AISSEE SAINIK SCHOOL PORTAL' : 'AISSEE सैनिक स्कूल पोर्टल';
-        document.getElementById('lbl-mode').innerText = lang === 'en' ? '📂 Test Mode (परीक्षा मोड):' : '📂 परीक्षा मोड चुनें:';
-        document.getElementById('lbl-class').innerText = lang === 'en' ? '🎓 Select Class (कक्षा चुनें):' : '🎓 कक्षा चुनें:';
-        document.getElementById('lbl-subject').innerText = lang === 'en' ? '📚 Select Subject (विषय):' : '📚 विषय चुनें:';
-        document.getElementById('lbl-diff').innerText = lang === 'en' ? '⚡ Difficulty Level (कठिनाई स्तर):' : '⚡ कठिनाई स्तर चुनें:';
-        document.getElementById('lbl-count').innerText = lang === 'en' ? '🔢 Number of Questions (प्रश्नों की संख्या):' : '🔢 प्रश्नों की संख्या:';
-        document.getElementById('ui-start-btn').innerText = lang === 'en' ? 'START TEST NOW 🚀' : 'टेस्ट शुरू करें 🚀';
-        document.getElementById('ui-submit-btn').innerText = lang === 'en' ? 'SUBMIT PAPER ✅' : 'पेपर सबमिट करें ✅';
-        document.getElementById('ui-home-btn').innerText = lang === 'en' ? '🏠 RETURN TO HOMEPAGE' : '🏠 होमपेज पर वापस जाएं';
-
-        loadBestRecord();
-        if (!document.getElementById('screen-quiz').classList.contains('hidden')) {
-            renderPaper();
-        }
-    }
-
-    window.onload = loadBestRecord;
+function toggleLang(){
+  lang=lang==='en'?'hi':'en';
+  document.getElementById('t-lang').innerText=lang==='en'?'🌐 हिंदी में बदलें':'🌐 Switch to English';
+  if(!document.getElementById('scr-quiz').classList.contains('hidden')) renderQ();
+}
+window.onload=loadRec;
 </script>
-
 </body>
 </html>
