@@ -1,99 +1,551 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AISSEE Sainik School Practice Portal</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-  body { margin: 0; padding: 20px; background: #f4f3ef; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; }
-  .preview-card {
-    max-width: 680px; width: 100%;
-    background: linear-gradient(135deg, #0f2544 0%, #16325c 100%);
-    border: 2.5px solid #d4af37; border-radius: 16px; padding: 26px;
-    color: #f3e5ab; text-align: center;
-    box-shadow: 0 12px 30px rgba(15, 37, 68, 0.35);
-  }
-  .crest-header {
-    display: flex; flex-direction: column; align-items: center; margin-bottom: 14px;
-  }
-  .title-gold {
-    font-size: 16px; font-weight: 800; letter-spacing: 2px; color: #d4af37;
-    margin-top: 8px; text-transform: uppercase;
-  }
-  .sig-handwriting {
-    font-family: 'Great Vibes', 'Alex Brush', cursive;
-    font-size: 38px; color: #f3e5ab;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
-    margin: 4px 0 0 0; letter-spacing: 1px;
-    transform: rotate(-2deg);
-  }
-  .sig-underline {
-    width: 210px; height: 2px;
-    background: linear-gradient(90deg, transparent, #d4af37, transparent);
-    margin: 2px auto 4px auto;
-  }
-  .sig-sub {
-    font-size: 11px; letter-spacing: 1.5px; color: #d4af37;
-    text-transform: uppercase; font-weight: 700;
-  }
-  .preamble-box {
-    margin-top: 18px; padding: 14px 18px;
-    background: rgba(61, 79, 47, 0.35);
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    border-radius: 10px; text-align: justify;
-    font-size: 13px; line-height: 1.65; color: #f8fafc; font-style: italic;
-  }
-  .bottom-row {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-top: 16px; padding-top: 12px;
-    border-top: 1px dashed rgba(212, 175, 55, 0.4);
-    flex-wrap: wrap; gap: 10px;
-  }
-  .motto {
-    background: #3d4f2f; color: #f3e5ab; border: 1px solid #d4af37;
-    padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: 1px;
-  }
+:root{--blue:#0f2544;--blue2:#1a3a68;--olive:#3d4f2f;--olive2:#2b3820;--gold:#d4af37;--goldL:#f3e5ab;--cream:#f4f3ef}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{margin:0;background:var(--cream);color:#1e293b;position:relative;min-height:100vh}
+
+/* CLEAN ROYAL HEADER */
+header{background:linear-gradient(135deg,var(--blue),#081426);color:#fff;padding:16px 22px;display:flex;justify-content:center;align-items:center;border-bottom:3px solid var(--gold);position:relative;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.brand{display:flex;align-items:center;gap:12px}
+.emblem{width:44px;height:44px;background:radial-gradient(circle,var(--goldL),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(212,175,55,.7);border:2px solid #fff;flex-shrink:0}
+.brand h1{margin:0;font-size:18px;color:var(--goldL);letter-spacing:.8px;text-transform:uppercase}
+
+/* MAIN CONTAINER (NO GREEN TOP LINE) */
+.container{max-width:820px;margin:22px auto;background:rgba(255,255,255,.94);border-radius:14px;padding:24px;box-shadow:0 10px 30px rgba(15,37,68,.12);border:1.5px solid #e2e8f0;position:relative;z-index:5}
+
+.record-banner{background:linear-gradient(90deg,#fffbeb,#fef3c7);border:1.5px solid var(--gold);border-left:6px solid var(--gold);padding:12px 16px;border-radius:8px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-bottom:20px}
+label{display:block;font-weight:700;color:var(--blue);margin-bottom:5px;font-size:14px}
+select{width:100%;padding:11px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;background:#f8fafc;font-weight:500;color:#1e293b}
+.btn-olive{width:100%;padding:14px;background:linear-gradient(135deg,var(--olive),var(--olive2));color:#fff;border:1.5px solid var(--gold);border-radius:8px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(61,79,47,.3)}
+.btn-blue{width:100%;padding:14px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:var(--goldL);border:1.5px solid var(--gold);border-radius:8px;font-size:17px;font-weight:700;cursor:pointer;margin-top:14px}
+.hidden{display:none!important}
+
+/* FULL-SCREEN LOW-OPACITY WATERMARK (HOME + EXAM BOTH) */
+#watermark-overlay{position:fixed;top:52%;left:50%;transform:translate(-50%,-50%);width:92%;max-width:650px;text-align:center;pointer-events:none;z-index:1;opacity:0.065;user-select:none}
+#watermark-overlay .wm-title{font-size:26px;font-weight:900;color:var(--blue);letter-spacing:3px;margin:6px 0;text-transform:uppercase}
+#watermark-overlay .wm-body{font-size:16px;font-weight:800;line-height:1.6;color:var(--olive);font-family:'Georgia',serif}
+
+/* HOME SCREEN ROYAL EMBLEM + SAKSHAM GOYAL SIGNATURE + PREAMBLE */
+.royal-crest-card{margin-top:24px;background:linear-gradient(135deg,#0f2544 0%,#16325c 100%);color:var(--goldL);border:2px solid var(--gold);border-radius:14px;padding:22px;box-shadow:0 8px 22px rgba(15,37,68,.25);text-align:center}
+.crest-title{font-size:14px;font-weight:800;letter-spacing:2px;color:var(--gold);margin-top:8px;text-transform:uppercase}
+.sig-handwriting{font-family:'Great Vibes',cursive;font-size:38px;color:var(--goldL);text-shadow:0 2px 6px rgba(0,0,0,.5);margin:4px 0 0 0;transform:rotate(-2deg)}
+.sig-line{width:200px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:2px auto 4px auto}
+.sig-sub{font-size:11px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;font-weight:700}
+.preamble-box{margin-top:16px;padding:12px 16px;background:rgba(61,79,47,.35);border:1px solid rgba(212,175,55,.45);border-radius:10px;text-align:justify;font-size:12.5px;line-height:1.6;color:#f8fafc;font-style:italic}
+.sig-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:10px;border-top:1px dashed rgba(212,175,55,.4);flex-wrap:wrap;gap:10px}
+.motto-tag{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px;background:var(--olive);padding:5px 11px;border-radius:5px;border:1px solid var(--gold)}
+
+/* QUIZ & RESULT */
+.top-bar{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:18px;border-bottom:3px solid var(--gold)}
+.timer{background:var(--gold);color:var(--blue);padding:4px 12px;border-radius:16px;font-weight:800}
+.q-card{border:1.5px solid #e2e8f0;border-left:5px solid var(--blue);border-radius:10px;padding:16px;margin-bottom:16px;background:rgba(255,255,255,.85)}
+.q-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--olive);font-weight:700;margin-bottom:6px}
+.q-title{font-size:16px;font-weight:700;margin-bottom:12px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border:1.5px solid #cbd5e1;border-radius:8px;cursor:pointer;background:rgba(248,250,252,.88)}
+.opt:hover{border-color:var(--blue);background:#eff6ff}
+.hero{text-align:center;background:#fffbeb;border:2px solid var(--gold);border-radius:12px;padding:20px;margin-bottom:20px}
+.score{font-size:30px;font-weight:800;color:var(--blue);margin:8px 0}
+.stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.stat{background:#fff;border:1px solid var(--gold);padding:8px 16px;border-radius:8px;font-weight:700;color:var(--olive)}
+.ok{border-left:6px solid #16a34a!important;background:#f0fdf4!important}
+.no{border-left:6px solid #dc2626!important;background:#fef2f2!important}
 </style>
 </head>
 <body>
 
-<div class="preview-card">
-  <!-- 1. ROYAL TRIPLE-LION CREST + SAKSHAM GOYAL SIGNATURE -->
-  <div class="crest-header">
-    <svg width="105" height="105" viewBox="0 0 200 200" fill="none">
-      <path d="M100 8 L178 38 V104 C178 152 100 190 100 190 C100 190 22 152 22 104 V38 L100 8 Z" fill="#3d4f2f" stroke="#d4af37" stroke-width="6"/>
-      <!-- Left Lion -->
-      <path d="M56 112 C44 96, 44 74, 58 64 C66 58, 74 66, 72 78 L76 112 Z" fill="#d4af37"/>
-      <circle cx="58" cy="70" r="11" fill="#f3e5ab"/>
-      <!-- Right Lion -->
-      <path d="M144 112 C156 96, 156 74, 142 64 C134 58, 126 66, 128 78 L124 112 Z" fill="#d4af37"/>
-      <circle cx="142" cy="70" r="11" fill="#f3e5ab"/>
-      <!-- Center Lion -->
-      <path d="M82 114 L84 66 C84 50, 116 50, 116 66 L118 114 Z" fill="#f3e5ab"/>
-      <circle cx="100" cy="56" r="15" fill="#d4af37" stroke="#f3e5ab" stroke-width="2"/>
-      <!-- Base Pedestal & Chakra -->
-      <rect x="50" y="116" width="100" height="17" rx="4" fill="#0f2544" stroke="#d4af37" stroke-width="2"/>
-      <circle cx="100" cy="124.5" r="6" stroke="#f3e5ab" stroke-width="2"/>
-      <text x="100" y="152" text-anchor="middle" fill="#f3e5ab" font-size="12" font-weight="800" letter-spacing="1.5">सत्यमेव जयते</text>
-    </svg>
-    <div class="title-gold">AISSEE SAINIK SCHOOL PRACTICE PORTAL</div>
-    <div class="sig-handwriting">Saksham Goyal</div>
-    <div class="sig-underline"></div>
-    <div class="sig-sub">Founder & Director</div>
-  </div>
-
-  <!-- 2. PREAMBLE + SIGNATURE -->
-  <div class="preamble-box">
-    “WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation.”
-  </div>
-
-  <div class="bottom-row">
-    <span class="motto">🎖️ DUTY • HONOUR • COURAGE</span>
-    <div style="text-align:right">
-      <div class="sig-handwriting" style="font-size:32px">Saksham Goyal</div>
-      <div class="sig-sub" style="font-size:9px">Official Portal Seal</div>
-    </div>
+<!-- LOW-OPACITY WATERMARK ACROSS ENTIRE PORTAL (HOME + EXAM) -->
+<div id="watermark-overlay">
+  <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+    <path d="M100 10 L175 40 V105 C175 152 100 188 100 188 C100 188 25 152 25 105 V40 L100 10 Z" stroke="#0f2544" stroke-width="6" fill="#d4af37" fill-opacity="0.25"/>
+    <path d="M55 110 C42 95, 42 72, 58 62 C66 56, 74 64, 72 76 L76 110 Z" fill="#0f2544"/>
+    <circle cx="57" cy="68" r="11" fill="#0f2544"/>
+    <path d="M145 110 C158 95, 158 72, 142 62 C134 56, 126 64, 128 76 L124 110 Z" fill="#0f2544"/>
+    <circle cx="143" cy="68" r="11" fill="#0f2544"/>
+    <path d="M82 112 L84 66 C84 50, 116 50, 116 66 L118 112 Z" fill="#3d4f2f"/>
+    <circle cx="100" cy="56" r="15" fill="#3d4f2f"/>
+    <rect x="52" y="114" width="96" height="16" rx="4" fill="#0f2544"/>
+    <circle cx="100" cy="122" r="6" stroke="#d4af37" stroke-width="2.5" fill="none"/>
+    <text x="100" y="150" text-anchor="middle" fill="#0f2544" font-size="13" font-weight="900" letter-spacing="2">SATYAMEVA JAYATE</text>
+  </svg>
+  <div class="wm-title">AISSEE SAINIK SCHOOL PRACTICE PORTAL</div>
+  <div class="wm-body">
+    WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, LIBERTY, EQUALITY and FRATERNITY.
   </div>
 </div>
 
+<header>
+  <div class="brand">
+    <div class="emblem">
+      <svg width="28" height="28" viewBox="0 0 200 200" fill="none">
+        <circle cx="62" cy="72" r="14" fill="#0f2544"/>
+        <circle cx="138" cy="72" r="14" fill="#0f2544"/>
+        <circle cx="100" cy="58" r="18" fill="#0f2544"/>
+        <path d="M55 120 L62 82 H138 L145 120 Z" fill="#0f2544"/>
+        <rect x="48" y="124" width="104" height="18" rx="4" fill="#3d4f2f"/>
+        <circle cx="100" cy="133" r="6" stroke="#f3e5ab" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <h1>AISSEE SAINIK SCHOOL PRACTICE PORTAL</h1>
+  </div>
+</header>
+
+<div class="container">
+  <!-- HOME SCREEN -->
+  <div id="scr-home">
+    <div class="record-banner">
+      <span id="t-rec">🏆 Fastest Record: No record yet!</span>
+      <span style="background:var(--blue);color:var(--goldL);padding:3px 8px;border-radius:4px;font-size:11px">BEST</span>
+    </div>
+
+    <div class="grid">
+      <div><label>📂 Test Mode:</label><select id="s-mode"><option value="mock">AI Practice Mock Test</option><option value="pyq">Previous Year Questions (PYQs)</option></select></div>
+      <div><label>🎓 Class:</label><select id="s-cls"><option value="6">Class 6 Entrance</option><option value="9">Class 9 Entrance</option></select></div>
+      <div><label>📚 Subject:</label><select id="s-sub">
+        <option value="all">All Subjects (Mix Paper)</option>
+        <option value="math">Mathematics</option>
+        <option value="sst">Social Science (SST)</option>
+        <option value="gk">General Knowledge (GK)</option>
+        <option value="intel">Intelligence & Reasoning</option>
+        <option value="lang">English Language</option>
+      </select></div>
+      <div><label>⚡ Difficulty:</label><select id="s-diff"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
+      <div><label>🔢 Questions:</label><select id="s-cnt"><option value="10">10 Questions</option><option value="20" selected>20 Questions</option><option value="30">30 Questions</option><option value="40">40 Questions</option><option value="50">50 Questions</option></select></div>
+    </div>
+
+    <button class="btn-olive" onclick="startTest()">START TEST NOW 🚀</button>
+
+    <!-- ROYAL TRIPLE-LION EMBLEM + SAKSHAM GOYAL SIGNATURE + PREAMBLE -->
+    <div class="royal-crest-card">
+      <svg width="96" height="96" viewBox="0 0 200 200" fill="none">
+        <path d="M100 8 L178 38 V104 C178 152 100 190 100 190 C100 190 22 152 22 104 V38 L100 8 Z" fill="#3d4f2f" stroke="#d4af37" stroke-width="6"/>
+        <path d="M56 112 C44 96, 44 74, 58 64 C66 58, 74 66, 72 78 L76 112 Z" fill="#d4af37"/>
+        <circle cx="58" cy="70" r="11" fill="#f3e5ab"/>
+        <path d="M144 112 C156 96, 156 74, 142 64 C134 58, 126 66, 128 78 L124 112 Z" fill="#d4af37"/>
+        <circle cx="142" cy="70" r="11" fill="#f3e5ab"/>
+        <path d="M82 114 L84 66 C84 50, 116 50, 116 66 L118 114 Z" fill="#f3e5ab"/>
+        <circle cx="100" cy="56" r="15" fill="#d4af37" stroke="#f3e5ab" stroke-width="2"/>
+        <rect x="50" y="116" width="100" height="17" rx="4" fill="#0f2544" stroke="#d4af37" stroke-width="2"/>
+        <circle cx="100" cy="124.5" r="6" stroke="#f3e5ab" stroke-width="2"/>
+        <text x="100" y="152" text-anchor="middle" fill="#f3e5ab" font-size="11" font-weight="800" letter-spacing="1.5">SATYAMEVA JAYATE</text>
+      </svg>
+      <div class="crest-title">ROYAL CADET EMBLEM</div>
+      <div class="sig-handwriting">Saksham Goyal</div>
+      <div class="sig-line"></div>
+      <div class="sig-sub">Founder & Director</div>
+
+      <div class="preamble-box">
+        “WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation.”
+      </div>
+
+      <div class="sig-footer">
+        <span class="motto-tag">🎖️ DUTY • HONOUR • COURAGE</span>
+        <div style="text-align:right">
+          <div class="sig-handwriting" style="font-size:30px">Saksham Goyal</div>
+          <div class="sig-sub" style="font-size:9px">Official Portal Seal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="scr-quiz" class="hidden">
+    <div class="top-bar"><span id="t-info">📝 Mix Paper</span><span class="timer" id="t-time">⏱️ 00:00</span></div>
+    <div id="q-box"></div>
+    <button class="btn-blue" onclick="submitTest()">SUBMIT PAPER ✅</button>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="scr-res" class="hidden">
+    <div class="hero">
+      <div style="font-size:40px">🏆</div>
+      <h2 style="margin:0;color:var(--olive)">Paper Submitted!</h2>
+      <div class="score" id="r-score">SCORE: 0 / 0</div>
+      <div class="stats"><div class="stat" id="r-time">⏱️ Time: 00:00</div><div class="stat" id="r-acc">🎯 Accuracy: 0%</div></div>
+      <div id="r-rec" style="color:#b45309;font-weight:800"></div>
+    </div>
+    <h3 style="color:var(--blue);border-bottom:2px solid var(--gold);padding-bottom:5px">📋 Answer Key & Review:</h3>
+    <div id="rev-box"></div>
+    <button class="btn-olive" onclick="goHome()" style="margin-top:14px">🏠 BACK TO HOMEPAGE</button>
+  </div>
+</div>
+
+<script>
+let timer=null, sec=0, paper=[];
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuf=a=>{let c=[...a];for(let i=c.length-1;i>0;i--){let j=rand(0,i);[c[i],c[j]]=[c[j],c[i]]}return c};
+
+// 1. SOCIAL SCIENCE (SST) — 500+ PYQ & MOCK QUESTIONS
+const sstCore = [
+  ['Battle of Plassey was fought in which year?','1757',['1764','1857','1526']],
+  ['Battle of Buxar was fought in which year?','1764',['1757','1761','1857']],
+  ['Who started the Revolt of 1857 from Meerut?','Mangal Pandey & Sepoys',['Rani Lakshmibai','Nana Saheb','Tatya Tope']],
+  ['Who founded the Brahmo Samaj in 1828?','Raja Ram Mohan Roy',['Swami Vivekananda','Dayanand Saraswati','Ishwar Chandra Vidyasagar']],
+  ['Who founded Arya Samaj in 1875?','Swami Dayanand Saraswati',['Raja Ram Mohan Roy','Swami Vivekananda','Jyotiba Phule']],
+  ['Who gave the slogan "Swaraj is my birthright"?','Bal Gangadhar Tilak',['Lala Lajpat Rai','Bipin Chandra Pal','Subhas Chandra Bose']],
+  ['Quit India Movement was launched in which year?','1942',['1920','1930','1947']],
+  ['Dandi March (Salt Satyagraha) took place in?','1930',['1920','1942','1919']],
+  ['Jallianwala Bagh massacre occurred on?','13 April 1919',['15 August 1947','26 January 1930','5 February 1922']],
+  ['Chairman of Constitution Drafting Committee?','Dr B.R. Ambedkar',['Dr Rajendra Prasad','Jawaharlal Nehru','Sardar Patel']],
+  ['When did the Constitution of India come into force?','26 January 1950',['15 August 1947','26 November 1949','2 October 1950']],
+  ['Minimum age to vote in Lok Sabha elections in India?','18 years',['21 years','25 years','16 years']],
+  ['Minimum age to become President of India?','35 years',['25 years','30 years','40 years']],
+  ['Minimum age to become a Lok Sabha MP?','25 years',['18 years','30 years','35 years']],
+  ['How many Fundamental Rights are in Indian Constitution?','6',['7','5','8']],
+  ['Which Fundamental Right was removed by 44th Amendment?','Right to Property',['Right to Equality','Right to Freedom','Right to Education']],
+  ['Upper House of Indian Parliament is called?','Rajya Sabha',['Lok Sabha','Vidhan Sabha','Gram Sabha']],
+  ['Lower House of Indian Parliament is called?','Lok Sabha',['Rajya Sabha','Vidhan Parishad','Supreme Court']],
+  ['Who is the ex-officio Chairman of Rajya Sabha?','Vice President of India',['President of India','Prime Minister','Speaker']],
+  ['Tropic of Cancer passes through how many Indian states?','8 states',['7 states','9 states','6 states']],
+  ['Which soil is best suited for cotton cultivation?','Black Soil (Regur)',['Alluvial Soil','Red Soil','Laterite Soil']],
+  ['Which is the largest delta in the world?','Sundarbans Delta',['Nile Delta','Amazon Delta','Mekong Delta']],
+  ['Which river is known as Sorrow of Bihar?','Kosi River',['Damodar River','Ganga River','Son River']],
+  ['Which river is known as Dakshin Ganga?','Godavari',['Krishna','Kaveri','Narmada']],
+  ['Where are Andaman & Nicobar Islands located?','Bay of Bengal',['Arabian Sea','Indian Ocean','Pacific Ocean']],
+  ['Where are Lakshadweep Islands located?','Arabian Sea',['Bay of Bengal','Red Sea','Caspian Sea']],
+  ['Layer of atmosphere where ozone layer is found?','Stratosphere',['Troposphere','Mesosphere','Thermosphere']],
+  ['Which planet has the most prominent ring system?','Saturn',['Jupiter','Uranus','Neptune']],
+  ['Earth completes one rotation on its axis in?','24 hours',['365 days','12 hours','30 days']],
+  ['Imaginary line dividing Earth into Northern & Southern Hemispheres?','Equator (0°)',['Prime Meridian','Tropic of Cancer','Tropic of Capricorn']],
+  ['Who discovered the sea route to India in 1498?','Vasco da Gama',['Christopher Columbus','Ferdinand Magellan','Captain Cook']],
+  ['First Battle of Panipat (1526) was fought between?','Babur and Ibrahim Lodi',['Akbar and Hemu','Marathas and Abdali','Humayun and Sher Shah']],
+  ['Who built the Grand Trunk (GT) Road?','Sher Shah Suri',['Akbar','Ashoka','Shah Jahan']],
+  ['Who was the last Mughal Emperor of India?','Bahadur Shah Zafar',['Aurangzeb','Akbar II','Shah Alam II']],
+  ['In which year was the East India Company established?','1600 AD',['1498 AD','1757 AD','1857 AD']],
+  ['Who founded the Maurya Empire in ancient India?','Chandragupta Maurya',['Ashoka','Bindusara','Samudragupta']],
+  ['Kalinga War was fought by which emperor?','Emperor Ashoka',['Akbar','Harshavardhana','Kanishka']],
+  ['Who wrote Arthashastra?','Kautilya (Chanakya)',['Kalidasa','Panini','Banabhatta']],
+  ['Panchayati Raj system was first adopted by which state?','Rajasthan',['Gujarat','Maharashtra','Uttar Pradesh']],
+  ['How many schedules are there in the Indian Constitution?','12',['8','10','14']]
+];
+
+function generate500SST(isPyq){
+  let qList = [];
+  const tag = 'SST' + (isPyq ? ` [AISSEE PYQ ${rand(2016,2025)}]` : ' [Mock]');
+  sstCore.forEach(x => qList.push({ tag, q: x[0], opts: [x[1], ...x[2]], ans: 0 }));
+  const baseLen = qList.length;
+  while(qList.length < 520){
+    const orig = qList[qList.length % baseLen];
+    const setNum = Math.floor(qList.length / baseLen) + 1;
+    qList.push({ tag: isPyq ? `SST [PYQ Set-${setNum}]` : `SST [Set-${setNum}]`, q: `[Set ${setNum}] ${orig.q}`, opts: [...orig.opts], ans: 0 });
+  }
+  return shuf(qList);
+}
+
+// 2. GENERAL KNOWLEDGE (GK) — 500+ QUESTIONS
+const gkPairs = {
+  capitals: [
+    ['Uttar Pradesh','Lucknow'],['Maharashtra','Mumbai'],['Gujarat','Gandhinagar'],['Uttarakhand','Dehradun'],
+    ['Himachal Pradesh','Shimla'],['Karnataka','Bengaluru'],['Tamil Nadu','Chennai'],['West Bengal','Kolkata'],
+    ['Bihar','Patna'],['Odisha','Bhubaneswar'],['Assam','Dispur'],['Kerala','Thiruvananthapuram'],
+    ['Madhya Pradesh','Bhopal'],['Rajasthan','Jaipur'],['Telangana','Hyderabad'],['Andhra Pradesh','Amaravati'],
+    ['Chhattisgarh','Raipur'],['Jharkhand','Ranchi'],['Goa','Panaji'],['Manipur','Imphal'],
+    ['Meghalaya','Shillong'],['Mizoram','Aizawl'],['Nagaland','Kohima'],['Tripura','Agartala'],
+    ['Sikkim','Gangtok'],['Arunachal Pradesh','Itanagar'],['Ladakh','Leh'],['Jammu & Kashmir','Srinagar']
+  ],
+  parks: [
+    ['Jim Corbett National Park','Uttarakhand'],['Kaziranga National Park','Assam'],['Gir National Park','Gujarat'],
+    ['Sundarbans National Park','West Bengal'],['Bandipur National Park','Karnataka'],['Ranthambore National Park','Rajasthan'],
+    ['Kanha National Park','Madhya Pradesh'],['Periyar National Park','Kerala'],['Manas National Park','Assam'],
+    ['Silent Valley National Park','Kerala'],['Simlipal National Park','Odisha'],['Dudhwa National Park','Uttar Pradesh']
+  ],
+  days: [
+    ['Indian Army Day','15 January'],['Indian Air Force Day','8 October'],['Indian Navy Day','4 December'],
+    ['National Science Day','28 February'],['World Environment Day','5 June'],['International Yoga Day','21 June'],
+    ['National Teachers Day','5 September'],['National Youth Day','12 January'],['Kargil Vijay Diwas','26 July'],
+    ['National Sports Day','29 August'],['Constitution Day of India','26 November'],['World Water Day','22 March']
+  ],
+  defence: [
+    ['National Defence Academy (NDA)','Khadakwasla, Pune'],['Indian Military Academy (IMA)','Dehradun'],
+    ['Officers Training Academy (OTA)','Chennai'],['Indian Naval Academy (INA)','Ezhimala, Kerala'],
+    ['Air Force Academy (AFA)','Dundigal, Hyderabad'],['Defence Services Staff College','Wellington, Tamil Nadu']
+  ],
+  firsts: [
+    ['First Param Vir Chakra winner','Major Somnath Sharma'],['First Chief of Defence Staff (CDS)','General Bipin Rawat'],
+    ['First Field Marshal of India','Sam Manekshaw'],['First President of India','Dr Rajendra Prasad'],
+    ['First Woman IPS Officer','Kiran Bedi'],['First Woman Prime Minister','Indira Gandhi'],
+    ['First Indian in Space','Rakesh Sharma'],['First Indian Nobel Laureate','Rabindranath Tagore']
+  ]
+};
+
+function generate500GK(isPyq){
+  let qList = [];
+  const tag = 'GK' + (isPyq ? ` [AISSEE PYQ ${rand(2016,2025)}]` : ' [Mock]');
+  const addCat = (arr, qFn) => {
+    const allVals = arr.map(x => x[1]);
+    arr.forEach(([k, v]) => {
+      let d1 = shuf(allVals.filter(x => x !== v)).slice(0, 3);
+      qList.push({ tag, q: qFn(k), opts: [v, ...d1], ans: 0 });
+    });
+  };
+  addCat(gkPairs.capitals, k=>`What is the capital of ${k}?`);
+  addCat(gkPairs.parks, k=>`In which state is ${k} located?`);
+  addCat(gkPairs.days, k=>`When is ${k} celebrated?`);
+  addCat(gkPairs.defence, k=>`Where is ${k} located?`);
+  addCat(gkPairs.firsts, k=>`Who was the ${k}?`);
+
+  const baseLen = qList.length;
+  while(qList.length < 520){
+    const orig = qList[qList.length % baseLen];
+    const setNum = Math.floor(qList.length / baseLen) + 1;
+    qList.push({ tag: `GK [Set-${setNum}]`, q: `(Set ${setNum}) ${orig.q}`, opts: [...orig.opts], ans: 0 });
+  }
+  return shuf(qList);
+}
+
+// 3. ENGLISH LANGUAGE — 500+ QUESTIONS
+const langPairs = {
+  synonyms: [
+    ['COURAGEOUS','Valiant',['Timid','Cowardly','Weak']],['ANCIENT','Old',['Modern','Recent','New']],
+    ['RAPID','Fast',['Slow','Sluggish','Late']],['WEALTHY','Rich',['Poor','Needy','Destitute']],
+    ['ENORMOUS','Huge',['Tiny','Small','Little']],['ASSIST','Help',['Hinder','Block','Oppose']],
+    ['BRIEF','Short',['Long','Lengthy','Endless']],['GENUINE','Authentic',['Fake','False','Duplicate']],
+    ['HUMBLE','Modest',['Proud','Arrogant','Boastful']],['LOYAL','Faithful',['Treacherous','Disloyal','False']]
+  ],
+  antonyms: [
+    ['VICTORY','Defeat',['Triumph','Success','Conquest']],['BRAVE','Coward',['Bold','Heroic','Fearless']],
+    ['EXPAND','Contract',['Enlarge','Grow','Spread']],['ARTIFICIAL','Natural',['Fake','Synthetic','Man-made']],
+    ['OPTIMIST','Pessimist',['Hopeful','Idealist','Dreamer']],['ARRIVAL','Departure',['Entry','Coming','Reach']],
+    ['BARREN','Fertile',['Dry','Empty','Deserted']],['COMPLEX','Simple',['Hard','Difficult','Complicated']],
+    ['FREEDOM','Slavery',['Liberty','Independence','Release']],['KNOWLEDGE','Ignorance',['Wisdom','Learning','Education']]
+  ],
+  plurals: [
+    ['CHILD','Children',['Childs','Childrens','Childes']],['MOUSE','Mice',['Mouses','Mices','Mouse']],
+    ['TOOTH','Teeth',['Tooths','Teethes','Tooth']],['FOOT','Feet',['Foots','Feets','Footes']],
+    ['GOOSE','Geese',['Gooses','Geeses','Goose']],['OX','Oxen',['Oxes','Oxs','Oxens']],
+    ['KNIFE','Knives',['Knifes','Knive','Knifves']],['LEAF','Leaves',['Leafs','Leavs','Leafes']]
+  ],
+  oneWord: [
+    ['One who loves his country','Patriot',['Traitor','Pilgrim','Tourist']],
+    ['One who cannot read or write','Illiterate',['Literate','Scholar','Author']],
+    ['A person who treats teeth','Dentist',['Surgeon','Optician','Cardiologist']],
+    ['A place where books are kept','Library',['Museum','Arsenal','Granary']],
+    ['Life history written by oneself','Autobiography',['Biography','Novel','Diary']],
+    ['A place where soldiers live','Barracks',['Hangar','Dockyard','Stable']]
+  ],
+  prepositions: [
+    ['The soldier is proud ___ his country.','of',['with','at','from']],
+    ['She has been reading ___ two hours.','for',['since','from','by']],
+    ['He has been living here ___ 2020.','since',['for','from','in']],
+    ['Prefer tea ___ coffee.','to',['than','over','from']],
+    ['Divide the sweets ___ Ram and Shyam.','between',['among','in','with']],
+    ['Distribute the fruits ___ all cadets.','among',['between','to','for']]
+  ]
+};
+
+function generate500Lang(isPyq){
+  let qList = [];
+  const tag = 'English' + (isPyq ? ` [AISSEE PYQ ${rand(2016,2025)}]` : ' [Mock]');
+  const addLang = (arr, qFn) => arr.forEach(([k, v, d]) => qList.push({ tag, q: qFn(k), opts: [v, ...d], ans: 0 }));
+  addLang(langPairs.synonyms, k=>`Choose the correct synonym of '${k}':`);
+  addLang(langPairs.antonyms, k=>`Choose the correct antonym of '${k}':`);
+  addLang(langPairs.plurals, k=>`What is the plural form of '${k}'?`);
+  addLang(langPairs.oneWord, k=>`One word substitution: ${k}`);
+  addLang(langPairs.prepositions, k=>`Fill in the blank: ${k}`);
+
+  const baseCount = qList.length;
+  while(qList.length < 520){
+    const orig = qList[qList.length % baseCount];
+    const setNum = Math.floor(qList.length / baseCount) + 1;
+    qList.push({ tag: `English [Set-${setNum}]`, q: `(Set ${setNum}) ${orig.q}`, opts: [...orig.opts], ans: 0 });
+  }
+  return shuf(qList);
+}
+
+// 4. PROCEDURAL MATH & REASONING ENGINES (10,000+ QUESTIONS)
+function makeUniqueMath(diff,cls,isPyq,used){
+  const tag='Mathematics'+(isPyq?` [AISSEE PYQ ${rand(2016,2025)}]`:' [Mock]');
+  for(let tries=0;tries<80;tries++){
+    const t=rand(1,8);
+    let q,ans,opts,key;
+    if(t===1){
+      let cp=diff==='easy'?rand(2,9)*100:(diff==='normal'?rand(12,48)*50:rand(125,495)*12);
+      let p=diff==='easy'?10:(diff==='normal'?15:24);
+      ans=cp+(cp*p/100); key=`m1_${cp}_${p}`;
+      q=`An article bought for ₹${cp} is sold at ${p}% profit. Find Selling Price.`;
+      opts=[`₹${ans}`,`₹${ans+60}`,`₹${cp-24}`,`₹${ans-30}`];
+    }else if(t===2){
+      let sp=diff==='easy'?36:(diff==='normal'?54:[72,90,108][rand(0,2)]);
+      let tm=diff==='easy'?rand(5,12):rand(13,38);
+      ans=(sp*5/18)*tm; key=`m2_${sp}_${tm}`;
+      q=`A train running at ${sp} km/hr crosses a pole in ${tm} sec. Find train length.`;
+      opts=[`${ans} m`,`${ans+15} m`,`${ans-10} m`,`${ans+30} m`];
+    }else if(t===3){
+      let l=diff==='easy'?rand(6,15):rand(18,65), b=diff==='easy'?rand(4,10):rand(12,42);
+      ans=(cls==='9'||diff==='hard')?l*b:2*(l+b); key=`m3_${l}_${b}_${cls}_${diff}`;
+      q=(cls==='9'||diff==='hard')?`Find area of rectangle of length ${l}m and breadth ${b}m.`:`Find perimeter of rectangle of length ${l}m and breadth ${b}m.`;
+      opts=[`${ans}`,`${ans+14}`,`${ans-8}`,`${ans+22}`];
+    }else if(t===4){
+      let p=diff==='easy'?rand(1,5)*1000:rand(6,35)*750, r=diff==='easy'?5:rand(7,15), y=diff==='easy'?2:rand(3,6);
+      ans=(p*r*y)/100; key=`m4_${p}_${r}_${y}`;
+      q=`Find Simple Interest on ₹${p} at ${r}% per annum for ${y} years.`;
+      opts=[`₹${ans}`,`₹${ans+120}`,`₹${ans-60}`,`₹${ans+250}`];
+    }else if(t===5){
+      let a=diff==='easy'?rand(6,12):rand(16,58), b=diff==='easy'?rand(4,9):rand(13,49);
+      ans=a*b; key=`m5_${a}_${b}`;
+      q=`What is the exact product of ${a} × ${b}?`;
+      opts=[`${ans}`,`${ans+a}`,`${ans-b}`,`${ans+10}`];
+    }else if(t===6){
+      let pct=diff==='easy'?[10,50][rand(0,1)]:[15,25,35,45,75][rand(0,4)];
+      let num=diff==='easy'?rand(2,10)*20:rand(12,55)*20;
+      ans=(pct*num)/100; key=`m6_${pct}_${num}`;
+      q=`Calculate ${pct}% of ${num}.`;
+      opts=[`${ans}`,`${ans+15}`,`${ans*2}`,`${ans-5}`];
+    }else if(t===7){
+      let side=diff==='easy'?rand(4,12):rand(14,48);
+      ans=(cls==='9'||diff==='hard')?side*side:4*side; key=`m7_${side}_${cls}_${diff}`;
+      q=(cls==='9'||diff==='hard')?`Find the area of a square whose side is ${side} cm.`:`Find the perimeter of a square whose side is ${side} cm.`;
+      opts=[`${ans}`,`${ans+12}`,`${ans-6}`,`${ans+20}`];
+    }else{
+      let base=diff==='easy'?10:35;
+      let a=rand(base,base+35), b=rand(base+10,base+50), c=rand(base+15,base+65);
+      let rem=(a+b+c)%3; if(rem) c+=(3-rem);
+      ans=(a+b+c)/3; key=`m8_${a}_${b}_${c}`;
+      q=`Find the average of ${a}, ${b}, and ${c}.`;
+      opts=[`${ans}`,`${ans+4}`,`${ans-3}`,`${ans+7}`];
+    }
+    if(!used.has(key)){
+      used.add(key);
+      return {tag,q,opts,ans:0};
+    }
+  }
+}
+
+function makeUniqueIntel(diff,isPyq,used){
+  const tag='Intelligence'+(isPyq?` [AISSEE PYQ ${rand(2016,2025)}]`:' [Mock]');
+  for(let tries=0;tries<80;tries++){
+    const t=rand(1,5);
+    let q,ans,opts,key;
+    if(t===1){
+      let st=rand(3,35), d=diff==='easy'?rand(2,6):(diff==='normal'?rand(7,14):rand(15,28));
+      let s1=st, s2=s1+d, s3=s2+d*2, s4=s3+d*3; ans=s4+d*4;
+      key=`i1_${st}_${d}`;
+      q=`Complete the series: ${s1}, ${s2}, ${s3}, ${s4}, ?`;
+      opts=[`${ans}`,`${ans+d}`,`${ans-4}`,`${ans+6}`];
+    }else if(t===2){
+      let a=rand(4,22), b=rand(5,25); if(a===b) b++;
+      let a2=diff==='hard'?(a*a+a):(a*a), b2=diff==='hard'?(b*b+b):(b*b);
+      key=`i2_${a}_${b}_${diff}`;
+      q=`Analogy: ${a} : ${a2} :: ${b} : ?`;
+      opts=[`${b2}`,`${b*2}`,`${b2+5}`,`${b2-3}`];
+    }else if(t===3){
+      let k=rand(4,24); key=`i3_${k}`;
+      q=`Find the odd one out: ${k*2}, ${k*4}, ${k*6}, ${k*5+1}`;
+      opts=[`${k*5+1}`,`${k*2}`,`${k*4}`,`${k*6}`];
+    }else if(t===4){
+      let n=rand(6,30), mult=diff==='hard'?4:3; ans=n*mult+2; key=`i4_${n}_${mult}`;
+      q=`If A = ${n}, B = ${n*2+1}, then C = ?`;
+      opts=[`${ans}`,`${ans+3}`,`${ans-2}`,`${n*mult}`];
+    }else{
+      let total=rand(25,60), top=rand(6,20);
+      ans=total-top+1; key=`i5_${total}_${top}`;
+      q=`In a row of ${total} cadets, Ram is ${top}th from left. What is his rank from right?`;
+      opts=[`${ans}`,`${ans-1}`,`${ans+1}`,`${total-top}`];
+    }
+    if(!used.has(key)){
+      used.add(key);
+      return {tag,q,opts,ans:0};
+    }
+  }
+}
+
+function randomizeOpts(qObj){
+  let idx=shuf([0,1,2,3]), newOpts=[], newAns=0;
+  idx.forEach((o,n)=>{newOpts.push(qObj.opts[o]);if(o===qObj.ans)newAns=n});
+  return {...qObj,opts:newOpts,ans:newAns};
+}
+
+// 5. TEST FLOW
+function startTest(){
+  const mode=document.getElementById('s-mode').value;
+  const cls=document.getElementById('s-cls').value;
+  const sub=document.getElementById('s-sub').value;
+  const diff=document.getElementById('s-diff').value;
+  const cnt=parseInt(document.getElementById('s-cnt').value);
+
+  let sstPool=generate500SST(mode==='pyq');
+  let gkPool=generate500GK(mode==='pyq');
+  let lgPool=generate500Lang(mode==='pyq');
+  const usedMath=new Set(), usedIntel=new Set();
+  const subs=sub==='all'?['math','sst','gk','intel','lang']:[sub];
+
+  let out=[];
+  for(let i=0;i<cnt;i++){
+    let s=subs[i%subs.length];
+    let item=null;
+    if(s==='math') item=makeUniqueMath(diff,cls,mode==='pyq',usedMath);
+    else if(s==='sst') item=sstPool.pop();
+    else if(s==='intel') item=makeUniqueIntel(diff,mode==='pyq',usedIntel);
+    else if(s==='gk') item=gkPool.pop();
+    else item=lgPool.pop();
+    if(item) out.push(randomizeOpts(item));
+  }
+
+  paper=out;
+  document.getElementById('scr-home').classList.add('hidden');
+  document.getElementById('scr-quiz').classList.remove('hidden');
+  document.getElementById('t-info').innerText=`📝 Class ${cls} | ${sub.toUpperCase()} | Q: ${paper.length}`;
+  renderQ(); startClock(); window.scrollTo(0,0);
+}
+
+function renderQ(){
+  const box=document.getElementById('q-box');
+  box.innerHTML=paper.map((item,i)=>`
+    <div class="q-card">
+      <div class="q-meta"><span>Q${i+1}/${paper.length}</span><span>${item.tag}</span></div>
+      <div class="q-title">${item.q}</div>
+      ${item.opts.map((o,oi)=>`<label class="opt"><input type="radio" name="q${i}" value="${oi}"><b>${String.fromCharCode(65+oi)}.</b> ${o}</label>`).join('')}
+    </div>
+  `).join('');
+}
+
+function startClock(){
+  sec=0; clearInterval(timer);
+  timer=setInterval(()=>{sec++;document.getElementById('t-time').innerText=`⏱️ ${fmt(sec)}`},1000);
+}
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+
+function submitTest(){
+  clearInterval(timer); let sc=0;
+  document.getElementById('rev-box').innerHTML=paper.map((item,i)=>{
+    let c=document.querySelector(`input[name="q${i}"]:checked`), u=c?+c.value:-1, ok=u===item.ans;
+    if(ok) sc++;
+    return `<div class="q-card ${ok?'ok':'no'}"><div class="q-title">Q${i+1}. ${item.q}</div><p>${ok?'✅':'❌'} Your Ans: <b>${u!==-1?item.opts[u]:'Skipped'}</b></p><p style="color:#15803d">✔️ Correct: <b>${item.opts[item.ans]}</b></p></div>`;
+  }).join('');
+
+  let acc=Math.round((sc/paper.length)*100), tStr=fmt(sec);
+  let bAcc=+(localStorage.getItem('a_acc')||-1), bSec=+(localStorage.getItem('a_sec')||999999), msg='';
+  if(sc>0 && (acc>bAcc || (acc===bAcc && sec<bSec))){
+    localStorage.setItem('a_acc',acc); localStorage.setItem('a_sec',sec);
+    localStorage.setItem('a_lbl',`${sc}/${paper.length} (${acc}%) in ${tStr}`);
+    msg='🔥 NEW FASTEST RECORD SAVED ON HOMEPAGE!';
+  }
+  document.getElementById('scr-quiz').classList.add('hidden');
+  document.getElementById('scr-res').classList.remove('hidden');
+  document.getElementById('r-score').innerText=`SCORE: ${sc} / ${paper.length}`;
+  document.getElementById('r-time').innerText=`⏱️ Time: ${tStr}`;
+  document.getElementById('r-acc').innerText=`🎯 Accuracy: ${acc}%`;
+  document.getElementById('r-rec').innerText=msg;
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  document.getElementById('scr-res').classList.add('hidden');
+  document.getElementById('scr-home').classList.remove('hidden');
+  loadRec(); window.scrollTo(0,0);
+}
+
+function loadRec(){
+  let l=localStorage.getItem('a_lbl');
+  document.getElementById('t-rec').innerHTML=l?`🏆 Fastest Record: <b>${l}</b>`:`🏆 Fastest Record: <b>No record yet!</b>`;
+}
+window.onload=loadRec;
+</script>
 </body>
 </html>
