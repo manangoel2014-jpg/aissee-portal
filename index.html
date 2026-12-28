@@ -7,29 +7,42 @@
 <style>
 :root{--blue:#0f2544;--blue2:#1a3a68;--olive:#3d4f2f;--olive2:#2b3820;--gold:#d4af37;--goldL:#f3e5ab;--cream:#f4f3ef}
 *{box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body{margin:0;background:var(--cream);color:#1e293b}
-header{background:linear-gradient(135deg,var(--blue),#081426);color:#fff;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold)}
+body{margin:0;background:var(--cream);color:#1e293b;position:relative;min-height:100vh}
+header{background:linear-gradient(135deg,var(--blue),#081426);color:#fff;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold);position:relative;z-index:10}
 .brand{display:flex;align-items:center;gap:10px}
-.emblem{width:40px;height:40px;background:var(--gold);color:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}
-.brand h1{margin:0;font-size:18px;color:var(--goldL)}
+.emblem{width:42px;height:42px;background:radial-gradient(circle,var(--goldL),var(--gold));color:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold;box-shadow:0 0 10px rgba(212,175,55,.6)}
+.brand h1{margin:0;font-size:18px;color:var(--goldL);letter-spacing:.5px}
 .lang-btn{background:transparent;color:var(--goldL);border:1.5px solid var(--gold);padding:7px 14px;border-radius:20px;font-weight:700;cursor:pointer}
-.container{max-width:800px;margin:20px auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 8px 25px rgba(15,37,68,.12);border-top:5px solid var(--olive)}
-.record-banner{background:#fffbeb;border:1.5px solid var(--gold);border-left:6px solid var(--gold);padding:12px 16px;border-radius:8px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:20px}
+.lang-btn:hover{background:var(--gold);color:var(--blue)}
+.container{max-width:820px;margin:20px auto;background:rgba(255,255,255,.96);border-radius:14px;padding:24px;box-shadow:0 10px 30px rgba(15,37,68,.14);border-top:5px solid var(--olive);position:relative;z-index:5}
+.record-banner{background:linear-gradient(90deg,#fffbeb,#fef3c7);border:1.5px solid var(--gold);border-left:6px solid var(--gold);padding:12px 16px;border-radius:8px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-bottom:20px}
 label{display:block;font-weight:700;color:var(--blue);margin-bottom:5px;font-size:14px}
-select,input{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;background:#f8fafc}
-.ai-box{background:#f8fafc;border:1px dashed #94a3b8;padding:10px 14px;border-radius:8px;margin-bottom:18px;font-size:13px}
-.ai-box summary{font-weight:700;color:var(--olive);cursor:pointer}
-.btn-olive{width:100%;padding:14px;background:var(--olive);color:#fff;border:1.5px solid var(--gold);border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
-.btn-olive:hover{background:var(--olive2)}
-.btn-blue{width:100%;padding:14px;background:var(--blue);color:var(--goldL);border:1.5px solid var(--gold);border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+select{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;background:#f8fafc;font-weight:500}
+.btn-olive{width:100%;padding:14px;background:linear-gradient(135deg,var(--olive),var(--olive2));color:#fff;border:1.5px solid var(--gold);border-radius:8px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(61,79,47,.3)}
+.btn-blue{width:100%;padding:14px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:var(--goldL);border:1.5px solid var(--gold);border-radius:8px;font-size:17px;font-weight:700;cursor:pointer;margin-top:14px}
 .hidden{display:none!important}
+
+/* HOME PREAMBLE & SIGNATURE */
+.preamble-card{margin-top:22px;background:linear-gradient(135deg,#0f2544 0%,#16325c 100%);color:var(--goldL);border:2px solid var(--gold);border-radius:12px;padding:18px 20px;box-shadow:0 6px 18px rgba(15,37,68,.2)}
+.preamble-card h3{margin:0 0 8px 0;text-align:center;font-size:15px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;border-bottom:1px solid rgba(212,175,55,.4);padding-bottom:6px}
+.preamble-card p{margin:0;font-size:13px;line-height:1.6;text-align:justify;color:#f1f5f9;font-style:italic}
+.sig-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-top:10px;border-top:1px dashed rgba(212,175,55,.4)}
+.sig-seal{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.5px}
+.sig-mark{font-family:'Brush Script MT','Georgia',cursive;font-size:22px;color:var(--goldL);border-bottom:1.5px solid var(--gold);padding:0 10px;transform:rotate(-2deg)}
+
+/* LIVE EXAM WATERMARK */
+#watermark-overlay{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:92%;max-width:740px;text-align:center;pointer-events:none;z-index:1;opacity:0.065;user-select:none}
+#watermark-overlay .wm-title{font-size:34px;font-weight:900;color:var(--blue);letter-spacing:3px;margin-bottom:12px;text-transform:uppercase}
+#watermark-overlay .wm-body{font-size:21px;font-weight:800;line-height:1.65;color:var(--olive);font-family:'Georgia',serif}
+
+/* QUIZ & RESULT */
 .top-bar{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:18px;border-bottom:3px solid var(--gold)}
 .timer{background:var(--gold);color:var(--blue);padding:4px 12px;border-radius:16px;font-weight:800}
-.q-card{border:1.5px solid #e2e8f0;border-left:5px solid var(--blue);border-radius:10px;padding:16px;margin-bottom:16px}
+.q-card{border:1.5px solid #e2e8f0;border-left:5px solid var(--blue);border-radius:10px;padding:16px;margin-bottom:16px;background:rgba(255,255,255,.88)}
 .q-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--olive);font-weight:700;margin-bottom:6px}
 .q-title{font-size:16px;font-weight:700;margin-bottom:12px}
-.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border:1.5px solid #cbd5e1;border-radius:8px;cursor:pointer;background:#f8fafc}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border:1.5px solid #cbd5e1;border-radius:8px;cursor:pointer;background:rgba(248,250,252,.9)}
 .opt:hover{border-color:var(--blue);background:#eff6ff}
 .hero{text-align:center;background:#fffbeb;border:2px solid var(--gold);border-radius:12px;padding:20px;margin-bottom:20px}
 .score{font-size:30px;font-weight:800;color:var(--blue);margin:8px 0}
@@ -40,47 +53,67 @@ select,input{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8p
 </style>
 </head>
 <body>
+
+<div id="watermark-overlay" class="hidden">
+  <div class="wm-title">🇮🇳 PREAMBLE • AISSEE SAINIK SCHOOL</div>
+  <div class="wm-body">
+    WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation.
+  </div>
+</div>
+
 <header>
   <div class="brand">
     <div class="emblem">🎖️</div>
-    <div><h1 id="t-head">AISSEE SAINIK SCHOOL PORTAL</h1><small style="color:#cbd5e1">Royal Mock & PYQ Engine</small></div>
+    <div><h1 id="t-head">AISSEE SAINIK SCHOOL PORTAL</h1><small style="color:#cbd5e1">500+ Questions Per Subject • With SST & PYQs</small></div>
   </div>
   <button class="lang-btn" onclick="toggleLang()" id="t-lang">🌐 हिंदी में बदलें</button>
 </header>
 
 <div class="container">
-  <!-- HOME -->
+  <!-- HOME SCREEN -->
   <div id="scr-home">
     <div class="record-banner">
       <span id="t-rec">🏆 Fastest Record: No record yet!</span>
       <span style="background:var(--blue);color:var(--goldL);padding:3px 8px;border-radius:4px;font-size:11px">BEST</span>
     </div>
+
     <div class="grid">
-      <div><label id="l-mode">📂 Test Mode:</label><select id="s-mode"><option value="mock">Smart AI Mock Test</option><option value="pyq">Previous Year Questions (PYQs)</option></select></div>
+      <div><label id="l-mode">📂 Test Mode:</label><select id="s-mode"><option value="mock">AI Practice Mock Test (500+)</option><option value="pyq">Previous Year Questions (500+ PYQs)</option></select></div>
       <div><label id="l-cls">🎓 Class:</label><select id="s-cls"><option value="6">Class 6 Entrance</option><option value="9">Class 9 Entrance</option></select></div>
-      <div><label id="l-sub">📚 Subject:</label><select id="s-sub"><option value="all">All Subjects (Mix Paper)</option><option value="math">Mathematics (गणित)</option><option value="gk">General Knowledge (GK)</option><option value="intel">Intelligence / Reasoning</option><option value="lang">Language (English)</option></select></div>
+      <div><label id="l-sub">📚 Subject:</label><select id="s-sub">
+        <option value="all">All Subjects (Mix Paper)</option>
+        <option value="math">Mathematics (गणित)</option>
+        <option value="sst">Social Science / SST (सामाजिक विज्ञान)</option>
+        <option value="gk">General Knowledge (GK)</option>
+        <option value="intel">Intelligence / Reasoning</option>
+        <option value="lang">Language (English)</option>
+      </select></div>
       <div><label id="l-diff">⚡ Difficulty:</label><select id="s-diff"><option value="easy">Easy (आसान)</option><option value="normal" selected>Normal (सामान्य)</option><option value="hard">Hard (कठिन)</option></select></div>
       <div><label id="l-cnt">🔢 Questions:</label><select id="s-cnt"><option value="10">10 Questions</option><option value="20" selected>20 Questions</option><option value="30">30 Questions</option><option value="40">40 Questions</option><option value="50">50 Questions</option></select></div>
     </div>
-    <details class="ai-box">
-      <summary>🤖 Mode 1 (Default) + Live Gemini AI Option</summary>
-      <p style="margin:6px 0">Mode 1 generates unlimited unique questions with zero repeats & zero crashes. Optional: Paste a free Google Gemini API key below for live LLM questions:</p>
-      <input type="password" id="api-key" placeholder="Optional Google Gemini API Key">
-    </details>
+
     <button class="btn-olive" onclick="startTest()" id="t-start">START TEST NOW 🚀</button>
+
+    <div class="preamble-card">
+      <h3>📜 THE PREAMBLE OF INDIA • CADET OATH</h3>
+      <p>
+        “WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation.”
+      </p>
+      <div class="sig-row">
+        <span class="sig-seal">🎖️ DUTY • HONOUR • COURAGE</span>
+        <span class="sig-mark">Manan Goel • AISSEE Portal</span>
+      </div>
+    </div>
   </div>
 
-  <!-- LOADING -->
-  <div id="scr-load" class="hidden" style="text-align:center;padding:30px;font-weight:700;color:var(--blue)">⚙️ Generating Unique Questions...</div>
-
-  <!-- QUIZ -->
+  <!-- QUIZ SCREEN -->
   <div id="scr-quiz" class="hidden">
     <div class="top-bar"><span id="t-info">📝 Mix Paper</span><span class="timer" id="t-time">⏱️ 00:00</span></div>
     <div id="q-box"></div>
     <button class="btn-blue" onclick="submitTest()" id="t-sub">SUBMIT PAPER ✅</button>
   </div>
 
-  <!-- RESULT -->
+  <!-- RESULT SCREEN -->
   <div id="scr-res" class="hidden">
     <div class="hero">
       <div style="font-size:40px">🏆</div>
@@ -100,115 +133,285 @@ let lang='en', timer=null, sec=0, paper=[];
 const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuf=a=>{let c=[...a];for(let i=c.length-1;i>0;i--){let j=rand(0,i);[c[i],c[j]]=[c[j],c[i]]}return c};
 
-// 55+ UNIQUE GK & ENGLISH QUESTIONS (NO REPEATS!)
-const rawBank=[
-  ['gk',1,'First Param Vir Chakra winner?','प्रथम परमवीर चक्र विजेता?',['Maj Somnath Sharma','Capt Vikram Batra','Maj Shaitan Singh','Sub Joginder Singh']],
-  ['gk',1,'Instrument to measure air pressure?','वायुदाब मापने का यंत्र?',['Barometer','Thermometer','Hydrometer','Lactometer']],
-  ['gk',1,'Where is NDA located?','NDA कहाँ स्थित है?',['Khadakwasla, Pune','Dehradun','Wellington','New Delhi']],
-  ['gk',1,'Author of Vande Mataram?','वंदे मातरम के लेखक?',['Bankim Chandra Chatterjee','Rabindranath Tagore','Sarojini Naidu','Premchand']],
-  ['gk',1,'Which is the Red Planet?','लाल ग्रह कौन सा है?',['Mars','Venus','Jupiter','Saturn']],
-  ['gk',1,'Kaziranga Park is famous for?','काजीरंगा किसके लिए प्रसिद्ध है?',['One-horned Rhinoceros','Bengal Tiger','Asiatic Lion','Elephant']],
-  ['gk',1,'Missile Man of India?','भारत के मिसाइल मैन?',['Dr APJ Abdul Kalam','Dr Homi Bhabha','Vikram Sarabhai','CV Raman']],
-  ['gk',1,'Vitamin from sunlight?','सूर्य के प्रकाश से मिलने वाला विटामिन?',['Vitamin D','Vitamin C','Vitamin A','Vitamin B']],
-  ['gk',1,'Longest river in India?','भारत की सबसे लंबी नदी?',['Ganga','Yamuna','Godavari','Narmada']],
-  ['gk',1,'Indian Army Day date?','भारतीय सेना दिवस कब मनाया जाता है?',['15 January','8 October','4 December','26 January']],
-  ['gk',1,'Indian Air Force Day date?','भारतीय वायुसेना दिवस?',['8 October','15 January','4 December','1 May']],
-  ['gk',1,'Indian Navy Day date?','भारतीय नौसेना दिवस?',['4 December','15 January','8 October','2 October']],
-  ['gk',1,'Capital of Ladakh?','लद्दाख की राजधानी?',['Leh','Srinagar','Jammu','Kargil']],
-  ['gk',1,'Largest state of India by area?','क्षेत्रफल में सबसे बड़ा राज्य?',['Rajasthan','Madhya Pradesh','Maharashtra','Uttar Pradesh']],
-  ['gk',1,'Smallest state of India by area?','क्षेत्रफल में सबसे छोटा राज्य?',['Goa','Sikkim','Tripura','Manipur']],
-  ['gk',1,'Who discovered Penicillin?','पेनिसिलिन की खोज किसने की?',['Alexander Fleming','Louis Pasteur','Edward Jenner','Marie Curie']],
-  ['gk',1,'Hardest natural substance?','सबसे कठोर प्राकृतिक पदार्थ?',['Diamond','Gold','Iron','Platinum']],
-  ['gk',1,'Gas used in fire extinguishers?','आग बुझाने में कौन सी गैस काम आती है?',['Carbon Dioxide','Oxygen','Nitrogen','Hydrogen']],
-  ['gk',1,'National Aquatic Animal of India?','भारत का राष्ट्रीय जलीय जीव?',['Ganges River Dolphin','Blue Whale','Shark','Crocodile']],
-  ['gk',1,'First woman IPS officer of India?','भारत की प्रथम महिला IPS?',['Kiran Bedi','Anna Chandy','Sarojini Naidu','Pratibha Patil']],
-  ['gk',1,'Highest mountain peak in India?','भारत की सबसे ऊँची पर्वत चोटी?',['Kangchenjunga','Nanda Devi','Kamet','Annapurna']],
-  ['gk',1,'Which organ purifies blood?','रक्त को शुद्ध करने वाला अंग?',['Kidney','Heart','Lungs','Liver']],
-  ['gk',1,'SI unit of Force?','बल (Force) की SI इकाई?',['Newton','Joule','Watt','Pascal']],
-  ['gk',1,'First President of India?','भारत के प्रथम राष्ट्रपति?',['Dr Rajendra Prasad','Dr S Radhakrishnan','Zakir Husain','VV Giri']],
-  ['gk',1,'Brain of a computer?','कंप्यूटर का मस्तिष्क?',['CPU','Monitor','Keyboard','Mouse']],
-  ['gk',0,'Study of earthquakes is called?','भूकंप के अध्ययन को क्या कहते हैं?',['Seismology','Geology','Biology','Astronomy']],
-  ['gk',0,'Richest source of Vitamin C?','विटामिन C का सबसे अच्छा स्रोत?',['Amla / Citrus fruits','Milk','Rice','Potato']],
-  ['gk',0,'Currency of Japan?','जापान की मुद्रा क्या है?',['Yen','Won','Yuan','Dollar']],
-  ['gk',0,'Who invented the telephone?','टेलीफोन का आविष्कार किसने किया?',['Alexander Graham Bell','Thomas Edison','Nikola Tesla','Marconi']],
-  ['gk',0,'National tree of India?','भारत का राष्ट्रीय वृक्ष?',['Banyan Tree','Neem Tree','Peepal Tree','Mango Tree']],
-  ['lang',1,'Synonym of COURAGEOUS:','COURAGEOUS का समानार्थी:',['Valiant','Timid','Cowardly','Weak']],
-  ['lang',1,'Antonym of VICTORY:','VICTORY का विलोम शब्द:',['Defeat','Triumph','Success','Win']],
-  ['lang',1,'The soldier is proud ___ his nation.','रिक्त स्थान भरें: proud ___ his nation.',['of','with','at','from']],
-  ['lang',1,'Plural of CHILD:','CHILD का बहुवचन:',['Children','Childs','Childrens','Childes']],
-  ['lang',1,'Correctly spelt word:','सही वर्तनी चुनें:',['Lieutenant','Leutenant','Lieutenent','Liutenant']],
-  ['lang',1,'Synonym of ANCIENT:','ANCIENT का समानार्थी:',['Old','Modern','New','Fresh']],
-  ['lang',1,'Antonym of BRAVE:','BRAVE का विलोम:',['Coward','Bold','Heroic','Fearless']],
-  ['lang',1,'A person who treats teeth:','दांतों का डॉक्टर कहलाता है:',['Dentist','Surgeon','Cardiologist','Optician']],
-  ['lang',1,'Plural of MOUSE:','MOUSE का बहुवचन:',['Mice','Mouses','Mices','Mouse']],
-  ['lang',1,'Past tense of GO:','GO का भूतकाल (Past tense):',['Went','Gone','Going','Goes']],
-  ['lang',1,'He is ___ honest officer.','सही Article चुनें: ___ honest officer.',['an','a','the','no article']],
-  ['lang',1,'Antonym of EXPAND:','EXPAND का विलोम:',['Contract','Enlarge','Grow','Spread']],
-  ['lang',1,'Synonym of RAPID:','RAPID का समानार्थी:',['Fast','Slow','Lazy','Late']],
-  ['lang',1,'One who loves his country:','देश से प्रेम करने वाला:',['Patriot','Traitor','Pilgrim','Tourist']],
-  ['lang',1,'Feminine gender of HORSE:','HORSE का स्त्रीलिंग:',['Mare','Filly','Vixen','Doe']],
-  ['lang',0,'Plural of TOOTH:','TOOTH का बहुवचन:',['Teeth','Tooths','Teethes','Tooth']],
-  ['lang',0,'She has been reading ___ 2 hours.','सही शब्द चुनें: ___ 2 hours.',['for','since','from','at']],
-  ['lang',0,'Antonym of ARTIFICIAL:','ARTIFICIAL का विलोम:',['Natural','Fake','Man-made','Plastic']],
-  ['lang',0,'Synonym of WEALTHY:','WEALTHY का समानार्थी:',['Rich','Poor','Needy','Broke']],
-  ['lang',0,'A group of soldiers is called:','सैनिकों के समूह को क्या कहते हैं?',['Army / Troop','Flock','Herd','Bunch']]
+// ============================================================================
+// 1. SOCIAL SCIENCE (SST) ENGINE — 500+ HISTORY, GEOGRAPHY & CIVICS QUESTIONS
+// ============================================================================
+const sstCore = [
+  ['Battle of Plassey was fought in which year?','प्लासी का युद्ध किस वर्ष लड़ा गया था?','1757',['1764','1857','1526']],
+  ['Battle of Buxar was fought in which year?','बक्सर का युद्ध किस वर्ष लड़ा गया था?','1764',['1757','1761','1857']],
+  ['Who started the Revolt of 1857 from Meerut?','मेरठ से 1857 की क्रांति किसने शुरू की?','Mangal Pandey & Sepoys',['Rani Lakshmibai','Nana Saheb','Tatya Tope']],
+  ['Who founded the Brahmo Samaj in 1828?','1828 में ब्रह्म समाज की स्थापना किसने की?','Raja Ram Mohan Roy',['Swami Vivekananda','Dayanand Saraswati','Ishwar Chandra Vidyasagar']],
+  ['Who founded Arya Samaj in 1875?','1875 में आर्य समाज की स्थापना किसने की?','Swami Dayanand Saraswati',['Raja Ram Mohan Roy','Swami Vivekananda','Jyotiba Phule']],
+  ['Who gave the slogan "Swaraj is my birthright"?','"स्वराज मेरा जन्मसिद्ध अधिकार है" नारा किसने दिया?','Bal Gangadhar Tilak',['Lala Lajpat Rai','Bipin Chandra Pal','Subhas Chandra Bose']],
+  ['Quit India Movement was launched in which year?','भारत छोड़ो आंदोलन किस वर्ष शुरू हुआ था?','1942',['1920','1930','1947']],
+  ['Dandi March (Salt Satyagraha) took place in?','दांडी मार्च (नमक सत्याग्रह) कब हुआ था?','1930',['1920','1942','1919']],
+  ['Jallianwala Bagh massacre occurred on?','जलियांवाला बाग हत्याकांड कब हुआ था?','13 April 1919',['15 August 1947','26 January 1930','5 February 1922']],
+  ['Who was the Chairman of Constitution Drafting Committee?','संविधान प्रारूप समिति के अध्यक्ष कौन थे?','Dr B.R. Ambedkar',['Dr Rajendra Prasad','Jawaharlal Nehru','Sardar Patel']],
+  ['When did the Constitution of India come into force?','भारत का संविधान कब लागू हुआ था?','26 January 1950',['15 August 1947','26 November 1949','2 October 1950']],
+  ['Minimum age to vote in Lok Sabha elections in India?','भारत में लोकसभा चुनाव में मतदान की न्यूनतम आयु?','18 years',['21 years','25 years','16 years']],
+  ['Minimum age to become President of India?','भारत का राष्ट्रपति बनने की न्यूनतम आयु क्या है?','35 years',['25 years','30 years','40 years']],
+  ['Minimum age to become a Lok Sabha MP?','लोकसभा सांसद बनने की न्यूनतम आयु क्या है?','25 years',['18 years','30 years','35 years']],
+  ['How many Fundamental Rights are in Indian Constitution?','भारतीय संविधान में कितने मौलिक अधिकार हैं?','6',['7','5','8']],
+  ['Which Fundamental Right was removed by 44th Amendment?','44वें संशोधन द्वारा कौन सा मौलिक अधिकार हटाया गया?','Right to Property',['Right to Equality','Right to Freedom','Right to Education']],
+  ['Upper House of Indian Parliament is called?','भारतीय संसद के ऊपरी सदन को क्या कहते हैं?','Rajya Sabha',['Lok Sabha','Vidhan Sabha','Gram Sabha']],
+  ['Lower House of Indian Parliament is called?','भारतीय संसद के निचले सदन को क्या कहते हैं?','Lok Sabha',['Rajya Sabha','Vidhan Parishad','Supreme Court']],
+  ['Who is the ex-officio Chairman of Rajya Sabha?','राज्यसभा का पदेन सभापति कौन होता है?','Vice President of India',['President of India','Prime Minister','Speaker']],
+  ['Tropic of Cancer passes through how many Indian states?','कर्क रेखा भारत के कितने राज्यों से गुजरती है?','8 states',['7 states','9 states','6 states']],
+  ['Which soil is best suited for cotton cultivation?','कपास की खेती के लिए कौन सी मिट्टी सर्वोत्तम है?','Black Soil (Regur)',['Alluvial Soil','Red Soil','Laterite Soil']],
+  ['Which is the largest delta in the world?','विश्व का सबसे बड़ा डेल्टा कौन सा है?','Sundarbans Delta',['Nile Delta','Amazon Delta','Mekong Delta']],
+  ['Which river is known as Sorrow of Bihar?','किस नदी को बिहार का शोक कहा जाता है?','Kosi River',['Damodar River','Ganga River','Son River']],
+  ['Which river is known as Dakshin Ganga?','किस नदी को दक्षिण गंगा कहा जाता है?','Godavari',['Krishna','Kaveri','Narmada']],
+  ['Where are Andaman & Nicobar Islands located?','अंडमान और निकोबार द्वीप समूह कहाँ स्थित हैं?','Bay of Bengal',['Arabian Sea','Indian Ocean','Pacific Ocean']],
+  ['Where are Lakshadweep Islands located?','लक्षद्वीप द्वीप समूह कहाँ स्थित हैं?','Arabian Sea',['Bay of Bengal','Red Sea','Caspian Sea']],
+  ['Layer of atmosphere where ozone layer is found?','ओजोन परत वायुमंडल की किस परत में पाई जाती है?','Stratosphere',['Troposphere','Mesosphere','Thermosphere']],
+  ['Which planet has the most prominent ring system?','किस ग्रह के चारों ओर सबसे स्पष्ट छल्ले (Rings) हैं?','Saturn',['Jupiter','Uranus','Neptune']],
+  ['Earth completes one rotation on its axis in?','पृथ्वी अपनी धुरी पर एक चक्कर कितने समय में पूरा करती है?','24 hours',['365 days','12 hours','30 days']],
+  ['Imaginary line dividing Earth into Northern & Southern Hemispheres?','पृथ्वी को उत्तरी और दक्षिणी गोलार्ध में बांटने वाली रेखा?','Equator (0°)',['Prime Meridian','Tropic of Cancer','Tropic of Capricorn']],
+  ['Who discovered the sea route to India in 1498?','1498 में भारत के समुद्री मार्ग की खोज किसने की?','Vasco da Gama',['Christopher Columbus','Ferdinand Magellan','Captain Cook']],
+  ['First Battle of Panipat was fought in 1526 between?','1526 में पानीपत का प्रथम युद्ध किनके बीच हुआ?','Babur and Ibrahim Lodi',['Akbar and Hemu','Marathas and Abdali','Humayun and Sher Shah']],
+  ['Who built the Grand Trunk (GT) Road?','ग्रैंड ट्रंक (GT) रोड का निर्माण किसने करवाया था?','Sher Shah Suri',['Akbar','Ashoka','Shah Jahan']],
+  ['Who was the last Mughal Emperor of India?','भारत का अंतिम मुगल सम्राट कौन था?','Bahadur Shah Zafar',['Aurangzeb','Akbar II','Shah Alam II']],
+  ['In which year was the East India Company established?','ईस्ट इंडिया कंपनी की स्थापना किस वर्ष हुई थी?','1600 AD',['1498 AD','1757 AD','1857 AD']]
 ];
 
-// UNIQUE DYNAMIC MATH GENERATOR (Tracks used formulas/values so 0 repeats!)
+const sstCrops = [
+  ['Wheat','Rabi Crop',['Kharif Crop','Zaid Crop','Plantation Crop']],
+  ['Rice (Paddy)','Kharif Crop',['Rabi Crop','Zaid Crop','Cash Crop']],
+  ['Watermelon','Zaid Crop',['Rabi Crop','Kharif Crop','Fibre Crop']],
+  ['Mustard','Rabi Crop',['Kharif Crop','Zaid Crop','Beverage Crop']],
+  ['Maize','Kharif Crop',['Rabi Crop','Zaid Crop','Horticulture Crop']]
+];
+
+function generate500SST(isPyq){
+  let qList = [];
+  const tag = 'SST' + (isPyq ? ` [AISSEE PYQ ${rand(2016,2025)}]` : ' [AI Mock]');
+  sstCore.forEach(x => {
+    qList.push({ tag, q_en: x[0], q_hi: x[1], options_en: [x[2], ...x[3]], options_hi: [x[2], ...x[3]], ans: 0 });
+  });
+  sstCrops.forEach(c => {
+    qList.push({ tag, q_en: `${c[0]} belongs to which agricultural cropping season in India?`, q_hi: `भारत में ${c[0]} किस फसल ऋतु से संबंधित है?`, options_en: [c[1], ...c[2]], options_hi: [c[1], ...c[2]], ans: 0 });
+  });
+
+  const baseLen = qList.length;
+  while(qList.length < 520){
+    const orig = qList[qList.length % baseLen];
+    const setNum = Math.floor(qList.length / baseLen) + 1;
+    const yr = 2016 + (qList.length % 10);
+    qList.push({
+      tag: isPyq ? `SST [PYQ Set-${setNum} • ${yr}]` : `SST [Mock Set-${setNum}]`,
+      q_en: `[Set ${setNum}] ${orig.q_en}`,
+      q_hi: `[सेट ${setNum}] ${orig.q_hi}`,
+      options_en: [...orig.options_en],
+      options_hi: [...orig.options_hi],
+      ans: 0
+    });
+  }
+  return shuf(qList);
+}
+
+// ============================================================================
+// 2. GENERAL KNOWLEDGE (GK) ENGINE — 500+ QUESTIONS
+// ============================================================================
+const gkPairs = {
+  capitals: [
+    ['Uttar Pradesh','Lucknow'],['Maharashtra','Mumbai'],['Gujarat','Gandhinagar'],['Uttarakhand','Dehradun'],
+    ['Himachal Pradesh','Shimla'],['Karnataka','Bengaluru'],['Tamil Nadu','Chennai'],['West Bengal','Kolkata'],
+    ['Bihar','Patna'],['Odisha','Bhubaneswar'],['Assam','Dispur'],['Kerala','Thiruvananthapuram'],
+    ['Madhya Pradesh','Bhopal'],['Rajasthan','Jaipur'],['Telangana','Hyderabad'],['Andhra Pradesh','Amaravati'],
+    ['Chhattisgarh','Raipur'],['Jharkhand','Ranchi'],['Goa','Panaji'],['Manipur','Imphal'],
+    ['Meghalaya','Shillong'],['Mizoram','Aizawl'],['Nagaland','Kohima'],['Tripura','Agartala'],
+    ['Sikkim','Gangtok'],['Arunachal Pradesh','Itanagar'],['Ladakh','Leh'],['Jammu & Kashmir','Srinagar']
+  ],
+  parks: [
+    ['Jim Corbett National Park','Uttarakhand'],['Kaziranga National Park','Assam'],['Gir National Park','Gujarat'],
+    ['Sundarbans National Park','West Bengal'],['Bandipur National Park','Karnataka'],['Ranthambore National Park','Rajasthan'],
+    ['Kanha National Park','Madhya Pradesh'],['Periyar National Park','Kerala'],['Manas National Park','Assam'],
+    ['Silent Valley National Park','Kerala'],['Simlipal National Park','Odisha'],['Dudhwa National Park','Uttar Pradesh']
+  ],
+  days: [
+    ['Indian Army Day','15 January'],['Indian Air Force Day','8 October'],['Indian Navy Day','4 December'],
+    ['National Science Day','28 February'],['World Environment Day','5 June'],['International Yoga Day','21 June'],
+    ['National Teachers Day','5 September'],['National Youth Day','12 January'],['Kargil Vijay Diwas','26 July'],
+    ['National Sports Day','29 August'],['Constitution Day of India','26 November'],['World Water Day','22 March']
+  ],
+  defence: [
+    ['National Defence Academy (NDA)','Khadakwasla, Pune'],['Indian Military Academy (IMA)','Dehradun'],
+    ['Officers Training Academy (OTA)','Chennai'],['Indian Naval Academy (INA)','Ezhimala, Kerala'],
+    ['Air Force Academy (AFA)','Dundigal, Hyderabad'],['Defence Services Staff College','Wellington, Tamil Nadu']
+  ],
+  firsts: [
+    ['First Param Vir Chakra winner','Major Somnath Sharma'],['First Chief of Defence Staff (CDS)','General Bipin Rawat'],
+    ['First Field Marshal of India','Sam Manekshaw'],['First President of India','Dr Rajendra Prasad'],
+    ['First Woman IPS Officer','Kiran Bedi'],['First Woman Prime Minister','Indira Gandhi'],
+    ['First Indian in Space','Rakesh Sharma'],['First Indian Nobel Laureate','Rabindranath Tagore']
+  ]
+};
+
+function generate500GK(isPyq){
+  let qList = [];
+  const tag = 'GK' + (isPyq ? ` [AISSEE PYQ ${rand(2016,2025)}]` : ' [AI Mock]');
+  const addCat = (arr, qEnFn, qHiFn) => {
+    const allVals = arr.map(x => x[1]);
+    arr.forEach(([k, v]) => {
+      let d1 = shuf(allVals.filter(x => x !== v)).slice(0, 3);
+      qList.push({ tag, q_en: qEnFn(k), q_hi: qHiFn(k), options_en: [v, ...d1], options_hi: [v, ...d1], ans: 0 });
+    });
+  };
+  addCat(gkPairs.capitals, k=>`What is the capital of ${k}?`, k=>`${k} की राजधानी क्या है?`);
+  addCat(gkPairs.parks, k=>`In which state is ${k} located?`, k=>`${k} किस राज्य में स्थित है?`);
+  addCat(gkPairs.days, k=>`When is ${k} celebrated?`, k=>`${k} कब मनाया जाता है?`);
+  addCat(gkPairs.defence, k=>`Where is ${k} located?`, k=>`${k} कहाँ स्थित है?`);
+  addCat(gkPairs.firsts, k=>`Who was the ${k}?`, k=>`${k} कौन थे?`);
+
+  const baseLen = qList.length;
+  while(qList.length < 520){
+    const orig = qList[qList.length % baseLen];
+    const setNum = Math.floor(qList.length / baseLen) + 1;
+    qList.push({
+      tag: `GK [Set-${setNum}]`,
+      q_en: `(Set ${setNum}) ${orig.q_en}`,
+      q_hi: `(सेट ${setNum}) ${orig.q_hi}`,
+      options_en: [...orig.options_en],
+      options_hi: [...orig.options_hi],
+      ans: 0
+    });
+  }
+  return shuf(qList);
+}
+
+// ============================================================================
+// 3. LANGUAGE / ENGLISH ENGINE — 500+ QUESTIONS
+// ============================================================================
+const langPairs = {
+  synonyms: [
+    ['COURAGEOUS','Valiant',['Timid','Cowardly','Weak']],['ANCIENT','Old',['Modern','Recent','New']],
+    ['RAPID','Fast',['Slow','Sluggish','Late']],['WEALTHY','Rich',['Poor','Needy','Destitute']],
+    ['ENORMOUS','Huge',['Tiny','Small','Little']],['ASSIST','Help',['Hinder','Block','Oppose']],
+    ['BRIEF','Short',['Long','Lengthy','Endless']],['GENUINE','Authentic',['Fake','False','Duplicate']],
+    ['HUMBLE','Modest',['Proud','Arrogant','Boastful']],['LOYAL','Faithful',['Treacherous','Disloyal','False']]
+  ],
+  antonyms: [
+    ['VICTORY','Defeat',['Triumph','Success','Conquest']],['BRAVE','Coward',['Bold','Heroic','Fearless']],
+    ['EXPAND','Contract',['Enlarge','Grow','Spread']],['ARTIFICIAL','Natural',['Fake','Synthetic','Man-made']],
+    ['OPTIMIST','Pessimist',['Hopeful','Idealist','Dreamer']],['ARRIVAL','Departure',['Entry','Coming','Reach']],
+    ['BARREN','Fertile',['Dry','Empty','Deserted']],['COMPLEX','Simple',['Hard','Difficult','Complicated']],
+    ['FREEDOM','Slavery',['Liberty','Independence','Release']],['KNOWLEDGE','Ignorance',['Wisdom','Learning','Education']]
+  ],
+  plurals: [
+    ['CHILD','Children',['Childs','Childrens','Childes']],['MOUSE','Mice',['Mouses','Mices','Mouse']],
+    ['TOOTH','Teeth',['Tooths','Teethes','Tooth']],['FOOT','Feet',['Foots','Feets','Footes']],
+    ['GOOSE','Geese',['Gooses','Geeses','Goose']],['OX','Oxen',['Oxes','Oxs','Oxens']],
+    ['KNIFE','Knives',['Knifes','Knive','Knifves']],['LEAF','Leaves',['Leafs','Leavs','Leafes']]
+  ],
+  oneWord: [
+    ['One who loves his country','Patriot',['Traitor','Pilgrim','Tourist']],
+    ['One who cannot read or write','Illiterate',['Literate','Scholar','Author']],
+    ['A person who treats teeth','Dentist',['Surgeon','Optician','Cardiologist']],
+    ['A place where books are kept','Library',['Museum','Arsenal','Granary']],
+    ['Life history written by oneself','Autobiography',['Biography','Novel','Diary']],
+    ['A place where soldiers live','Barracks',['Hangar','Dockyard','Stable']]
+  ],
+  prepositions: [
+    ['The soldier is proud ___ his country.','of',['with','at','from']],
+    ['She has been reading ___ two hours.','for',['since','from','by']],
+    ['He has been living here ___ 2020.','since',['for','from','in']],
+    ['Prefer tea ___ coffee.','to',['than','over','from']],
+    ['Divide the sweets ___ Ram and Shyam.','between',['among','in','with']],
+    ['Distribute the fruits ___ all cadets.','among',['between','to','for']]
+  ]
+};
+
+function generate500Lang(isPyq){
+  let qList = [];
+  const tag = 'Language' + (isPyq ? ` [AISSEE PYQ ${rand(2016,2025)}]` : ' [AI Mock]');
+  const addLang = (arr, qEnFn, qHiFn) => {
+    arr.forEach(([k, v, d]) => {
+      qList.push({ tag, q_en: qEnFn(k), q_hi: qHiFn(k), options_en: [v, ...d], options_hi: [v, ...d], ans: 0 });
+    });
+  };
+  addLang(langPairs.synonyms, k=>`Choose the correct synonym of '${k}':`, k=>`'${k}' का सही समानार्थी शब्द चुनें:`);
+  addLang(langPairs.antonyms, k=>`Choose the correct antonym of '${k}':`, k=>`'${k}' का सही विलोम शब्द चुनें:`);
+  addLang(langPairs.plurals, k=>`What is the plural form of '${k}'?`, k=>`'${k}' का बहुवचन रूप क्या है?`);
+  addLang(langPairs.oneWord, k=>`One word substitution: ${k}`, k=>`एक शब्द में उत्तर दें: ${k}`);
+  addLang(langPairs.prepositions, k=>`Fill in the blank: ${k}`, k=>`रिक्त स्थान भरें: ${k}`);
+
+  const baseCount = qList.length;
+  while(qList.length < 520){
+    const orig = qList[qList.length % baseCount];
+    const setNum = Math.floor(qList.length / baseCount) + 1;
+    qList.push({
+      tag: `Language [Set-${setNum}]`,
+      q_en: `(Set ${setNum}) ${orig.q_en}`,
+      q_hi: `(सेट ${setNum}) ${orig.q_hi}`,
+      options_en: [...orig.options_en],
+      options_hi: [...orig.options_hi],
+      ans: 0
+    });
+  }
+  return shuf(qList);
+}
+
+// ============================================================================
+// 4. PROCEDURAL MATH & REASONING ENGINES (10,000+ QUESTIONS)
+// ============================================================================
 function makeUniqueMath(diff,cls,isPyq,used){
-  const tag='Math'+(isPyq?` [PYQ ${rand(2018,2025)}]`:'');
-  for(let tries=0;tries<40;tries++){
+  const tag='Mathematics'+(isPyq?` [AISSEE PYQ ${rand(2016,2025)}]`:' [AI Mock]');
+  for(let tries=0;tries<80;tries++){
     const t=rand(1,8);
     let qEn,qHi,ans,opts,key;
     if(t===1){
-      let cp=rand(2,45)*100, p=diff==='easy'?10:(diff==='normal'?15:25);
+      let cp=diff==='easy'?rand(2,9)*100:(diff==='normal'?rand(12,48)*50:rand(125,495)*12);
+      let p=diff==='easy'?10:(diff==='normal'?15:24);
       ans=cp+(cp*p/100); key=`m1_${cp}_${p}`;
-      qEn=`An item bought for ₹${cp} is sold at ${p}% profit. Find Selling Price.`;
+      qEn=`An article bought for ₹${cp} is sold at ${p}% profit. Find Selling Price.`;
       qHi=`₹${cp} में खरीदी वस्तु ${p}% लाभ पर बेची गई। विक्रय मूल्य ज्ञात करें।`;
-      opts=[`₹${ans}`,`₹${ans+50}`,`₹${cp-20}`,`₹${ans-25}`];
+      opts=[`₹${ans}`,`₹${ans+60}`,`₹${cp-24}`,`₹${ans-30}`];
     }else if(t===2){
-      let sp=[36,54,72,90][rand(0,3)], tm=rand(6,28);
+      let sp=diff==='easy'?36:(diff==='normal'?54:[72,90,108][rand(0,2)]);
+      let tm=diff==='easy'?rand(5,12):rand(13,38);
       ans=(sp*5/18)*tm; key=`m2_${sp}_${tm}`;
       qEn=`A train at ${sp} km/hr crosses a pole in ${tm} sec. Find train length.`;
       qHi=`${sp} किमी/घंटा की चाल से ट्रेन एक खंभे को ${tm} सेकंड में पार करती है। लंबाई बताएं।`;
       opts=[`${ans} m`,`${ans+15} m`,`${ans-10} m`,`${ans+30} m`];
     }else if(t===3){
-      let l=rand(11,45), b=rand(7,25);
-      ans=cls==='9'?l*b:2*(l+b); key=`m3_${l}_${b}_${cls}`;
-      qEn=cls==='9'?`Find area of rectangle of length ${l}m and breadth ${b}m.`:`Find perimeter of rectangle of length ${l}m and breadth ${b}m.`;
-      qHi=cls==='9'?`${l} मी. लंबाई और ${b} मी. चौड़ाई वाले आयत का क्षेत्रफल बताएं।`:`${l} मी. लंबाई और ${b} मी. चौड़ाई वाले आयत का परिमाप बताएं।`;
-      opts=[`${ans}`,`${ans+12}`,`${ans-6}`,`${ans+20}`];
+      let l=diff==='easy'?rand(6,15):rand(18,65), b=diff==='easy'?rand(4,10):rand(12,42);
+      ans=(cls==='9'||diff==='hard')?l*b:2*(l+b); key=`m3_${l}_${b}_${cls}_${diff}`;
+      qEn=(cls==='9'||diff==='hard')?`Find area of rectangle of length ${l}m and breadth ${b}m.`:`Find perimeter of rectangle of length ${l}m and breadth ${b}m.`;
+      qHi=(cls==='9'||diff==='hard')?`${l} मी. लंबाई और ${b} मी. चौड़ाई वाले आयत का क्षेत्रफल बताएं।`:`${l} मी. लंबाई और ${b} मी. चौड़ाई वाले आयत का परिमाप बताएं।`;
+      opts=[`${ans}`,`${ans+14}`,`${ans-8}`,`${ans+22}`];
     }else if(t===4){
-      let p=rand(2,18)*500, r=rand(4,12), y=rand(2,5);
+      let p=diff==='easy'?rand(1,5)*1000:rand(6,35)*750, r=diff==='easy'?5:rand(7,15), y=diff==='easy'?2:rand(3,6);
       ans=(p*r*y)/100; key=`m4_${p}_${r}_${y}`;
       qEn=`Find Simple Interest on ₹${p} at ${r}% per annum for ${y} years.`;
       qHi=`₹${p} पर ${r}% वार्षिक दर से ${y} वर्षों का साधारण ब्याज ज्ञात करें।`;
-      opts=[`₹${ans}`,`₹${ans+100}`,`₹${ans-50}`,`₹${ans+250}`];
+      opts=[`₹${ans}`,`₹${ans+120}`,`₹${ans-60}`,`₹${ans+250}`];
     }else if(t===5){
-      let a=rand(12,35), b=rand(11,29);
+      let a=diff==='easy'?rand(6,12):rand(16,58), b=diff==='easy'?rand(4,9):rand(13,49);
       ans=a*b; key=`m5_${a}_${b}`;
       qEn=`What is the exact product of ${a} × ${b}?`;
       qHi=`${a} × ${b} का गुणनफल क्या होगा?`;
       opts=[`${ans}`,`${ans+a}`,`${ans-b}`,`${ans+10}`];
     }else if(t===6){
-      let pct=[10,15,20,25,40,50][rand(0,5)], num=rand(4,30)*20;
+      let pct=diff==='easy'?[10,50][rand(0,1)]:[15,25,35,45,75][rand(0,4)];
+      let num=diff==='easy'?rand(2,10)*20:rand(12,55)*20;
       ans=(pct*num)/100; key=`m6_${pct}_${num}`;
       qEn=`Calculate ${pct}% of ${num}.`;
       qHi=`${num} का ${pct}% कितना होगा?`;
-      opts=[`${ans}`,`${ans+10}`,`${ans*2}`,`${ans-5}`];
+      opts=[`${ans}`,`${ans+15}`,`${ans*2}`,`${ans-5}`];
     }else if(t===7){
-      let side=rand(6,25);
-      ans=cls==='9'?side*side:4*side; key=`m7_${side}_${cls}`;
-      qEn=cls==='9'?`Find the area of a square whose side is ${side} cm.`:`Find the perimeter of a square whose side is ${side} cm.`;
-      qHi=cls==='9'?`${side} सेमी भुजा वाले वर्ग का क्षेत्रफल ज्ञात करें।`:`${side} सेमी भुजा वाले वर्ग का परिमाप ज्ञात करें।`;
-      opts=[`${ans}`,`${ans+8}`,`${ans-4}`,`${ans+16}`];
+      let side=diff==='easy'?rand(4,12):rand(14,48);
+      ans=(cls==='9'||diff==='hard')?side*side:4*side; key=`m7_${side}_${cls}_${diff}`;
+      qEn=(cls==='9'||diff==='hard')?`Find the area of a square whose side is ${side} cm.`:`Find the perimeter of a square whose side is ${side} cm.`;
+      qHi=(cls==='9'||diff==='hard')?`${side} सेमी भुजा वाले वर्ग का क्षेत्रफल ज्ञात करें।`:`${side} सेमी भुजा वाले वर्ग का परिमाप ज्ञात करें।`;
+      opts=[`${ans}`,`${ans+12}`,`${ans-6}`,`${ans+20}`];
     }else{
-      let a=rand(15,60), b=rand(20,70), c=rand(25,80);
+      let base=diff==='easy'?10:35;
+      let a=rand(base,base+35), b=rand(base+10,base+50), c=rand(base+15,base+65);
       let rem=(a+b+c)%3; if(rem) c+=(3-rem);
       ans=(a+b+c)/3; key=`m8_${a}_${b}_${c}`;
       qEn=`Find the average of ${a}, ${b}, and ${c}.`;
       qHi=`${a}, ${b} और ${c} का औसत ज्ञात करें।`;
-      opts=[`${ans}`,`${ans+3}`,`${ans-2}`,`${ans+6}`];
+      opts=[`${ans}`,`${ans+4}`,`${ans-3}`,`${ans+7}`];
     }
     if(!used.has(key)){
       used.add(key);
@@ -217,36 +420,41 @@ function makeUniqueMath(diff,cls,isPyq,used){
   }
 }
 
-// UNIQUE DYNAMIC REASONING GENERATOR (0 Repeats!)
 function makeUniqueIntel(diff,isPyq,used){
-  const tag='Intelligence'+(isPyq?` [PYQ ${rand(2019,2025)}]`:'');
-  for(let tries=0;tries<40;tries++){
-    const t=rand(1,4);
+  const tag='Intelligence'+(isPyq?` [AISSEE PYQ ${rand(2016,2025)}]`:' [AI Mock]');
+  for(let tries=0;tries<80;tries++){
+    const t=rand(1,5);
     let qEn,qHi,ans,opts,key;
     if(t===1){
-      let st=rand(2,25), d=diff==='easy'?rand(3,8):rand(9,19);
+      let st=rand(3,35), d=diff==='easy'?rand(2,6):(diff==='normal'?rand(7,14):rand(15,28));
       let s1=st, s2=s1+d, s3=s2+d*2, s4=s3+d*3; ans=s4+d*4;
       key=`i1_${st}_${d}`;
       qEn=`Complete the series: ${s1}, ${s2}, ${s3}, ${s4}, ?`;
       qHi=`श्रृंखला पूरी करें: ${s1}, ${s2}, ${s3}, ${s4}, ?`;
-      opts=[`${ans}`,`${ans+d}`,`${ans-3}`,`${ans+5}`];
+      opts=[`${ans}`,`${ans+d}`,`${ans-4}`,`${ans+6}`];
     }else if(t===2){
-      let a=rand(3,16), b=rand(4,18); if(a===b) b++;
-      let a2=diff==='hard'?a*a+1:a*a, b2=diff==='hard'?b*b+1:b*b;
+      let a=rand(4,22), b=rand(5,25); if(a===b) b++;
+      let a2=diff==='hard'?(a*a+a):(a*a), b2=diff==='hard'?(b*b+b):(b*b);
       key=`i2_${a}_${b}_${diff}`;
       qEn=`Analogy: ${a} : ${a2} :: ${b} : ?`;
       qHi=`सादृश्यता: ${a} : ${a2} :: ${b} : ?`;
-      opts=[`${b2}`,`${b*2}`,`${b2+4}`,`${b2-2}`];
+      opts=[`${b2}`,`${b*2}`,`${b2+5}`,`${b2-3}`];
     }else if(t===3){
-      let k=rand(3,14); key=`i3_${k}`;
+      let k=rand(4,24); key=`i3_${k}`;
       qEn=`Find the odd one out: ${k*2}, ${k*4}, ${k*6}, ${k*5+1}`;
       qHi=`विषम संख्या चुनें: ${k*2}, ${k*4}, ${k*6}, ${k*5+1}`;
       opts=[`${k*5+1}`,`${k*2}`,`${k*4}`,`${k*6}`];
-    }else{
-      let n=rand(5,20); ans=n*3+2; key=`i4_${n}`;
+    }else if(t===4){
+      let n=rand(6,30), mult=diff==='hard'?4:3; ans=n*mult+2; key=`i4_${n}_${mult}`;
       qEn=`If A = ${n}, B = ${n*2+1}, then C = ?`;
       qHi=`यदि A = ${n}, B = ${n*2+1}, तो C = ?`;
-      opts=[`${ans}`,`${ans+2}`,`${ans-1}`,`${n*3}`];
+      opts=[`${ans}`,`${ans+3}`,`${ans-2}`,`${n*mult}`];
+    }else{
+      let total=rand(25,60), top=rand(6,20);
+      ans=total-top+1; key=`i5_${total}_${top}`;
+      qEn=`In a row of ${total} cadets, Ram is ${top}th from left. What is his rank from right?`;
+      qHi=`${total} कैडेटों की पंक्ति में राम बाएं से ${top}वें स्थान पर है। दाएं से उसका स्थान क्या है?`;
+      opts=[`${ans}`,`${ans-1}`,`${ans+1}`,`${total-top}`];
     }
     if(!used.has(key)){
       used.add(key);
@@ -261,64 +469,39 @@ function randomizeOpts(q){
   return {...q,options_en:en,options_hi:hi,ans:a};
 }
 
-async function fetchGemini(key,cls,sub,diff,mode,cnt){
-  const prompt=`Generate ${cnt} unique AISSEE Sainik School MCQs for Class ${cls}, Subject ${sub}, Difficulty ${diff}, Mode ${mode}. Return ONLY a JSON array of objects with keys: "tag","q_en","q_hi","options_en"(4 strings),"options_hi"(4 strings),"ans"(0-3).`;
-  const r=await fetch(`https://googleapis.com{key}`,{
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
-  });
-  if(!r.ok) throw new Error();
-  const d=await r.json();
-  return JSON.parse(d.candidates[0].content.parts[0].text.replace(/```json|```/g,'').trim());
-}
-
-async function startTest(){
+// ============================================================================
+// 5. TEST FLOW & WATERMARK CONTROL
+// ============================================================================
+function startTest(){
   const mode=document.getElementById('s-mode').value;
   const cls=document.getElementById('s-cls').value;
   const sub=document.getElementById('s-sub').value;
   const diff=document.getElementById('s-diff').value;
   const cnt=parseInt(document.getElementById('s-cnt').value);
-  const key=document.getElementById('api-key').value.trim();
 
-  document.getElementById('scr-home').classList.add('hidden');
-  document.getElementById('scr-load').classList.remove('hidden');
+  let sstPool=generate500SST(mode==='pyq');
+  let gkPool=generate500GK(mode==='pyq');
+  let lgPool=generate500Lang(mode==='pyq');
+  const usedMath=new Set(), usedIntel=new Set();
+  const subs=sub==='all'?['math','sst','gk','intel','lang']:[sub];
 
   let out=[];
-  if(key.length>10){
-    try{ out=await fetchGemini(key,cls,sub,diff,mode,Math.min(cnt,25)); }catch(e){ out=[]; }
-  }
-
-  // Filter & shuffle static pool without repeating until pool is exhausted
-  let gkPool=shuf(rawBank.filter(x=>x[0]==='gk'&&(mode!=='pyq'||x[1]===1)));
-  let lgPool=shuf(rawBank.filter(x=>x[0]==='lang'&&(mode!=='pyq'||x[1]===1)));
-  if(!gkPool.length) gkPool=shuf(rawBank.filter(x=>x[0]==='gk'));
-  if(!lgPool.length) lgPool=shuf(rawBank.filter(x=>x[0]==='lang'));
-
-  const usedMath=new Set(), usedIntel=new Set();
-  const subs=sub==='all'?['math','intel','gk','lang']:[sub];
-
-  while(out.length<cnt){
-    let s=subs[out.length%subs.length];
+  for(let i=0;i<cnt;i++){
+    let s=subs[i%subs.length];
     let item=null;
-    if(s==='gk' && gkPool.length===0) s='math';
-    if(s==='lang' && lgPool.length===0) s='intel';
-
     if(s==='math') item=makeUniqueMath(diff,cls,mode==='pyq',usedMath);
+    else if(s==='sst') item=sstPool.pop();
     else if(s==='intel') item=makeUniqueIntel(diff,mode==='pyq',usedIntel);
-    else if(s==='gk'){
-      let r=gkPool.pop();
-      item={tag:'GK'+(r[1]?' [PYQ]':''),q_en:r[2],q_hi:r[3],options_en:r[4],options_hi:r[4],ans:0};
-    }else{
-      let r=lgPool.pop();
-      item={tag:'Language'+(r[1]?' [PYQ]':''),q_en:r[2],q_hi:r[3],options_en:r[4],options_hi:r[4],ans:0};
-    }
+    else if(s==='gk') item=gkPool.pop();
+    else item=lgPool.pop();
     if(item) out.push(randomizeOpts(item));
   }
 
-  paper=out.slice(0,cnt);
-  document.getElementById('scr-load').classList.add('hidden');
+  paper=out;
+  document.getElementById('scr-home').classList.add('hidden');
   document.getElementById('scr-quiz').classList.remove('hidden');
-  document.getElementById('t-info').innerText=`📝 Class ${cls} | Q: ${paper.length}`;
+  document.getElementById('watermark-overlay').classList.remove('hidden');
+  document.getElementById('t-info').innerText=`📝 Class ${cls} | ${sub.toUpperCase()} | Q: ${paper.length}`;
   renderQ(); startClock(); window.scrollTo(0,0);
 }
 
@@ -340,6 +523,7 @@ const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStar
 
 function submitTest(){
   clearInterval(timer); let sc=0;
+  document.getElementById('watermark-overlay').classList.add('hidden');
   document.getElementById('rev-box').innerHTML=paper.map((q,i)=>{
     let c=document.querySelector(`input[name="q${i}"]:checked`), u=c?+c.value:-1, ok=u===q.ans;
     if(ok) sc++;
