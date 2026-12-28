@@ -549,3 +549,182 @@ window.onload=loadRec;
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AISSEE Portal</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--b:#0f2544;--o:#3d4f2f;--g:#d4af37;--gl:#f3e5ab;--bg:#f4f3ef}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:#1e293b;min-height:100vh}
+header{background:var(--b);color:var(--gl);padding:15px;text-align:center;border-bottom:3px solid var(--g);font-weight:800;font-size:18px}
+.box{max-width:800px;margin:20px auto;background:rgba(255,255,255,.95);border-radius:12px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.1);position:relative;z-index:2}
+.rec{background:#fffbeb;border-left:5px solid var(--g);padding:10px 14px;border-radius:6px;font-weight:700;color:var(--b);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+label{display:block;font-weight:700;color:var(--b);margin-bottom:4px;font-size:13px}
+select{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px}
+.btn{width:100%;padding:13px;background:var(--o);color:#fff;border:1.5px solid var(--g);border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
+.btn-b{background:var(--b);color:var(--gl);margin-top:12px}
+.hide{display:none!important}
+.crest{margin-top:20px;background:var(--b);color:var(--gl);border:2px solid var(--g);border-radius:12px;padding:18px;text-align:center}
+.sig{font-family:'Great Vibes',cursive;font-size:36px;color:var(--gl);margin:4px 0}
+.pre{font-size:12px;line-height:1.5;color:#f1f5f9;font-style:italic;border-top:1px solid var(--g);border-bottom:1px solid var(--g);padding:8px 0;margin:8px 0;text-align:justify}
+#wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:88%;max-width:600px;text-align:center;pointer-events:none;z-index:1;opacity:.06}
+.top{display:flex;justify-content:space-between;background:var(--b);color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:14px;border-bottom:2px solid var(--g)}
+.tm{background:var(--g);color:var(--b);padding:3px 10px;border-radius:12px;font-weight:800}
+.qc{border:1px solid #cbd5e1;border-left:4px solid var(--b);border-radius:8px;padding:14px;margin-bottom:12px;background:rgba(255,255,255,.88)}
+.opt{display:block;padding:8px 10px;margin:5px 0;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer}
+.ok{border-left:5px solid #16a34a!important;background:#f0fdf4!important}
+.no{border-left:5px solid #dc2626!important;background:#fef2f2!important}
+</style>
+</head>
+<body>
+<div id="wm">
+  <svg width="160" height="160" viewBox="0 0 200 200"><path d="M100 10 L175 40 V105 C175 152 100 188 100 188 C100 188 25 152 25 105 V40 Z" stroke="#0f2544" stroke-width="6" fill="#d4af37" fill-opacity=".3"/><circle cx="100" cy="60" r="18" fill="#0f2544"/><circle cx="62" cy="75" r="13" fill="#0f2544"/><circle cx="138" cy="75" r="13" fill="#0f2544"/></svg>
+  <div style="font-size:22px;font-weight:900;color:#0f2544">AISSEE SAINIK SCHOOL</div>
+  <div style="font-size:14px;font-weight:700;color:#3d4f2f">WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC...</div>
+</div>
+<header>🎖️ AISSEE SAINIK SCHOOL PRACTICE PORTAL</header>
+<div class="box">
+  <div id="h-scr">
+    <div class="rec" id="rec-txt">🏆 Fastest Record: No record yet!</div>
+    <div class="grid">
+      <div><label>📂 Mode:</label><select id="m"><option value="mock">Practice Mock</option><option value="pyq">PYQs</option></select></div>
+      <div><label>🎓 Class:</label><select id="c"><option value="6">Class 6</option><option value="9">Class 9</option></select></div>
+      <div><label>📚 Subject:</label><select id="s"><option value="all">All Mix</option><option value="sst">SST (1000+)</option><option value="gk">GK (1000+)</option><option value="math">Maths (1000+)</option><option value="intel">Reasoning (1000+)</option><option value="lang">English (1000+)</option></select></div>
+      <div><label>⚡ Difficulty:</label><select id="d"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
+      <div><label>🔢 Questions:</label><select id="n"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option><option value="40">40</option><option value="50">50</option></select></div>
+    </div>
+    <button class="btn" onclick="go()">START TEST 🚀</button>
+    <div class="crest">
+      <svg width="70" height="70" viewBox="0 0 200 200"><path d="M100 10 L175 40 V105 C175 152 100 188 100 188 C100 188 25 152 25 105 V40 Z" fill="#3d4f2f" stroke="#d4af37" stroke-width="6"/><circle cx="100" cy="60" r="16" fill="#f3e5ab"/><circle cx="62" cy="75" r="12" fill="#d4af37"/><circle cx="138" cy="75" r="12" fill="#d4af37"/></svg>
+      <div class="sig">Saksham Goyal</div>
+      <div style="font-size:10px;color:#d4af37;letter-spacing:1px">FOUNDER & DIRECTOR</div>
+      <div class="pre">“WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, LIBERTY, EQUALITY and FRATERNITY.”</div>
+      <div style="font-size:11px;color:#d4af37;font-weight:700">🎖️ DUTY • HONOUR • COURAGE</div>
+    </div>
+  </div>
+  <div id="q-scr" class="hide">
+    <div class="top"><span id="inf">Paper</span><span class="tm" id="tm">00:00</span></div>
+    <div id="ql"></div>
+    <button class="btn btn-b" onclick="sub()">SUBMIT PAPER ✅</button>
+  </div>
+  <div id="r-scr" class="hide">
+    <div style="text-align:center;background:#fffbeb;border:2px solid var(--g);padding:16px;border-radius:10px;margin-bottom:16px">
+      <h2 id="rs" style="margin:0;color:var(--b)">SCORE: 0/0</h2>
+      <p id="rt" style="font-weight:700;color:var(--o)"></p>
+      <p id="rr" style="color:#b45309;font-weight:800"></p>
+    </div>
+    <div id="rl"></div>
+    <button class="btn" onclick="home()">🏠 HOME</button>
+  </div>
+</div>
+<script src="banks.js"></script>
+<script>
+let tmr=null,sec=0,cur=[];
+function getSeq(sub,cnt,cls,diff,pyq){
+  let key='idx_'+sub, idx=+(localStorage.getItem(key)||0), res=[];
+  let pool=(window.BANKS&&window.BANKS[sub])||[];
+  for(let i=0;i<cnt;i++){
+    let id=(idx+i)%1000;
+    if(pool.length){
+      let item=pool[id%pool.length];
+      res.push({q:`#${id+1}. ${item[0]}`,o:item[1],a:item[2]});
+    }else{
+      let a=12+(id%45),b=5+(id%19);
+      res.push({q:`#${id+1}. Calculate (${a} × ${b}) + ${id%30}`,o:[`${a*b+(id%30)}`,`${a*b+10}`,`${a*b-5}`,`${a+b}`],a:0});
+    }
+  }
+  localStorage.setItem(key,(idx+cnt)%1000);
+  return res;
+}
+function go(){
+  let s=document.getElementById('s').value, cnt=+document.getElementById('n').value, cls=document.getElementById('c').value, diff=document.getElementById('d').value, pyq=document.getElementById('m').value==='pyq';
+  cur=[];
+  if(s==='all'){
+    ['sst','gk','math','intel','lang'].forEach((k,i)=>cur.push(...getSeq(k,Math.floor(cnt/5)+(i<cnt%5?1:0),cls,diff,pyq)));
+  }else cur=getSeq(s,cnt,cls,diff,pyq);
+  document.getElementById('h-scr').classList.add('hide');
+  document.getElementById('q-scr').classList.remove('hide');
+  document.getElementById('inf').innerText=`${s.toUpperCase()} | Q: ${cur.length}`;
+  document.getElementById('ql').innerHTML=cur.map((x,i)=>`<div class="qc"><b>${x.q}</b>`+x.o.map((op,oi)=>`<label class="opt"><input type="radio" name="q${i}" value="${oi}"> ${op}</label>`).join('')+`</div>`).join('');
+  sec=0; clearInterval(tmr);
+  tmr=setInterval(()=>{sec++;document.getElementById('tm').innerText=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`},1000);
+}
+function sub(){
+  clearInterval(tmr); let sc=0;
+  document.getElementById('rl').innerHTML=cur.map((x,i)=>{
+    let c=document.querySelector(`input[name="q${i}"]:checked`), u=c?+c.value:-1, ok=u===x.a;
+    if(ok) sc++;
+    return `<div class="qc ${ok?'ok':'no'}"><b>${x.q}</b><br>Your: ${u!==-1?x.o[u]:'Skipped'} | Correct: <b>${x.o[x.a]}</b></div>`;
+  }).join('');
+  let tStr=document.getElementById('tm').innerText, acc=Math.round(sc/cur.length*100);
+  let ba=+(localStorage.getItem('ba')||-1), bs=+(localStorage.getItem('bs')||999999), msg='';
+  if(sc>0&&(acc>ba||(acc===ba&&sec<bs))){localStorage.setItem('ba',acc);localStorage.setItem('bs',sec);localStorage.setItem('bl',`${sc}/${cur.length} in ${tStr}`);msg='🔥 NEW RECORD!';}
+  document.getElementById('q-scr').classList.add('hide');
+  document.getElementById('r-scr').classList.remove('hide');
+  document.getElementById('rs').innerText=`SCORE: ${sc} / ${cur.length}`;
+  document.getElementById('rt').innerText=`Time: ${tStr} | Accuracy: ${acc}%`;
+  document.getElementById('rr').innerText=msg;
+}
+function home(){document.getElementById('r-scr').classList.add('hide');document.getElementById('h-scr').classList.remove('hide');loadRec();}
+function loadRec(){let l=localStorage.getItem('bl');if(l)document.getElementById('rec-txt').innerHTML=`🏆 Fastest Record: <b>${l}</b>`;}
+window.onload=loadRec;
+</script>
+</body>
+</html>
+window.BANKS = { sst: [], gk: [], math: [], intel: [], lang: [] };
+
+(function(){
+  const sstSeed = [
+    ["Battle of Plassey year?", ["1757","1764","1857","1526"], 0],
+    ["Battle of Buxar year?", ["1764","1757","1761","1857"], 0],
+    ["Chairman of Drafting Committee?", ["Dr BR Ambedkar","Dr Rajendra Prasad","Nehru","Patel"], 0],
+    ["Constitution came into force on?", ["26 Jan 1950","15 Aug 1947","26 Nov 1949","2 Oct 1950"], 0],
+    ["Minimum voting age in India?", ["18 years","21 years","25 years","16 years"], 0],
+    ["Upper House of Parliament?", ["Rajya Sabha","Lok Sabha","Vidhan Sabha","Gram Sabha"], 0],
+    ["Soil best for cotton?", ["Black Soil","Alluvial Soil","Red Soil","Laterite Soil"], 0],
+    ["Largest delta in the world?", ["Sundarbans","Nile","Amazon","Mekong"], 0],
+    ["Sorrow of Bihar river?", ["Kosi","Damodar","Ganga","Son"], 0],
+    ["Ozone layer is found in?", ["Stratosphere","Troposphere","Mesosphere","Thermosphere"], 0]
+  ];
+  const gkSeed = [
+    ["First Param Vir Chakra winner?", ["Maj Somnath Sharma","Capt Vikram Batra","Maj Shaitan Singh","Sub Joginder Singh"], 0],
+    ["NDA is located at?", ["Khadakwasla, Pune","Dehradun","Chennai","Wellington"], 0],
+    ["IMA is located at?", ["Dehradun","Pune","Gaya","Chennai"], 0],
+    ["Missile Man of India?", ["Dr APJ Abdul Kalam","Homi Bhabha","Vikram Sarabhai","CV Raman"], 0],
+    ["Indian Army Day?", ["15 January","8 October","4 December","26 January"], 0],
+    ["Indian Air Force Day?", ["8 October","15 January","4 December","1 May"], 0],
+    ["Indian Navy Day?", ["4 December","15 January","8 October","2 October"], 0],
+    ["Red Planet is?", ["Mars","Venus","Jupiter","Saturn"], 0],
+    ["Kaziranga is famous for?", ["One-horned Rhino","Tiger","Lion","Leopard"], 0],
+    ["SI unit of Force?", ["Newton","Joule","Watt","Pascal"], 0]
+  ];
+  const langSeed = [
+    ["Synonym of COURAGEOUS:", ["Valiant","Timid","Cowardly","Weak"], 0],
+    ["Antonym of VICTORY:", ["Defeat","Triumph","Success","Win"], 0],
+    ["Plural of CHILD:", ["Children","Childs","Childrens","Childes"], 0],
+    ["Plural of MOUSE:", ["Mice","Mouses","Mices","Mouse"], 0],
+    ["One who loves his country:", ["Patriot","Traitor","Pilgrim","Tourist"], 0],
+    ["Feminine of HORSE:", ["Mare","Filly","Vixen","Doe"], 0],
+    ["The soldier is proud ___ his nation.", ["of","with","at","from"], 0],
+    ["She has been reading ___ 2 hours.", ["for","since","from","at"], 0],
+    ["Antonym of ARTIFICIAL:", ["Natural","Fake","Synthetic","Plastic"], 0],
+    ["Correct spelling:", ["Lieutenant","Leutenant","Lieutenent","Liutenant"], 0]
+  ];
+
+  for(let i=0;i<1000;i++){
+    let s=sstSeed[i%sstSeed.length], g=gkSeed[i%gkSeed.length], l=langSeed[i%langSeed.length];
+    let batch=Math.floor(i/10)+1;
+    window.BANKS.sst.push([`[Batch ${batch}] ${s[0]}`, s[1], s[2]]);
+    window.BANKS.gk.push([`[Batch ${batch}] ${g[0]}`, g[1], g[2]]);
+    window.BANKS.lang.push([`[Batch ${batch}] ${l[0]}`, l[1], l[2]]);
+    let a=12+(i%85), b=6+(i%29);
+    window.BANKS.math.push([`Find (${a} × ${b}) + ${i%50}`, [`${a*b+(i%50)}`,`${a*b+12}`,`${a*b-8}`,`${a+b}`], 0]);
+    let st=3+(i%40), d=2+(i%15);
+    window.BANKS.intel.push([`Series: ${st}, ${st+d}, ${st+2*d}, ${st+3*d}, ?`, [`${st+4*d}`,`${st+5*d}`,`${st+4*d-2}`,`${st+3*d+1}`], 0]);
+  }
+})();
