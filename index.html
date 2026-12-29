@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AISSEE Sainik School Practice Portal | Official Command Center</title>
+  <title>AISSEE Sainik School Practice Portal | Official Royal Edition</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
@@ -24,61 +24,54 @@
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
-      overflow-x: hidden;
     }
 
-    #dashboard-screen {
+    #home-screen {
       position: relative;
       min-height: 100vh;
-      padding: 18px 14px 60px;
+      padding: 18px 14px 50px;
       background: radial-gradient(circle at top, #1b1811 0%, #09090b 75%);
     }
 
-    #dashboard-screen::before {
+    #home-screen::before {
       content: "";
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: min(680px, 92vw);
-      height: min(680px, 92vw);
+      width: min(650px, 90vw);
+      height: min(650px, 90vw);
       background-image: url('crest.png');
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
-      opacity: 0.24;
+      opacity: 0.22;
       pointer-events: none;
       z-index: 0;
-      filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.25));
     }
 
     .container {
       position: relative;
       z-index: 2;
-      max-width: 1040px;
+      max-width: 1020px;
       margin: 0 auto;
     }
 
-    .top-leadership-bar {
+    .founder-banner {
       text-align: center;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(153, 122, 21, 0.15));
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(153, 122, 21, 0.14));
       border: 1.5px solid var(--gold-primary);
-      border-radius: 14px;
-      padding: 12px 16px;
+      border-radius: 12px;
+      padding: 11px 14px;
       margin-bottom: 16px;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
-    }
-
-    .top-leadership-bar span {
       font-family: 'Cinzel', serif;
       font-weight: 800;
-      font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+      font-size: 0.92rem;
       color: #ffe98a;
-      text-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
-      letter-spacing: 0.7px;
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
     }
 
-    .hero-box {
+    .header-card {
       text-align: center;
       background: rgba(18, 18, 24, 0.92);
       border: 1px solid var(--border-gold);
@@ -87,41 +80,31 @@
       margin-bottom: 18px;
     }
 
-    .crest-logo {
-      width: 90px;
-      height: 90px;
+    .crest-img {
+      width: 88px;
+      height: 88px;
       object-fit: contain;
       margin: 0 auto 10px;
       display: block;
-      filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.5));
     }
 
-    .hero-title {
+    .portal-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.45rem, 3.4vw, 2.25rem);
+      font-size: clamp(1.45rem, 3.4vw, 2.2rem);
       font-weight: 900;
       background: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .preamble-card {
+    .preamble-box {
       text-align: center;
       background: rgba(16, 16, 22, 0.9);
       border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      padding: 20px 16px;
-      margin-bottom: 20px;
-    }
-
-    .preamble-stambh {
-      width: 78px;
-      height: 78px;
-      object-fit: contain;
-      margin: 0 auto 8px;
-      display: block;
-      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.5));
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
     }
 
     .card {
@@ -132,10 +115,10 @@
       margin-bottom: 18px;
     }
 
-    .section-title {
+    .card-head {
       font-family: 'Cinzel', serif;
       color: var(--gold-light);
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
@@ -144,8 +127,14 @@
       gap: 8px;
     }
 
-    .form-group { margin-bottom: 14px; text-align: left; }
-    .form-group label {
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
       display: block;
       font-size: 0.84rem;
       color: var(--text-muted);
@@ -153,80 +142,29 @@
       font-weight: 600;
     }
 
-    select {
+    input, select {
       width: 100%;
       padding: 12px 14px;
       background: #0c0c10;
       border: 1px solid rgba(212, 175, 55, 0.4);
       border-radius: 10px;
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
-    }
-
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .mode-card-btn {
-      padding: 14px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(212, 175, 55, 0.3);
-      background: #0e0e13;
-      color: #e4e4e7;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .mode-card-btn.active {
-      background: rgba(212, 175, 55, 0.2);
-      border-color: var(--gold-primary);
-      color: var(--gold-light);
-      box-shadow: 0 0 16px rgba(212, 175, 55, 0.22);
-    }
-
-    .mode-card-btn strong { display: block; font-size: 0.96rem; margin-bottom: 3px; }
-    .mode-card-btn small { font-size: 0.78rem; color: var(--text-muted); }
-
-    .count-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .count-btn {
-      padding: 11px 8px;
-      border-radius: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      background: #0e0e13;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .count-btn.active {
-      background: var(--gold-primary);
-      color: #09090b;
-      border-color: var(--gold-primary);
     }
 
     .btn-gold {
       width: 100%;
-      padding: 14px 18px;
+      padding: 13px 18px;
       border: none;
-      border-radius: 11px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #d4af37, #aa771c);
       color: #09090b;
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       cursor: pointer;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       margin-top: 6px;
     }
 
@@ -240,46 +178,7 @@
       cursor: pointer;
     }
 
-    #instruction-screen {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9998;
-      background: rgba(5, 5, 8, 0.95);
-      padding: 18px;
-      overflow-y: auto;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .instruction-box {
-      max-width: 660px;
-      width: 100%;
-      background: #14141b;
-      border: 1.5px solid var(--gold-primary);
-      border-radius: 18px;
-      padding: 24px 20px;
-      margin: auto;
-    }
-
-    .warning-banner {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      margin: 14px 0;
-      font-weight: 600;
-    }
-
-    .inst-list {
-      margin: 14px 0 20px 18px;
-      color: #d4d4d8;
-      font-size: 0.9rem;
-      line-height: 1.7;
-    }
-
+    /* EXAM SCREEN */
     #exam-screen {
       display: none;
       min-height: 100vh;
@@ -287,8 +186,8 @@
       padding: 16px;
     }
 
-    .exam-topbar {
-      max-width: 1160px;
+    .topbar {
+      max-width: 1120px;
       margin: 0 auto 16px;
       background: #14141a;
       border: 1px solid var(--border-gold);
@@ -301,37 +200,37 @@
       gap: 10px;
     }
 
-    .timer-box {
+    .timer-pill {
       font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.12);
+      background: rgba(212, 175, 55, 0.14);
       padding: 6px 14px;
       border-radius: 8px;
       border: 1px solid var(--gold-primary);
     }
 
-    .exam-grid {
-      max-width: 1160px;
+    .exam-body {
+      max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 280px;
+      grid-template-columns: 1fr 270px;
       gap: 16px;
     }
 
-    @media (max-width: 840px) {
-      .exam-grid { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .exam-body { grid-template-columns: 1fr; }
     }
 
-    .q-box {
+    .q-panel {
       background: #14141a;
       border: 1px solid var(--border-gold);
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
     }
 
-    .tag {
+    .badge {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 6px;
@@ -340,17 +239,17 @@
       font-size: 0.78rem;
       font-weight: 700;
       margin-right: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .q-text {
-      font-size: 1.1rem;
+    .q-title {
+      font-size: 1.08rem;
       font-weight: 600;
       line-height: 1.6;
-      margin: 14px 0 18px;
+      margin: 10px 0 18px;
     }
 
-    .opt-btn {
+    .opt-choice {
       width: 100%;
       text-align: left;
       padding: 13px 16px;
@@ -363,32 +262,32 @@
       cursor: pointer;
     }
 
-    .opt-btn.selected {
+    .opt-choice.selected {
       background: rgba(212, 175, 55, 0.22);
       border-color: var(--gold-primary);
       color: var(--gold-light);
       font-weight: 700;
     }
 
-    .palette-box {
+    .palette-card {
       background: #14141a;
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       padding: 16px;
-      max-height: 76vh;
+      max-height: 75vh;
       overflow-y: auto;
     }
 
     .pal-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
+      gap: 6px;
       margin-top: 10px;
     }
 
-    .pal-btn {
+    .pal-item {
       padding: 8px 0;
-      border-radius: 7px;
+      border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: #0e0e12;
       color: #d4d4d8;
@@ -397,17 +296,18 @@
       cursor: pointer;
     }
 
-    .pal-btn.answered { background: #10b981; color: #052e16; border-color: #10b981; }
-    .pal-btn.current { outline: 2px solid var(--gold-primary); }
+    .pal-item.done { background: #10b981; color: #052e16; border-color: #10b981; }
+    .pal-item.active { outline: 2px solid var(--gold-primary); }
 
+    /* RESULT SCREEN */
     #result-screen {
       display: none;
-      max-width: 920px;
+      max-width: 900px;
       margin: 24px auto;
-      padding: 18px;
+      padding: 16px;
     }
 
-    .wrong-card {
+    .wrong-box {
       background: #141419;
       border: 1px solid rgba(239, 68, 68, 0.35);
       border-radius: 12px;
@@ -416,873 +316,566 @@
       line-height: 1.55;
     }
 
-    .wrong-meta { color: var(--gold-light); font-weight: 700; font-size: 0.84rem; margin-bottom: 4px; }
-    .wrong-q { color: #fff; font-weight: 600; margin-bottom: 6px; }
-    .wrong-user { color: #f87171; font-size: 0.88rem; }
-    .wrong-ans { color: #34d399; font-size: 0.88rem; }
-    .wrong-exp { color: #a1a1aa; font-size: 0.84rem; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: var(--gold-primary); }
   </style>
 </head>
 <body>
 
-  <div id="dashboard-screen">
+  <!-- ==================== HOME SCREEN ==================== -->
+  <div id="home-screen">
     <div class="container">
 
-      <div class="top-leadership-bar">
-        <span>FOUNDER &amp; DIRECTOR: SAKSHAM GOYAL &nbsp;&#9733;&nbsp; CO-FOUNDER: PARTH JAISWAL</span>
+      <div class="founder-banner">
+        FOUNDER &amp; DIRECTOR: SAKSHAM GOYAL &nbsp;&#9733;&nbsp; CO-FOUNDER: PARTH JAISWAL
       </div>
 
-      <div class="hero-box">
-        <img src="crest.png" alt="Army Officers Crest" class="crest-logo" onerror="this.style.display='none'">
-        <h1 class="hero-title">AISSEE SAINIK SCHOOL PRACTICE PORTAL</h1>
-        <p style="font-size:0.88rem; color:var(--text-muted); max-width:660px; margin:6px auto 0;">
-          AI Supervised Exam Simulation &bull; Zero Question &amp; Answer Repetition &bull; Official AISSEE Pattern
+      <div class="header-card">
+        <img src="crest.png" alt="Portal Crest" class="crest-img" onerror="this.style.display='none'">
+        <h1 class="portal-title">AISSEE SAINIK SCHOOL PRACTICE PORTAL</h1>
+        <p style="font-size:0.88rem; color:var(--text-muted);">
+          Class IX Official Pattern (150 Questions | 400 Marks | 2:1:1:1:1 Ratio)
         </p>
       </div>
 
-      <div class="preamble-card">
-        <img src="crest.png" alt="Stambh Logo" class="preamble-stambh" onerror="this.style.display='none'">
-        <div style="font-family:'Cinzel',serif; color:var(--gold-primary); font-weight:800; letter-spacing:1.5px; margin-bottom:6px;">
+      <div class="preamble-box">
+        <img src="crest.png" alt="Stambh" class="crest-img" style="width:72px; height:72px;" onerror="this.style.display='none'">
+        <div style="font-family:'Cinzel',serif; color:var(--gold-primary); font-weight:800; letter-spacing:1.4px; margin-bottom:6px;">
           CADET HONOR CODE &amp; PREAMBLE
         </div>
-        <p style="font-size:0.88rem; color:#d4d4d8; max-width:780px; margin:0 auto; font-style:italic; line-height:1.6;">
+        <p style="font-size:0.86rem; color:#d4d4d8; max-width:760px; margin:0 auto; font-style:italic; line-height:1.6;">
           "WE, THE CADETS OF BHARAT, solemnly resolve to uphold discipline, integrity, and relentless preparation in our pursuit of joining the prestigious Sainik Schools and serving the Nation with honor."
         </p>
-        <div style="font-family:'Great Vibes',cursive; font-size:1.75rem; color:var(--gold-light); margin-top:8px;">
+        <div style="font-family:'Great Vibes',cursive; font-size:1.7rem; color:var(--gold-light); margin-top:6px;">
           Saksham Goyal
         </div>
       </div>
 
+      <!-- CADET ONE-TIME NAME & MODE SELECTION -->
       <div class="card">
-        <div class="section-title">
-          <span>Step 1: Select Class</span>
-          <span style="font-size:0.78rem; color:#34d399;" id="quota-info">2/2 Full Papers Left Today</span>
+        <div class="card-head">
+          <span>Cadet Registration &amp; Test Setup</span>
+          <span style="font-size:0.8rem; color:#34d399;" id="daily-quota-label">2/2 Full Mock Papers Left Today</span>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Select Class</label>
-          <select id="cadet-class-select" onchange="onClassChange()">
-            <option value="VI">Class VI</option>
-            <option value="IX" selected>Class IX</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-title">
-          <span>Step 2: Choose Practice / Exam Mode</span>
-          <span style="font-size:0.78rem; color:var(--gold-primary);">AI Supervisor Active</span>
-        </div>
-
-        <div class="mode-grid">
-          <button type="button" class="mode-card-btn active" id="mode-btn-pyq" onclick="selectMainMode('pyq')">
-            <strong>PYQ Mode</strong>
-            <small>Previous Year Questions Pattern Drill</small>
-          </button>
-
-          <button type="button" class="mode-card-btn" id="mode-btn-ai" onclick="selectMainMode('ai')">
-            <strong>AI Generated Quiz Mode</strong>
-            <small>High-Level Thinking &amp; Conceptual Quiz</small>
-          </button>
-
-          <button type="button" class="mode-card-btn" id="mode-btn-paper" onclick="selectMainMode('paper')">
-            <strong>Practice Paper Mode</strong>
-            <small id="paper-mode-desc">Full Mock Exam (All Subjects)</small>
-          </button>
-        </div>
-
-        <div id="quiz-options-panel">
-          <div class="form-group">
-            <label>Select Difficulty Mode</label>
-            <select id="difficulty-select">
-              <option value="Moderate">Moderate (Standard AISSEE Level)</option>
-              <option value="Hard">Hard (High-Order Thinking / Tricky)</option>
-              <option value="Easy">Foundation (Concept Builder)</option>
+        <div class="form-row">
+          <div>
+            <label>Cadet Full Name (Saved Once)</label>
+            <input type="text" id="cadet-name" placeholder="Enter Cadet Name..." />
+          </div>
+          <div>
+            <label>Select Mode</label>
+            <select id="test-mode" onchange="toggleModeFields()">
+              <option value="mock150">Full Mock Exam — 150 Questions (3 Hours Timer | 400 Marks)</option>
+              <option value="practice">Custom Practice Drill — No Timer (10 to 100 Questions)</option>
             </select>
           </div>
+        </div>
 
-          <div class="form-group">
+        <div class="form-row" id="custom-fields" style="display:none;">
+          <div>
             <label>Select Subject</label>
-            <select id="subject-select"></select>
-          </div>
-
-          <div class="form-group">
-            <label>Select Number of Questions</label>
-            <div class="count-grid" id="count-grid">
-              <button type="button" class="count-btn active" onclick="selectQCount(10, this)">10 Qs</button>
-              <button type="button" class="count-btn" onclick="selectQCount(20, this)">20 Qs</button>
-              <button type="button" class="count-btn" onclick="selectQCount(30, this)">30 Qs</button>
-              <button type="button" class="count-btn" onclick="selectQCount(40, this)">40 Qs</button>
-              <button type="button" class="count-btn" onclick="selectQCount(50, this)">50 Qs</button>
-              <button type="button" class="count-btn" onclick="selectQCount(100, this)">100 Qs</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="paper-options-panel" style="display:none;">
-          <div class="form-group">
-            <label>Select Practice Paper Analysis Mode</label>
-            <select id="paper-submode-select">
-              <option value="high_prob">High Analysed Probability Questions Mode (Most Imp + Imp + Regular)</option>
-              <option value="most_imp_pyq">Most Important PYQs Mode (Exam Core Selection)</option>
+            <select id="practice-subject">
+              <option value="ALL">All 5 Subjects Mixed</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Intelligence">Intelligence</option>
+              <option value="English">English</option>
+              <option value="General Science">General Science</option>
+              <option value="Social Science">Social Science</option>
             </select>
           </div>
-          <p style="font-size:0.82rem; color:var(--gold-light); margin-bottom:10px;" id="paper-ratio-note"></p>
+          <div>
+            <label>Number of Questions (No Timer)</label>
+            <select id="practice-count">
+              <option value="10">10 Questions</option>
+              <option value="20">20 Questions</option>
+              <option value="30">30 Questions</option>
+              <option value="50">50 Questions</option>
+              <option value="100">100 Questions</option>
+            </select>
+          </div>
         </div>
 
-        <button type="button" class="btn-gold" onclick="openInstructions()">Proceed to Instructions &amp; Start &rarr;</button>
+        <button type="button" class="btn-gold" onclick="startTest()">Start Test Now &rarr;</button>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div class="card">
+        <div class="card-head">
+          <span>Cadet Leaderboard</span>
+          <span style="font-size:0.78rem; color:var(--gold-primary);">Top Scores</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Cadet Name</th>
+              <th>Mode</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
       </div>
 
     </div>
   </div>
 
-  <div id="instruction-screen">
-    <div class="instruction-box">
-      <h2 style="font-family:'Cinzel',serif; color:var(--gold-light); margin-bottom:6px;">
-        OFFICIAL EXAM WARNING &amp; INSTRUCTIONS
-      </h2>
-      <p style="font-size:0.85rem; color:var(--text-muted);" id="inst-summary-line"></p>
-
-      <div class="warning-banner">
-        &#9888; WARNING: Do not refresh or close the browser tab once the examination timer begins. Every question and option is uniquely supervised against repetition.
-      </div>
-
-      <ul class="inst-list" id="inst-dynamic-list"></ul>
-
-      <div style="display:flex; gap:12px; justify-content:flex-end;">
-        <button type="button" class="btn-outline" onclick="closeInstructions()">Cancel</button>
-        <button type="button" class="btn-gold" style="width:auto; margin:0; padding:12px 24px;" onclick="startActualExam()">I Agree &amp; Begin Paper &rarr;</button>
-      </div>
-    </div>
-  </div>
-
+  <!-- ==================== EXAM SCREEN ==================== -->
   <div id="exam-screen">
-    <div class="exam-topbar">
+    <div class="topbar">
       <div>
-        <strong style="color:var(--gold-light); font-family:'Cinzel',serif;" id="exam-title">AISSEE EXAM</strong>
-        <div style="font-size:0.8rem; color:var(--text-muted);" id="exam-subtitle">Zero-Repeat AI Engine Active</div>
+        <strong style="color:var(--gold-light); font-family:'Cinzel',serif;" id="exam-heading">AISSEE CLASS IX EXAM</strong>
+        <div style="font-size:0.8rem; color:var(--text-muted);" id="exam-sub">Cadet: Guest</div>
       </div>
-      <div class="timer-box" id="timer-display">03:00:00</div>
-      <button type="button" class="btn-gold" style="width:auto; margin:0; padding:10px 20px;" onclick="submitExam()">Submit Paper</button>
+      <div class="timer-pill" id="timer-box">03:00:00</div>
+      <button type="button" class="btn-gold" style="width:auto; margin:0; padding:10px 20px;" onclick="finishExam()">Submit Test</button>
     </div>
 
-    <div class="exam-grid">
-      <div class="q-box">
+    <div class="exam-body">
+      <div class="q-panel">
         <div>
-          <span class="tag" id="q-num-tag">Q. 1</span>
-          <span class="tag" id="q-sub-tag">Mathematics</span>
-          <span class="tag" id="q-top-tag">Topic</span>
-          <span class="tag" id="q-tier-tag">Tier</span>
-          <span class="tag" id="q-mark-tag">+4 Marks</span>
+          <span class="badge" id="b-num">Q. 1</span>
+          <span class="badge" id="b-sub">Mathematics</span>
+          <span class="badge" id="b-top">Topic</span>
+          <span class="badge" id="b-mark">+4 Marks</span>
         </div>
-        <div class="q-text" id="q-text">Loading question...</div>
-        <div id="options-list"></div>
+        <div class="q-title" id="q-statement">Loading...</div>
+        <div id="opt-container"></div>
 
-        <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px;">
-          <button type="button" class="btn-outline" onclick="prevQuestion()">&larr; Previous</button>
-          <button type="button" class="btn-gold" style="width:auto; margin:0; padding:11px 24px;" onclick="nextQuestion()">Save &amp; Next &rarr;</button>
+        <div style="display:flex; justify-content:space-between; margin-top:20px;">
+          <button type="button" class="btn-outline" onclick="goPrev()">&larr; Previous</button>
+          <button type="button" class="btn-gold" style="width:auto; margin:0; padding:10px 24px;" onclick="goNext()">Save &amp; Next &rarr;</button>
         </div>
       </div>
 
-      <div class="palette-box">
+      <div class="palette-card">
         <strong style="color:var(--gold-light); font-size:0.9rem;">Question Palette</strong>
-        <div class="pal-grid" id="palette-grid"></div>
+        <div class="pal-grid" id="pal-container"></div>
       </div>
     </div>
   </div>
 
+  <!-- ==================== RESULT SCREEN ==================== -->
   <div id="result-screen">
     <div class="card" style="text-align:center;">
-      <h2 style="font-family:'Cinzel',serif; color:var(--gold-light);">OFFICIAL SCORECARD</h2>
-      <p style="color:var(--text-muted); margin:8px 0;" id="res-summary"></p>
-      <div style="font-size:2.4rem; font-weight:900; color:var(--gold-primary);" id="res-score">0 / 400</div>
-      <p style="color:#34d399; font-weight:600; margin-top:6px;" id="res-remark"></p>
-      <button type="button" class="btn-gold" style="max-width:260px; margin:16px auto 0;" onclick="backToDashboard()">Back to Dashboard</button>
+      <h2 style="font-family:'Cinzel',serif; color:var(--gold-light);">PERFORMANCE SCORECARD</h2>
+      <p style="color:var(--text-muted); margin:8px 0;" id="res-meta"></p>
+      <div style="font-size:2.4rem; font-weight:900; color:var(--gold-primary);" id="res-marks">0 / 400</div>
+      <p style="color:#34d399; font-weight:600; margin-top:6px;" id="res-quote"></p>
+      <button type="button" class="btn-gold" style="max-width:250px; margin:16px auto 0;" onclick="goHome()">Back to Home</button>
     </div>
 
     <div class="card">
-      <div class="section-title"><span>Wrong Answers &amp; Concept Solutions</span></div>
-      <div id="wrong-list"></div>
+      <div class="card-head"><span>Wrong Questions Review</span></div>
+      <div id="wrong-container"></div>
     </div>
   </div>
 
   <script>
-    var SYLLABUS_DATA = {
-      "IX": {
-        fullCount: 150,
-        fullTimeSec: 10800,
-        sequence: ["Mathematics", "Intelligence", "English", "General Science", "Social Science"],
-        weights: [2, 1, 1, 1, 1],
-        ratioNote: "Full Paper Automatically Covers All 5 Subjects in Exact Sequence: Maths (50), Intelligence (25), English (25), General Science (25), Social Science (25).",
-        subjects: {
-          "Mathematics": {
-            marksPerQ: 4,
-            topics: [
-              "Rational Numbers", "Linear Equations in One Variable", "Understanding Quadrilaterals",
-              "Data Handling (Bar Graph, Line Graph, Pie Chart)", "Squares and Square Roots",
-              "Cubes and Cube Roots", "Comparing Quantities (Percentage, Profit and Loss, Discount, Simple and Compound Interest)",
-              "Algebraic Expressions and Identities", "Area and Perimeters",
-              "Volumes and Surface Areas (Cube, Cuboid, Cylinder)", "Exponents and Powers",
-              "Direct and Inverse Proportions", "Factorisation", "Introduction to Graphs",
-              "Playing with Numbers", "Triangles (Angle Sum Property, Pythagoras Theorem)",
-              "Parallel Lines", "Average", "Mean, Median and Mode", "Probability",
-              "Simplifications", "Number Series", "Time and Work", "Lines and Angles",
-              "Plane Figures", "Area and Perimeter of Circles",
-              "Algebraic Expression (Addition, Subtraction, Multiplication, Division)", "Euler's Formula"
-            ]
-          },
-          "Intelligence": {
-            marksPerQ: 2,
-            topics: [
-              "Analogies (Mathematical & Verbal)", "Pattern (Spatial and Mathematical)",
-              "Classification", "Visual", "Logical", "Reasoning",
-              "Series (Number & Alphabet)", "Coding-Decoding", "Blood Relations",
-              "Direction Sense Test", "Ranking", "Mirror and Water Images",
-              "Paper Folding and Cutting", "Embedded Figures"
-            ]
-          },
-          "English": {
-            marksPerQ: 2,
-            topics: [
-              "Spotting Errors", "Comprehension Passage", "Antonyms", "Synonyms",
-              "Prepositions", "Articles", "Types of Verbs", "Tense Form",
-              "Narration (Direct and Indirect)", "Voices (Active and Passive)", "Modals",
-              "Confusing Words", "Subject-Verb Agreement", "Correct Spellings",
-              "Order of Words in a Sentence", "Idioms and Phrases", "Sentence Improvement",
-              "Change of Sentence as Directed", "Sentence Formation", "Types of Sentences",
-              "Phrase and Clauses", "Kinds of Noun", "Adjectives", "Interjection",
-              "Question Tags", "Adverbs", "Conjunctions", "Conditions",
-              "Comparison of Adjectives", "Personal Pronoun", "Change of Gender", "Change of Number"
-            ]
-          },
-          "General Science": {
-            marksPerQ: 2,
-            topics: [
-              "Fossil Fuel (Coal and Petroleum)", "Combustion and Flame", "Cell Structure and Function",
-              "Reproduction in Plants and Animals", "Force, Friction and Pressure", "Sound and its Basics",
-              "Reflection and Dispersion of Light", "Metals and Non-Metals", "Synthetic Fibres and Plastics",
-              "Chemical Effects of Electric Current", "Stars and Solar Systems",
-              "Pollution of Air and Water", "Global Warming", "Micro-Organisms",
-              "Some Natural Phenomenon (Lightning, Earthquake)", "How to find calorific value of fuel",
-              "Electroplating and Artificial Jewellery", "Relating to light (Eye)",
-              "Cropping Seasons", "Agricultural Practices", "Conservation of Plants and Animals",
-              "Biosphere Reserve", "National Parks and Sanctuaries",
-              "Reaching the age of Adolescence", "Changes during Puberty", "Endocrine Glands and Hormones"
-            ]
-          },
-          "Social Science": {
-            marksPerQ: 2,
-            topics: [
-              "History: Revolt of 1857", "History: Freedom Fighters & Movements", "History: Delhi Sultanate",
-              "History: Mughals", "History: Bhakti & Sufi Movements", "History: Art Changes",
-              "Geography: Resources & Sustainable Development", "Geography: Rock, Water & Wind Cycles",
-              "Geography: Soil & Minerals", "Geography: Interior of Earth", "Geography: Climate & Landforms",
-              "Geography: Forests, Grasslands & Deserts", "Geography: Transport & Communication",
-              "Geography: Natural Vegetation & Wildlife", "Geography: Industries & Human Resources",
-              "Civics: Indian Constitution & Secularism", "Civics: Parliament & Government Types/Tiers",
-              "Civics: Markets & Elections", "Civics: Health Role & Public Facilities",
-              "Civics: Panchayat System & Local Self Government", "Civics: Law & Social Justice",
-              "Civics: Judiciary & Criminal Justice", "Civics: Marginalisation"
-            ]
-          }
-        }
-      },
-      "VI": {
-        fullCount: 125,
-        fullTimeSec: 9000,
-        sequence: ["Mathematics", "Intelligence", "English", "General Knowledge"],
-        weights: [2, 1, 1, 1],
-        ratioNote: "Full Paper Automatically Covers All 4 Subjects in Exact Sequence: Maths (50), Intelligence (25), English (25), General Knowledge (25).",
-        subjects: {
-          "Mathematics": {
-            marksPerQ: 3,
-            topics: [
-              "Natural Numbers", "LCM and HCF", "Unitary Method", "Fractions",
-              "Ratio and Proportion", "Profit and Loss", "Simplification", "Average",
-              "Percentage", "Area and Perimeter", "Simple Interest", "Lines and Angles",
-              "Temperature", "Conversion of Units", "Roman Numerals", "Types of Angles",
-              "Circle", "Volume of Cube and Cuboids", "Prime and Composite Numbers", "Decimal Numbers"
-            ]
-          },
-          "Intelligence": {
-            marksPerQ: 2,
-            topics: [
-              "Analogies (Mathematical & Verbal)", "Pattern (Spatial and Mathematical)",
-              "Classification", "Visual & Logical Reasoning", "Series (Number & Alphabet)",
-              "Coding-Decoding", "Direction Sense Test", "Ranking", "Mirror and Water Images"
-            ]
-          },
-          "English": {
-            marksPerQ: 2,
-            topics: [
-              "Comprehension Passage", "Prepositions", "Articles", "Vocabulary",
-              "Verbs and Type", "Confusing Words", "Question Tags", "Types of Sentence",
-              "Tense Forms", "Kinds of Nouns", "Kinds of Pronouns", "Correct Spelling",
-              "Ordering of Words in Sentence", "Sentence Formation", "Antonyms & Synonyms",
-              "Adjectives", "Interjection", "Idioms and Phrases", "Singular/Plural", "Gender"
-            ]
-          },
-          "General Knowledge": {
-            marksPerQ: 2,
-            topics: [
-              "Different Types of Scientific Devices", "Icons and Symbols of India",
-              "Major Religions of India", "Art and Culture", "Defence & Armed Forces",
-              "Sports and Games", "Superlatives of India", "Solar System & Planets",
-              "National Parks & Wildlife Sanctuaries", "Freedom Fighters & National Movements"
-            ]
-          }
-        }
-      }
-    };
+    /* =========================================================================
+       CURATED MULTI-TOPIC QUESTION BANK ACROSS ALL 5 CLASS 9 SUBJECTS
+       ========================================================================= */
+    var QUESTION_POOL = [
+      // MATHEMATICS (+4 Marks)
+      { s: "Mathematics", t: "Rational Numbers", m: 4, q: "What is the multiplicative inverse of -7/19?", o: ["-19/7", "19/7", "7/19", "1"], a: "-19/7", e: "The product of a number and its multiplicative inverse is 1: (-7/19) x (-19/7) = 1." },
+      { s: "Mathematics", t: "Linear Equations in One Variable", m: 4, q: "If 5x - 7 = 2x + 8, what is the value of x?", o: ["5", "3", "7", "15"], a: "5", e: "5x - 2x = 8 + 7 => 3x = 15 => x = 5." },
+      { s: "Mathematics", t: "Understanding Quadrilaterals", m: 4, q: "What is the sum of all exterior angles of any convex polygon?", o: ["360 degrees", "180 degrees", "540 degrees", "720 degrees"], a: "360 degrees", e: "The sum of exterior angles of any polygon is always 360 degrees." },
+      { s: "Mathematics", t: "Squares and Square Roots", m: 4, q: "Find the smallest number by which 180 must be multiplied to get a perfect square.", o: ["5", "2", "3", "6"], a: "5", e: "180 = 2^2 x 3^2 x 5; multiplying by 5 pairs the factor 5 to make 900 (30^2)." },
+      { s: "Mathematics", t: "Cubes and Cube Roots", m: 4, q: "What is the cube root of 13824?", o: ["24", "26", "22", "28"], a: "24", e: "24 x 24 x 24 = 13824." },
+      { s: "Mathematics", t: "Comparing Quantities (Profit & Loss)", m: 4, q: "A bicycle bought for Rs. 2500 is sold at a 12% loss. Find the selling price.", o: ["Rs. 2200", "Rs. 2300", "Rs. 2150", "Rs. 2800"], a: "Rs. 2200", e: "Loss = 12% of 2500 = Rs. 300; SP = 2500 - 300 = Rs. 2200." },
+      { s: "Mathematics", t: "Comparing Quantities (Compound Interest)", m: 4, q: "Find the Compound Interest on Rs. 10,000 for 2 years at 10% per annum compounded annually.", o: ["Rs. 2100", "Rs. 2000", "Rs. 2200", "Rs. 1900"], a: "Rs. 2100", e: "Amount = 10000 x (1.1)^2 = 12100; CI = 12100 - 10000 = Rs. 2100." },
+      { s: "Mathematics", t: "Algebraic Expressions and Identities", m: 4, q: "Evaluate (103)^2 using algebraic identity.", o: ["10609", "10309", "10603", "10906"], a: "10609", e: "(100 + 3)^2 = 10000 + 600 + 9 = 10609." },
+      { s: "Mathematics", t: "Volumes and Surface Areas", m: 4, q: "Find the total surface area of a cube whose volume is 343 cm3.", o: ["294 cm2", "49 cm2", "196 cm2", "343 cm2"], a: "294 cm2", e: "Side = cube root of 343 = 7 cm; TSA = 6 x 7^2 = 294 cm2." },
+      { s: "Mathematics", t: "Exponents and Powers", m: 4, q: "Simplify: (3^0 + 4^-1) x 2^2.", o: ["5", "4", "3", "6"], a: "5", e: "(1 + 1/4) x 4 = (5/4) x 4 = 5." },
+      { s: "Mathematics", t: "Direct and Inverse Proportions", m: 4, q: "If 15 workers can build a wall in 48 hours, how many workers are required to do the same work in 30 hours?", o: ["24", "20", "18", "25"], a: "24", e: "15 x 48 = W x 30 => W = 720 / 30 = 24 workers." },
+      { s: "Mathematics", t: "Factorisation", m: 4, q: "Factorise: x^2 - 9x + 20.", o: ["(x - 4)(x - 5)", "(x + 4)(x + 5)", "(x - 2)(x - 10)", "(x - 4)(x + 5)"], a: "(x - 4)(x - 5)", e: "-4 + (-5) = -9 and (-4) x (-5) = 20." },
+      { s: "Mathematics", t: "Pythagoras Theorem", m: 4, q: "A 13 m ladder reaches a window 12 m high from the ground. How far is the foot of the ladder from the wall?", o: ["5 m", "4 m", "6 m", "7 m"], a: "5 m", e: "Distance = sqrt(13^2 - 12^2) = sqrt(169 - 144) = 5 m." },
+      { s: "Mathematics", t: "Mean, Median and Mode", m: 4, q: "Find the median of the data: 14, 25, 18, 12, 20, 16, 22.", o: ["18", "16", "20", "19"], a: "18", e: "Arranged in ascending order: 12, 14, 16, 18, 20, 22, 25. Middle value = 18." },
+      { s: "Mathematics", t: "Probability", m: 4, q: "A fair die is thrown once. What is the probability of getting a prime number?", o: ["1/2", "1/3", "2/3", "1/6"], a: "1/2", e: "Prime numbers on a die are 2, 3, 5 (3 outcomes out of 6) => 3/6 = 1/2." },
+      { s: "Mathematics", t: "Time and Work", m: 4, q: "A can do a piece of work in 12 days and B in 15 days. In how many days will they finish it together?", o: ["6 2/3 days", "7 days", "6 days", "8 days"], a: "6 2/3 days", e: "Combined work = 1/12 + 1/15 = 9/60 = 3/20 => 20/3 = 6 2/3 days." },
+      { s: "Mathematics", t: "Area and Perimeter of Circles", m: 4, q: "Find the area of a circle whose circumference is 44 cm (Take pi = 22/7).", o: ["154 cm2", "88 cm2", "308 cm2", "77 cm2"], a: "154 cm2", e: "2 x (22/7) x r = 44 => r = 7 cm; Area = (22/7) x 7 x 7 = 154 cm2." },
+      { s: "Mathematics", t: "Euler's Formula", m: 4, q: "A polyhedron has 12 faces and 30 edges. How many vertices does it have?", o: ["20", "18", "22", "16"], a: "20", e: "F + V - E = 2 => 12 + V - 30 = 2 => V = 20." },
 
-    var usedQuestionHashes = {};
-    try {
-      var savedHashes = JSON.parse(localStorage.getItem('aissee_used_q') || '[]');
-      for (var i = 0; i < savedHashes.length; i++) {
-        usedQuestionHashes[savedHashes[i]] = true;
-      }
-    } catch (e) {}
+      // INTELLIGENCE (+2 Marks)
+      { s: "Intelligence", t: "Analogies", m: 2, q: "Thermometer : Temperature :: Barometer : ?", o: ["Atmospheric Pressure", "Humidity", "Wind Speed", "Rainfall"], a: "Atmospheric Pressure", e: "A thermometer measures temperature; a barometer measures atmospheric pressure." },
+      { s: "Intelligence", t: "Number Series", m: 2, q: "Find the missing term: 3, 8, 15, 24, 35, ?", o: ["48", "46", "49", "50"], a: "48", e: "Pattern is n^2 - 1: 2^2-1=3, 3^2-1=8, ..., 7^2-1=48." },
+      { s: "Intelligence", t: "Coding-Decoding", m: 2, q: "If DELHI is coded as 73541 and CALCUTTA as 82589662, how is CALICUT coded?", o: ["8251896", "8251869", "8521896", "8258196"], a: "8251896", e: "Direct letter-to-digit substitution gives C=8, A=2, L=5, I=1, C=8, U=9, T=6." },
+      { s: "Intelligence", t: "Blood Relations", m: 2, q: "Pointing to a photograph, Rohan said, 'He is the son of the only daughter of my grandfather.' How is the boy related to Rohan?", o: ["Brother", "Uncle", "Cousin", "Father"], a: "Brother", e: "Only daughter of Rohan's grandfather is Rohan's mother; her son is Rohan's brother." },
+      { s: "Intelligence", t: "Direction Sense Test", m: 2, q: "A cadet walks 6 km North, turns right and walks 8 km. How far is he from the starting point?", o: ["10 km", "14 km", "12 km", "8 km"], a: "10 km", e: "Shortest distance = sqrt(6^2 + 8^2) = 10 km." },
+      { s: "Intelligence", t: "Ranking", m: 2, q: "In a class of 45 students, Aryan ranks 16th from the top. What is his rank from the bottom?", o: ["30th", "29th", "31st", "28th"], a: "30th", e: "Rank from bottom = 45 - 16 + 1 = 30th." },
+      { s: "Intelligence", t: "Classification", m: 2, q: "Choose the odd one out: Copper, Iron, Brass, Aluminium.", o: ["Brass", "Copper", "Iron", "Aluminium"], a: "Brass", e: "Brass is an alloy (Copper + Zinc), whereas the others are pure metallic elements." },
+      { s: "Intelligence", t: "Mirror and Water Images", m: 2, q: "If a clock shows 3:15, what time will its mirror image show?", o: ["8:45", "9:45", "8:15", "9:15"], a: "8:45", e: "Mirror time = 11:60 - 3:15 = 8:45." },
+      { s: "Intelligence", t: "Logical Reasoning", m: 2, q: "All officers are disciplined. Some disciplined people are athletes. Which conclusion definitely follows?", o: ["All officers are disciplined", "All athletes are officers", "No officer is an athlete", "All disciplined people are officers"], a: "All officers are disciplined", e: "Only the direct premise holds with 100% certainty." },
 
-    function hashStr(s) {
-      var h = 0;
-      for (var i = 0; i < s.length; i++) {
-        h = ((h << 5) - h) + s.charCodeAt(i);
-        h |= 0;
-      }
-      return String(h);
+      // ENGLISH (+2 Marks)
+      { s: "English", t: "Spotting Errors", m: 2, q: "Identify the error: 'Each of the cadets (A) / were given (B) / a medal of honor (C) / No error (D).'", o: ["were given", "Each of the cadets", "a medal of honor", "No error"], a: "were given", e: "'Each' takes a singular verb, so 'were given' should be 'was given'." },
+      { s: "English", t: "Antonyms", m: 2, q: "Choose the word most opposite in meaning to 'BENEVOLENT':", o: ["Malevolent", "Generous", "Kind", "Compassionate"], a: "Malevolent", e: "Benevolent means kind; malevolent means wishing harm to others." },
+      { s: "English", t: "Synonyms", m: 2, q: "Choose the synonym of 'METICULOUS':", o: ["Careful and precise", "Careless", "Hasty", "Reckless"], a: "Careful and precise", e: "Meticulous means showing great attention to detail." },
+      { s: "English", t: "Prepositions", m: 2, q: "Fill in the blank: 'The battalion has been stationed here ____ 2021.'", o: ["since", "for", "from", "by"], a: "since", e: "'Since' is used with a specific point in time (2021)." },
+      { s: "English", t: "Narration (Direct and Indirect)", m: 2, q: "Change to Indirect Speech: He said to me, 'Where are you going?'", o: ["He asked me where I was going.", "He asked me where was I going.", "He told me where I am going.", "He asked me where you were going."], a: "He asked me where I was going.", e: "Interrogative reported speech uses assertive word order ('where I was going')." },
+      { s: "English", t: "Voices (Active and Passive)", m: 2, q: "Change to Passive Voice: 'Who wrote this letter?'", o: ["By whom was this letter written?", "By whom this letter was written?", "Who was written this letter?", "Whom was this letter written by?"], a: "By whom was this letter written?", e: "'Who' in active voice transforms to 'By whom + auxiliary + subject + V3'." },
+      { s: "English", t: "Idioms and Phrases", m: 2, q: "What does the idiom 'Once in a blue moon' mean?", o: ["Very rarely", "Every night", "Frequently", "Never"], a: "Very rarely", e: "'Once in a blue moon' refers to something that happens very rarely." },
+      { s: "English", t: "Question Tags", m: 2, q: "Add a question tag: 'Let us go for morning parade, ____?'", o: ["shall we", "will we", "don't we", "aren't we"], a: "shall we", e: "Sentences beginning with 'Let us' take 'shall we?' as the question tag." },
+      { s: "English", t: "Subject-Verb Agreement", m: 2, q: "Fill in the blank: 'The captain, along with his soldiers, ____ arrived.'", o: ["has", "have", "were", "are"], a: "has", e: "When subjects are joined by 'along with', the verb agrees with the first subject ('The captain')." },
+
+      // GENERAL SCIENCE (+2 Marks)
+      { s: "General Science", t: "Fossil Fuel (Coal and Petroleum)", m: 2, q: "Which constituent of petroleum is used for surfacing roads?", o: ["Bitumen", "Paraffin wax", "Lubricating oil", "Kerosene"], a: "Bitumen", e: "Bitumen is used in place of coal-tar for metalling roads." },
+      { s: "General Science", t: "Combustion and Flame", m: 2, q: "Which zone of a candle flame is the hottest?", o: ["Outermost non-luminous zone", "Middle luminous zone", "Innermost dark zone", "Base of the wick"], a: "Outermost non-luminous zone", e: "Complete combustion occurs in the outermost blue zone, making it the hottest." },
+      { s: "General Science", t: "Cell Structure and Function", m: 2, q: "Which structure is present in plant cells but absent in animal cells?", o: ["Cell wall and chloroplasts", "Mitochondria", "Cell membrane", "Nucleus"], a: "Cell wall and chloroplasts", e: "Plant cells possess a rigid cell wall and plastids (chloroplasts)." },
+      { s: "General Science", t: "Force, Friction and Pressure", m: 2, q: "Why are shoulder bags provided with broad straps?", o: ["To increase area and decrease pressure", "To increase pressure", "To reduce weight", "To increase friction"], a: "To increase area and decrease pressure", e: "Pressure = Force / Area; larger area reduces pressure on the shoulders." },
+      { s: "General Science", t: "Sound and its Basics", m: 2, q: "What is the audible frequency range for the human ear?", o: ["20 Hz to 20,000 Hz", "Below 20 Hz", "Above 20,000 Hz", "5 Hz to 5,000 Hz"], a: "20 Hz to 20,000 Hz", e: "Humans can hear sound frequencies between 20 Hz and 20 kHz." },
+      { s: "General Science", t: "Reflection and Dispersion of Light", m: 2, q: "If the angle of incidence is 35 degrees, what is the angle between the incident ray and reflected ray?", o: ["70 degrees", "35 degrees", "55 degrees", "90 degrees"], a: "70 degrees", e: "Angle of incidence = angle of reflection = 35 deg; total angle = 35 + 35 = 70 deg." },
+      { s: "General Science", t: "Metals and Non-Metals", m: 2, q: "Which non-metal is stored under water because it catches fire when exposed to air?", o: ["Phosphorus", "Sulphur", "Carbon", "Iodine"], a: "Phosphorus", e: "White phosphorus is highly reactive with atmospheric oxygen and is stored in water." },
+      { s: "General Science", t: "Chemical Effects of Electric Current", m: 2, q: "During electroplating of copper on an iron spoon, the iron spoon is connected to:", o: ["Negative terminal (Cathode)", "Positive terminal (Anode)", "Earth wire", "Glass rod"], a: "Negative terminal (Cathode)", e: "The object to be electroplated is always made the cathode (negative electrode)." },
+      { s: "General Science", t: "Endocrine Glands and Hormones", m: 2, q: "Deficiency of which hormone causes diabetes mellitus?", o: ["Insulin", "Adrenaline", "Thyroxine", "Growth hormone"], a: "Insulin", e: "Insulin secreted by the pancreas regulates blood sugar levels." },
+
+      // SOCIAL SCIENCE (+2 Marks)
+      { s: "Social Science", t: "History: Revolt of 1857", m: 2, q: "Who was declared the symbolic leader of the Revolt of 1857 by the sepoys in Delhi?", o: ["Bahadur Shah Zafar", "Nana Saheb", "Kunwar Singh", "Tantia Tope"], a: "Bahadur Shah Zafar", e: "Mughal Emperor Bahadur Shah Zafar was proclaimed leader of the 1857 uprising." },
+      { s: "Social Science", t: "History: Freedom Fighters & Movements", m: 2, q: "In which year did Mahatma Gandhi launch the Quit India Movement?", o: ["1942", "1930", "1920", "1947"], a: "1942", e: "The Quit India Movement was launched in August 1942." },
+      { s: "Social Science", t: "History: Mughals", m: 2, q: "Who introduced the Mansabdari system in the Mughal administration?", o: ["Akbar", "Babur", "Shah Jahan", "Aurangzeb"], a: "Akbar", e: "Emperor Akbar introduced the Mansabdari civil-military ranking system." },
+      { s: "Social Science", t: "Geography: Resources & Sustainable Development", m: 2, q: "Which of the following is an example of a non-renewable resource?", o: ["Coal", "Solar energy", "Wind energy", "Tidal energy"], a: "Coal", e: "Coal takes millions of years to form and is exhaustible." },
+      { s: "Social Science", t: "Geography: Interior of Earth", m: 2, q: "Which is the thinnest layer of the Earth?", o: ["Crust", "Mantle", "Outer Core", "Inner Core"], a: "Crust", e: "The Earth's crust is the outermost and thinnest layer (about 35 km on continents)." },
+      { s: "Social Science", t: "Geography: Soil & Minerals", m: 2, q: "Which soil is most suitable for growing cotton in India?", o: ["Black soil (Regur)", "Alluvial soil", "Laterite soil", "Desert soil"], a: "Black soil (Regur)", e: "Black cotton soil retains moisture well and is ideal for cotton cultivation." },
+      { s: "Social Science", t: "Civics: Indian Constitution", m: 2, q: "Who was the Chairman of the Drafting Committee of the Indian Constitution?", o: ["Dr. B. R. Ambedkar", "Dr. Rajendra Prasad", "Jawaharlal Nehru", "Sardar Vallabhbhai Patel"], a: "Dr. B. R. Ambedkar", e: "Dr. B. R. Ambedkar chaired the Drafting Committee." },
+      { s: "Social Science", t: "Civics: Parliament", m: 2, q: "What is the maximum strength of the Lok Sabha as envisaged by the Constitution?", o: ["552", "545", "250", "500"], a: "552", e: "The maximum constitutional strength of Lok Sabha is 552 members." },
+      { s: "Social Science", t: "Civics: Judiciary", m: 2, q: "At what age do Judges of the Supreme Court of India retire?", o: ["65 years", "62 years", "60 years", "70 years"], a: "65 years", e: "Supreme Court judges hold office until the age of 65 years." }
+    ];
+
+    /* =========================================================================
+       STATE & LOGIC
+       ========================================================================= */
+    var examQuestions = [];
+    var answers = {};
+    var curIdx = 0;
+    var timerRef = null;
+    var secLeft = 10800;
+    var isTimedMock = true;
+
+    var defaultLB = [
+      { name: "Aarav Sharma", mode: "150-Q Mock", score: "364 / 400" },
+      { name: "Divyansh Singh", mode: "150-Q Mock", score: "348 / 400" },
+      { name: "Kabir Verma", mode: "150-Q Mock", score: "332 / 400" }
+    ];
+
+    function toggleModeFields() {
+      var mode = document.getElementById('test-mode').value;
+      document.getElementById('custom-fields').style.display = (mode === 'practice') ? 'grid' : 'none';
     }
 
-    function randInt(min, max) {
-      return Math.floor(Math.random() * (max - min + 1)) + min;
+    function updateQuotaText() {
+      var today = new Date().toDateString();
+      var used = 0;
+      try {
+        var u = JSON.parse(localStorage.getItem('aissee_quota') || '{}');
+        used = (u.date === today) ? u.count : 0;
+      } catch (e) {}
+      document.getElementById('daily-quota-label').textContent = Math.max(0, 2 - used) + "/2 Full Mock Papers Left Today";
     }
 
-    function shuffleArray(arr) {
+    function renderLB() {
+      var list = defaultLB;
+      try {
+        list = JSON.parse(localStorage.getItem('aissee_lb') || JSON.stringify(defaultLB));
+      } catch (e) {}
+      var body = document.getElementById('lb-body');
+      body.innerHTML = "";
+      for (var i = 0; i < list.length; i++) {
+        var tr = document.createElement('tr');
+        var td1 = document.createElement('td'); td1.textContent = "#" + (i + 1); td1.style.color = "var(--gold-light)";
+        var td2 = document.createElement('td'); td2.textContent = list[i].name;
+        var td3 = document.createElement('td'); td3.textContent = list[i].mode;
+        var td4 = document.createElement('td'); td4.textContent = list[i].score; td4.style.color = "#34d399";
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+        body.appendChild(tr);
+      }
+    }
+
+    function shuffle(arr) {
       var a = arr.slice();
       for (var i = a.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
-        var temp = a[i];
-        a[i] = a[j];
-        a[j] = temp;
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
       }
       return a;
     }
 
-    function createSupervisedQuestion(classCode, subject, topic, tier) {
-      var qText = "", correct = "", distractors = [], explanation = "";
-      var marks = SYLLABUS_DATA[classCode].subjects[subject].marksPerQ;
+    function buildQuestionSet(count, subFilter) {
+      var subjects = ["Mathematics", "Intelligence", "English", "General Science", "Social Science"];
+      var ratios = [2, 1, 1, 1, 1];
+      var result = [];
 
-      if (subject === "Mathematics") {
-        if (topic.indexOf("Euler") !== -1) {
-          var F = randInt(6, 22), V = randInt(8, 26), E = F + V - 2;
-          qText = "A convex polyhedron has " + F + " faces and " + V + " vertices. Using Euler's Formula, calculate the exact number of edges.";
-          correct = String(E);
-          distractors = [String(E + 2), String(E - 2), String(F + V)];
-          explanation = "By Euler's formula, F + V - E = 2 => " + F + " + " + V + " - E = 2 => E = " + E + ".";
-        } else if (topic.indexOf("Profit") !== -1 || topic.indexOf("Comparing Quantities") !== -1) {
-          var cp = randInt(5, 30) * 200, pct = randInt(10, 35), sp = cp + (cp * pct) / 100;
-          qText = "An article costing Rs. " + cp + " is sold at a profit of " + pct + "%. Find its selling price.";
-          correct = "Rs. " + sp;
-          distractors = ["Rs. " + (sp + 150), "Rs. " + (sp - 90), "Rs. " + (cp + pct * 10)];
-          explanation = "SP = " + cp + " x (100 + " + pct + ")/100 = Rs. " + sp + ".";
-        } else if (topic.indexOf("Pythagoras") !== -1 || topic.indexOf("Triangles") !== -1) {
-          var k = randInt(2, 11), a = 3 * k, b = 4 * k, c = 5 * k;
-          qText = "In a right-angled triangle, the perpendicular sides are " + a + " cm and " + b + " cm. Calculate the hypotenuse.";
-          correct = c + " cm";
-          distractors = [(c + k) + " cm", (a + b) + " cm", (c - 2) + " cm"];
-          explanation = "Hypotenuse = sqrt(" + a + "^2 + " + b + "^2) = " + c + " cm.";
-        } else if (topic.indexOf("Volume") !== -1) {
-          var side = randInt(4, 14), vol = side * side * side;
-          qText = "Calculate the volume of a cube whose each edge measures " + side + " cm.";
-          correct = vol + " cm3";
-          distractors = [(6 * side * side) + " cm3", (vol + 24) + " cm3", (side * side) + " cm3"];
-          explanation = "Volume of cube = side^3 = " + side + "^3 = " + vol + " cm3.";
-        } else if (topic.indexOf("Simple Interest") !== -1) {
-          var p = randInt(10, 40) * 100, r = randInt(4, 12), t = randInt(2, 5);
-          var si = (p * r * t) / 100;
-          qText = "Find the Simple Interest on Rs. " + p + " at " + r + "% per annum for " + t + " years.";
-          correct = "Rs. " + si;
-          distractors = ["Rs. " + (si + 120), "Rs. " + (si - 60), "Rs. " + (p + si)];
-          explanation = "SI = (P x R x T)/100 = (" + p + " x " + r + " x " + t + ")/100 = Rs. " + si + ".";
-        } else {
-          var x = randInt(3, 19), m = randInt(4, 13), c = randInt(5, 35), rhs = m * x + c;
-          qText = "[" + topic + "] Solve for x: " + m + "x + " + c + " = " + rhs + ".";
-          correct = "x = " + x;
-          distractors = ["x = " + (x + 2), "x = " + (x - 1), "x = " + (m + x)];
-          explanation = m + "x = " + (rhs - c) + " => x = " + x + ".";
-        }
-      } else if (subject === "Intelligence") {
-        if (topic.indexOf("Series") !== -1 || topic.indexOf("Pattern") !== -1) {
-          var s = randInt(2, 10), d = randInt(3, 8);
-          var n1 = s, n2 = n1 + d, n3 = n2 + 2 * d, n4 = n3 + 3 * d, ans = n4 + 4 * d;
-          qText = "Complete the number series: " + n1 + ", " + n2 + ", " + n3 + ", " + n4 + ", ?";
-          correct = String(ans);
-          distractors = [String(ans + d), String(ans - d), String(n4 + 3 * d)];
-          explanation = "Differences increase by +" + d + ", +" + (2 * d) + ", +" + (3 * d) + ", +" + (4 * d) + " => " + ans + ".";
-        } else if (topic.indexOf("Coding-Decoding") !== -1) {
-          var shift = randInt(2, 4);
-          var words = ["ARMY", "RANK", "HERO", "FORT", "STAR", "BRAVE"];
-          var w = words[randInt(0, words.length - 1)];
-          var coded = "", wrong1 = "", wrong2 = "";
-          for (var j = 0; j < w.length; j++) {
-            coded += String.fromCharCode(w.charCodeAt(j) + shift);
-            wrong1 += String.fromCharCode(w.charCodeAt(j) + shift + 1);
-            wrong2 += String.fromCharCode(w.charCodeAt(j) - 1);
+      if (subFilter !== "ALL") {
+        var filtered = QUESTION_POOL.filter(function (item) { return item.s === subFilter; });
+        while (result.length < count) {
+          var batch = shuffle(filtered);
+          for (var i = 0; i < batch.length && result.length < count; i++) {
+            result.push(cloneWithShuffledOptions(batch[i], result.length + 1));
           }
-          qText = "If each letter in '" + w + "' is shifted +" + shift + " places forward in the English alphabet, what is the code?";
-          correct = coded;
-          distractors = [wrong1, wrong2, w.split("").reverse().join("")];
-          explanation = "Shifting each character of " + w + " by +" + shift + " yields " + coded + ".";
-        } else {
-          var top = randInt(7, 25), bot = randInt(9, 30), total = top + bot - 1;
-          qText = "[" + topic + "] In a merit row, a cadet is " + top + "th from the left and " + bot + "th from the right. Total cadets in the row?";
-          correct = String(total);
-          distractors = [String(total + 1), String(total - 1), String(top + bot + 2)];
-          explanation = "Total = " + top + " + " + bot + " - 1 = " + total + ".";
         }
-      } else if (subject === "English") {
-        var engBank = [
-          { q: "Choose the grammatically correct sentence:", c: "Neither the commander nor the cadets were late.", d: ["Neither the commander nor the cadets was late.", "Neither the commander or the cadets was late.", "Neither the commander nor the cadets is late."], e: "Verb agrees with the plural noun 'cadets' nearest to it." },
-          { q: "Add the right question tag: 'He rarely misses parade, ____?'", c: "does he", d: ["doesn't he", "is he", "did he"], e: "'Rarely' is negative, requiring a positive tag 'does he'." },
-          { q: "Convert to Passive Voice: 'The cadets hoisted the tricolor.'", c: "The tricolor was hoisted by the cadets.", d: ["The tricolor is hoisted by the cadets.", "The tricolor had hoisted by the cadets.", "The tricolor were hoisted by the cadets."], e: "Simple past active changes to 'was + V3'." },
-          { q: "Select the correct preposition: 'A soldier never yields ____ fear.'", c: "to", d: ["with", "from", "by"], e: "'Yield to' is the correct prepositional usage." }
-        ];
-        var ep = engBank[randInt(0, engBank.length - 1)];
-        qText = "[" + topic + "] " + ep.q;
-        correct = ep.c;
-        distractors = ep.d;
-        explanation = ep.e;
-      } else if (subject === "General Science") {
-        var sciBank = [
-          { q: "Which hormone triggers the 'fight or flight' response during emergencies?", c: "Adrenaline", d: ["Insulin", "Thyroxine", "Estrogen"], e: "Adrenaline secreted by adrenal glands prepares the body for emergency action." },
-          { q: "Which instrument detects and records seismic waves during an earthquake?", c: "Seismograph", d: ["Barometer", "Anemometer", "Lactometer"], e: "Seismograph records seismic ground vibrations." },
-          { q: "Which cell organelle is known as the powerhouse of the cell?", c: "Mitochondria", d: ["Ribosome", "Lysosome", "Vacuole"], e: "Mitochondria generate cellular energy (ATP)." },
-          { q: "Why is chromium used for electroplating iron parts?", c: "It resists corrosion, prevents scratches, and gives a shiny finish", d: ["It lowers iron's melting point", "It makes iron magnetic", "It increases rusting"], e: "Chromium is non-corrosive and scratch-resistant." }
-        ];
-        var spItem = sciBank[randInt(0, sciBank.length - 1)];
-        qText = "[" + topic + "] " + spItem.q;
-        correct = spItem.c;
-        distractors = spItem.d;
-        explanation = spItem.e;
-      } else if (subject === "General Knowledge") {
-        var gkBank = [
-          { q: "Which instrument is used to measure atmospheric pressure?", c: "Barometer", d: ["Thermometer", "Hydrometer", "Voltmeter"], e: "A barometer measures atmospheric pressure." },
-          { q: "Where is Kaziranga National Park, famous for the one-horned rhinoceros, located?", c: "Assam", d: ["Uttarakhand", "Madhya Pradesh", "Rajasthan"], e: "Kaziranga National Park is located in Assam." },
-          { q: "Which planet in our Solar System is known as the 'Red Planet'?", c: "Mars", d: ["Venus", "Jupiter", "Saturn"], e: "Mars appears reddish due to iron oxide on its surface." },
-          { q: "Who gave the famous slogan 'Jai Jawan, Jai Kisan'?", c: "Lal Bahadur Shastri", d: ["Subhas Chandra Bose", "Sardar Patel", "Bhagat Singh"], e: "Former Prime Minister Lal Bahadur Shastri coined 'Jai Jawan, Jai Kisan'." }
-        ];
-        var gkp = gkBank[randInt(0, gkBank.length - 1)];
-        qText = "[" + topic + "] " + gkp.q;
-        correct = gkp.c;
-        distractors = gkp.d;
-        explanation = gkp.e;
-      } else {
-        var sstBank = [
-          { q: "Who led the Revolt of 1857 in Kanpur?", c: "Nana Saheb", d: ["Kunwar Singh", "Rani Lakshmibai", "Begum Hazrat Mahal"], e: "Nana Saheb led the 1857 uprising at Kanpur." },
-          { q: "Which Article of the Indian Constitution guarantees the Right to Constitutional Remedies?", c: "Article 32", d: ["Article 14", "Article 19", "Article 21A"], e: "Article 32 allows citizens to approach the Supreme Court for enforcement of Fundamental Rights." },
-          { q: "The innermost layer of the Earth composed mainly of Nickel and Iron (NiFe) is:", c: "Core", d: ["Crust", "Mantle", "Lithosphere"], e: "The Earth's core is rich in nickel and iron." },
-          { q: "Which Constitutional Amendment gave constitutional status to Panchayati Raj?", c: "73rd Amendment Act", d: ["42nd Amendment Act", "86th Amendment Act", "101st Amendment Act"], e: "The 73rd Amendment Act (1992) established Panchayati Raj." }
-        ];
-        var sstp = sstBank[randInt(0, sstBank.length - 1)];
-        qText = "[" + topic + "] " + sstp.q;
-        correct = sstp.c;
-        distractors = sstp.d;
-        explanation = sstp.e;
+        return result;
       }
 
-      var options = shuffleArray([correct, distractors[0], distractors[1], distractors[2]]);
+      var assigned = 0;
+      for (var sIdx = 0; sIdx < subjects.length; sIdx++) {
+        var subName = subjects[sIdx];
+        var subCount = (sIdx === 4) ? (count - assigned) : Math.max(1, Math.round((ratios[sIdx] / 6) * count));
+        assigned += subCount;
+
+        var subItems = QUESTION_POOL.filter(function (item) { return item.s === subName; });
+        var added = 0;
+        while (added < subCount) {
+          var sBatch = shuffle(subItems);
+          for (var k = 0; k < sBatch.length && added < subCount; k++) {
+            result.push(cloneWithShuffledOptions(sBatch[k], result.length + 1));
+            added++;
+          }
+        }
+      }
+      return result;
+    }
+
+    function cloneWithShuffledOptions(item, serial) {
       return {
-        subject: subject,
-        topic: topic,
-        tier: tier,
-        marks: marks,
-        qText: qText,
-        options: options,
-        correctAnswer: correct,
-        explanation: explanation
+        s: item.s,
+        t: item.t,
+        m: item.m,
+        q: item.q,
+        o: shuffle(item.o),
+        a: item.a,
+        e: item.e
       };
     }
 
-    function generateSupervisedPaper(classCode, count, subjectFilter, tierMode) {
-      var classInfo = SYLLABUS_DATA[classCode];
-      var usedAnswersInPaper = {};
-      var lastTopic = "";
-      var paper = [];
-      var plan = [];
-
-      if (subjectFilter !== "ALL") {
-        plan.push({ subject: subjectFilter, count: count });
-      } else {
-        var totalWeight = 0;
-        for (var w = 0; w < classInfo.weights.length; w++) {
-          totalWeight += classInfo.weights[w];
-        }
-        var assigned = 0;
-        for (var sIdx = 0; sIdx < classInfo.sequence.length; sIdx++) {
-          var subName = classInfo.sequence[sIdx];
-          var c = (sIdx === classInfo.sequence.length - 1) ? (count - assigned) : Math.max(1, Math.round((classInfo.weights[sIdx] / totalWeight) * count));
-          assigned += c;
-          plan.push({ subject: subName, count: c });
-        }
+    function startTest() {
+      var nameInput = document.getElementById('cadet-name');
+      var cadet = nameInput.value.trim();
+      if (!cadet) {
+        alert("Please enter your Cadet Name first!");
+        nameInput.focus();
+        return;
       }
-
-      for (var p = 0; p < plan.length; p++) {
-        var sec = plan[p];
-        var topics = classInfo.subjects[sec.subject].topics;
-        var tIdx = randInt(0, topics.length - 1);
-
-        for (var i = 0; i < sec.count; i++) {
-          var topic = topics[tIdx % topics.length];
-          if (topic === lastTopic && topics.length > 1) {
-            tIdx++;
-            topic = topics[tIdx % topics.length];
-          }
-          lastTopic = topic;
-          tIdx++;
-
-          var tierLabel = "Regular Standard";
-          if (tierMode === "most_imp_pyq") {
-            tierLabel = "Most Important PYQ";
-          } else {
-            var ratio = i / sec.count;
-            if (ratio < 0.4) tierLabel = "Most Important (High Probability)";
-            else if (ratio < 0.75) tierLabel = "Important (Exam Pattern)";
-          }
-
-          var qObj = null;
-          for (var tries = 0; tries < 15; tries++) {
-            var cand = createSupervisedQuestion(classCode, sec.subject, topic, tierLabel);
-            var qH = hashStr(cand.qText);
-            var aH = hashStr(cand.correctAnswer);
-            if (!usedQuestionHashes[qH] && !usedAnswersInPaper[aH]) {
-              usedQuestionHashes[qH] = true;
-              usedAnswersInPaper[aH] = true;
-              qObj = cand;
-              break;
-            }
-          }
-          if (!qObj) {
-            qObj = createSupervisedQuestion(classCode, sec.subject, topic, tierLabel);
-          }
-          paper.push(qObj);
-        }
-      }
-
       try {
-        var allKeys = Object.keys(usedQuestionHashes).slice(-600);
-        localStorage.setItem('aissee_used_q', JSON.stringify(allKeys));
+        localStorage.setItem('aissee_saved_cadet', cadet);
+        nameInput.disabled = true;
       } catch (e) {}
 
-      return paper;
-    }
+      var mode = document.getElementById('test-mode').value;
+      isTimedMock = (mode === 'mock150');
 
-    var selectedMainMode = "pyq";
-    var selectedQCount = 10;
-    var activeQuestions = [];
-    var userAnswers = {};
-    var currentIndex = 0;
-    var timerInterval = null;
-    var remainingSeconds = 10800;
+      var qCount = 150;
+      var subFilter = "ALL";
 
-    function onClassChange() {
-      var cls = document.getElementById('cadet-class-select').value;
-      var info = SYLLABUS_DATA[cls];
-      var subSelect = document.getElementById('subject-select');
-      subSelect.innerHTML = "";
-
-      var allOpt = document.createElement('option');
-      allOpt.value = "ALL";
-      allOpt.textContent = "All Subjects Mixed (Official Ratio)";
-      subSelect.appendChild(allOpt);
-
-      for (var i = 0; i < info.sequence.length; i++) {
-        var opt = document.createElement('option');
-        opt.value = info.sequence[i];
-        opt.textContent = info.sequence[i];
-        subSelect.appendChild(opt);
-      }
-
-      document.getElementById('paper-mode-desc').textContent = "Full Mock Exam (" + info.fullCount + " Qs | All Subjects)";
-      document.getElementById('paper-ratio-note').textContent = "* " + info.ratioNote;
-    }
-
-    function selectMainMode(mode) {
-      selectedMainMode = mode;
-      document.getElementById('mode-btn-pyq').classList.remove('active');
-      document.getElementById('mode-btn-ai').classList.remove('active');
-      document.getElementById('mode-btn-paper').classList.remove('active');
-      document.getElementById('mode-btn-' + mode).classList.add('active');
-
-      if (mode === 'paper') {
-        document.getElementById('quiz-options-panel').style.display = 'none';
-        document.getElementById('paper-options-panel').style.display = 'block';
-      } else {
-        document.getElementById('quiz-options-panel').style.display = 'block';
-        document.getElementById('paper-options-panel').style.display = 'none';
-      }
-    }
-
-    function selectQCount(num, btnEl) {
-      selectedQCount = num;
-      var btns = document.querySelectorAll('.count-btn');
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.remove('active');
-      }
-      btnEl.classList.add('active');
-    }
-
-    function updateQuota() {
-      var today = new Date().toDateString();
-      var used = 0;
-      try {
-        var usage = JSON.parse(localStorage.getItem('aissee_daily_usage') || '{}');
-        used = usage.date === today ? usage.count : 0;
-      } catch (e) {}
-      document.getElementById('quota-info').textContent = Math.max(0, 2 - used) + "/2 Full Papers Left Today";
-    }
-
-    function openInstructions() {
-      var cls = document.getElementById('cadet-class-select').value;
-      var info = SYLLABUS_DATA[cls];
-      var isPaper = (selectedMainMode === 'paper');
-      var count = isPaper ? info.fullCount : selectedQCount;
-
-      document.getElementById('inst-summary-line').textContent = isPaper ? ("Class " + cls + " Full Practice Paper (" + count + " Qs)") : ("Class " + cls + " " + selectedMainMode.toUpperCase() + " Mode (" + count + " Qs)");
-
-      var instList = document.getElementById('inst-dynamic-list');
-      instList.innerHTML = "";
-
-      var li1 = document.createElement('li');
-      li1.textContent = cls === "VI" ? "Class VI Marking Scheme: Mathematics carries +3 Marks per question; Intelligence, English, and General Knowledge carry +2 Marks each. No negative marking." : "Class IX Marking Scheme: Mathematics carries +4 Marks per question; Intelligence, English, General Science, and Social Science carry +2 Marks each. No negative marking.";
-
-      var li2 = document.createElement('li');
-      li2.textContent = "AI Supervision Guarantee: Zero question repeat, zero answer repeat, and strictly verified syllabus.";
-
-      var li3 = document.createElement('li');
-      li3.textContent = "Auto-Submit: Paper automatically submits when the countdown timer finishes.";
-
-      instList.appendChild(li1);
-      instList.appendChild(li2);
-      instList.appendChild(li3);
-
-      document.getElementById('instruction-screen').style.display = 'flex';
-    }
-
-    function closeInstructions() {
-      document.getElementById('instruction-screen').style.display = 'none';
-    }
-
-    function startActualExam() {
-      closeInstructions();
-
-      var cls = document.getElementById('cadet-class-select').value;
-      var info = SYLLABUS_DATA[cls];
-      var isPaper = (selectedMainMode === 'paper');
-      var count = isPaper ? info.fullCount : selectedQCount;
-      var subjectFilter = isPaper ? "ALL" : document.getElementById('subject-select').value;
-      var tierMode = isPaper ? document.getElementById('paper-submode-select').value : "standard";
-
-      if (isPaper) {
+      if (isTimedMock) {
         var today = new Date().toDateString();
-        var used = 0;
         try {
-          var usage = JSON.parse(localStorage.getItem('aissee_daily_usage') || '{}');
-          used = usage.date === today ? usage.count : 0;
+          var u = JSON.parse(localStorage.getItem('aissee_quota') || '{}');
+          var used = (u.date === today) ? u.count : 0;
           if (used >= 2) {
-            alert("Daily Limit Reached: 2/2 Full Practice Papers completed today. Use PYQ or AI Quiz Mode for more practice!");
+            alert("Daily Limit Reached: 2/2 Full Mock Papers completed today. Switch to Custom Practice Drill!");
             return;
           }
-          localStorage.setItem('aissee_daily_usage', JSON.stringify({ date: today, count: used + 1 }));
+          localStorage.setItem('aissee_quota', JSON.stringify({ date: today, count: used + 1 }));
         } catch (e) {}
-        updateQuota();
+        updateQuotaText();
+      } else {
+        qCount = parseInt(document.getElementById('practice-count').value, 10);
+        subFilter = document.getElementById('practice-subject').value;
       }
 
-      activeQuestions = generateSupervisedPaper(cls, count, subjectFilter, tierMode);
-      userAnswers = {};
-      currentIndex = 0;
+      examQuestions = buildQuestionSet(qCount, subFilter);
+      answers = {};
+      curIdx = 0;
 
-      document.getElementById('dashboard-screen').style.display = 'none';
+      document.getElementById('home-screen').style.display = 'none';
       document.getElementById('result-screen').style.display = 'none';
       document.getElementById('exam-screen').style.display = 'block';
 
-      document.getElementById('exam-title').textContent = isPaper ? ("AISSEE CLASS " + cls + " PRACTICE PAPER (" + count + " QUESTIONS)") : ("AISSEE CLASS " + cls + " " + selectedMainMode.toUpperCase() + " (" + count + " QUESTIONS)");
+      document.getElementById('exam-heading').textContent = isTimedMock ? "AISSEE CLASS IX FULL MOCK (150 QUESTIONS)" : ("AISSEE PRACTICE DRILL (" + qCount + " QUESTIONS)");
+      document.getElementById('exam-sub').textContent = "Cadet: " + cadet;
 
-      buildPalette();
-      renderQuestion(0);
+      buildPal();
+      showQuestion(0);
 
-      remainingSeconds = isPaper ? info.fullTimeSec : count * 72;
-      clearInterval(timerInterval);
-      timerInterval = setInterval(tickTimer, 1000);
-      tickTimer();
+      clearInterval(timerRef);
+      var tBox = document.getElementById('timer-box');
+      if (isTimedMock) {
+        tBox.style.display = 'block';
+        secLeft = 10800;
+        tick();
+        timerRef = setInterval(tick, 1000);
+      } else {
+        tBox.style.display = 'none';
+      }
     }
 
-    function tickTimer() {
-      if (remainingSeconds <= 0) {
-        clearInterval(timerInterval);
-        submitExam();
+    function tick() {
+      if (secLeft <= 0) {
+        clearInterval(timerRef);
+        finishExam();
         return;
       }
-      remainingSeconds--;
-      var h = String(Math.floor(remainingSeconds / 3600)).padStart(2, '0');
-      var m = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
-      var s = String(remainingSeconds % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = h + ":" + m + ":" + s;
+      secLeft--;
+      var h = String(Math.floor(secLeft / 3600)).padStart(2, '0');
+      var m = String(Math.floor((secLeft % 3600) / 60)).padStart(2, '0');
+      var s = String(secLeft % 60).padStart(2, '0');
+      document.getElementById('timer-box').textContent = h + ":" + m + ":" + s;
     }
 
-    function buildPalette() {
-      var grid = document.getElementById('palette-grid');
-      grid.innerHTML = "";
-      for (var i = 0; i < activeQuestions.length; i++) {
+    function buildPal() {
+      var pGrid = document.getElementById('pal-container');
+      pGrid.innerHTML = "";
+      for (var i = 0; i < examQuestions.length; i++) {
         (function (idx) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'pal-btn';
-          btn.id = 'pal-' + idx;
-          btn.textContent = String(idx + 1);
-          btn.onclick = function () { renderQuestion(idx); };
-          grid.appendChild(btn);
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pal-item';
+          b.id = 'pitem-' + idx;
+          b.textContent = String(idx + 1);
+          b.onclick = function () { showQuestion(idx); };
+          pGrid.appendChild(b);
         })(i);
       }
     }
 
-    function renderQuestion(idx) {
-      currentIndex = idx;
-      var q = activeQuestions[idx];
+    function showQuestion(idx) {
+      curIdx = idx;
+      var q = examQuestions[idx];
 
-      document.getElementById('q-num-tag').textContent = "Q. " + (idx + 1) + " / " + activeQuestions.length;
-      document.getElementById('q-sub-tag').textContent = q.subject;
-      document.getElementById('q-top-tag').textContent = q.topic;
-      document.getElementById('q-tier-tag').textContent = q.tier;
-      document.getElementById('q-mark-tag').textContent = "+" + q.marks + " Marks";
-      document.getElementById('q-text').textContent = q.qText;
+      document.getElementById('b-num').textContent = "Q. " + (idx + 1) + " / " + examQuestions.length;
+      document.getElementById('b-sub').textContent = q.s;
+      document.getElementById('b-top').textContent = q.t;
+      document.getElementById('b-mark').textContent = "+" + q.m + " Marks";
+      document.getElementById('q-statement').textContent = q.q;
 
-      var optList = document.getElementById('options-list');
-      optList.innerHTML = "";
-      var letters = ["A", "B", "C", "D"];
+      var c = document.getElementById('opt-container');
+      c.innerHTML = "";
+      var labels = ["A", "B", "C", "D"];
 
-      for (var oIdx = 0; oIdx < q.options.length; oIdx++) {
-        (function (optText, letter) {
+      for (var i = 0; i < q.o.length; i++) {
+        (function (optText, letChar) {
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'opt-btn' + (userAnswers[idx] === optText ? ' selected' : '');
-          btn.textContent = "(" + letter + ") " + optText;
-          btn.onclick = function () { selectOption(idx, optText); };
-          optList.appendChild(btn);
-        })(q.options[oIdx], letters[oIdx]);
+          btn.className = 'opt-choice' + (answers[idx] === optText ? ' selected' : '');
+          btn.textContent = "(" + letChar + ") " + optText;
+          btn.onclick = function () {
+            answers[idx] = optText;
+            var pi = document.getElementById('pitem-' + idx);
+            if (pi) pi.classList.add('done');
+            showQuestion(idx);
+          };
+          c.appendChild(btn);
+        })(q.o[i], labels[i]);
       }
 
-      var allPals = document.querySelectorAll('.pal-btn');
-      for (var p = 0; p < allPals.length; p++) {
-        allPals[p].classList.remove('current');
+      var items = document.querySelectorAll('.pal-item');
+      for (var j = 0; j < items.length; j++) {
+        items[j].classList.remove('active');
       }
-      var curPal = document.getElementById('pal-' + idx);
-      if (curPal) curPal.classList.add('current');
+      var curPi = document.getElementById('pitem-' + idx);
+      if (curPi) curPi.classList.add('active');
     }
 
-    function selectOption(qIdx, val) {
-      userAnswers[qIdx] = val;
-      var pal = document.getElementById('pal-' + qIdx);
-      if (pal) pal.classList.add('answered');
-      renderQuestion(qIdx);
+    function goPrev() {
+      if (curIdx > 0) showQuestion(curIdx - 1);
     }
 
-    function prevQuestion() {
-      if (currentIndex > 0) renderQuestion(currentIndex - 1);
+    function goNext() {
+      if (curIdx < examQuestions.length - 1) showQuestion(curIdx + 1);
     }
 
-    function nextQuestion() {
-      if (currentIndex < activeQuestions.length - 1) renderQuestion(currentIndex + 1);
-    }
+    function finishExam() {
+      clearInterval(timerRef);
+      var score = 0, maxScore = 0, right = 0;
+      var wrongList = [];
 
-    function submitExam() {
-      clearInterval(timerInterval);
-      var scored = 0, maxMarks = 0, correct = 0;
-      var wrongs = [];
-
-      for (var i = 0; i < activeQuestions.length; i++) {
-        var q = activeQuestions[i];
-        maxMarks += q.marks;
-        if (userAnswers[i] === q.correctAnswer) {
-          scored += q.marks;
-          correct++;
+      for (var i = 0; i < examQuestions.length; i++) {
+        var q = examQuestions[i];
+        maxScore += q.m;
+        if (answers[i] === q.a) {
+          score += q.m;
+          right++;
         } else {
-          wrongs.push({
+          wrongList.push({
             num: i + 1,
-            subject: q.subject,
-            topic: q.topic,
-            qText: q.qText,
-            given: userAnswers[i] || "Not Attempted",
-            ans: q.correctAnswer,
-            exp: q.explanation
+            s: q.s,
+            t: q.t,
+            q: q.q,
+            given: answers[i] || "Not Attempted",
+            a: q.a,
+            e: q.e
           });
         }
       }
 
-      var pct = Math.round((correct / activeQuestions.length) * 100);
-      var cls = document.getElementById('cadet-class-select').value;
+      var cadet = document.getElementById('cadet-name').value.trim() || "Cadet";
+      var pct = Math.round((right / examQuestions.length) * 100);
+
+      try {
+        var lb = JSON.parse(localStorage.getItem('aissee_lb') || JSON.stringify(defaultLB));
+        lb.push({
+          name: cadet,
+          mode: isTimedMock ? "150-Q Mock" : (examQuestions.length + "-Q Drill"),
+          score: score + " / " + maxScore
+        });
+        localStorage.setItem('aissee_lb', JSON.stringify(lb.slice(-10)));
+      } catch (e) {}
 
       document.getElementById('exam-screen').style.display = 'none';
       document.getElementById('result-screen').style.display = 'block';
 
-      document.getElementById('res-summary').textContent = "Class " + cls + " | Correct: " + correct + "/" + activeQuestions.length + " | Accuracy: " + pct + "%";
-      document.getElementById('res-score').textContent = scored + " / " + maxMarks;
-      document.getElementById('res-remark').textContent = pct >= 85 ? "OUTSTANDING OFFICER MATERIAL! Ready for National Merit." : (pct >= 65 ? "STRONG PERFORMANCE! Review wrong answers to hit top rank." : "KEEP PRACTICING CADET! Consistency creates Sainik School toppers.");
+      document.getElementById('res-meta').textContent = "Cadet: " + cadet + " | Correct: " + right + "/" + examQuestions.length + " (" + pct + "%)";
+      document.getElementById('res-marks').textContent = score + " / " + maxScore;
+      document.getElementById('res-quote').textContent = pct >= 80 ? "EXCELLENT OFFICER-LIKE PERFORMANCE!" : "KEEP PRACTICING CADET! Review your mistakes below.";
 
-      var wDiv = document.getElementById('wrong-list');
-      wDiv.innerHTML = "";
-
-      if (wrongs.length === 0) {
-        var pOk = document.createElement('p');
-        pOk.style.color = "#34d399";
-        pOk.textContent = "100% Accuracy! Zero mistakes made.";
-        wDiv.appendChild(pOk);
+      var wc = document.getElementById('wrong-container');
+      wc.innerHTML = "";
+      if (wrongList.length === 0) {
+        var ok = document.createElement('p');
+        ok.style.color = "#34d399";
+        ok.textContent = "100% Accuracy! Zero wrong answers.";
+        wc.appendChild(ok);
       } else {
-        for (var w = 0; w < wrongs.length; w++) {
-          var item = wrongs[w];
-          var card = document.createElement('div');
-          card.className = 'wrong-card';
+        for (var w = 0; w < wrongList.length; w++) {
+          var item = wrongList[w];
+          var box = document.createElement('div');
+          box.className = 'wrong-box';
 
-          var dMeta = document.createElement('div');
-          dMeta.className = 'wrong-meta';
-          dMeta.textContent = "Q." + item.num + " | " + item.subject + " (" + item.topic + ")";
+          var l1 = document.createElement('div'); l1.style.color = "var(--gold-light)"; l1.style.fontWeight = "700";
+          l1.textContent = "Q." + item.num + " | " + item.s + " (" + item.t + ")";
 
-          var dQ = document.createElement('div');
-          dQ.className = 'wrong-q';
-          dQ.textContent = item.qText;
+          var l2 = document.createElement('div'); l2.style.margin = "6px 0"; l2.textContent = item.q;
+          var l3 = document.createElement('div'); l3.style.color = "#f87171"; l3.textContent = "Your Answer: " + item.given;
+          var l4 = document.createElement('div'); l4.style.color = "#34d399"; l4.textContent = "Correct Answer: " + item.a;
+          var l5 = document.createElement('div'); l5.style.color = "#a1a1aa"; l5.style.fontSize = "0.85rem"; l5.textContent = "Explanation: " + item.e;
 
-          var dUser = document.createElement('div');
-          dUser.className = 'wrong-user';
-          dUser.textContent = "Your Answer: " + item.given;
-
-          var dAns = document.createElement('div');
-          dAns.className = 'wrong-ans';
-          dAns.textContent = "Correct Answer: " + item.ans;
-
-          var dExp = document.createElement('div');
-          dExp.className = 'wrong-exp';
-          dExp.textContent = "Solution: " + item.exp;
-
-          card.appendChild(dMeta);
-          card.appendChild(dQ);
-          card.appendChild(dUser);
-          card.appendChild(dAns);
-          card.appendChild(dExp);
-          wDiv.appendChild(card);
+          box.appendChild(l1); box.appendChild(l2); box.appendChild(l3); box.appendChild(l4); box.appendChild(l5);
+          wc.appendChild(box);
         }
       }
     }
 
-    function backToDashboard() {
-      document.getElement
-ById('result-screen').style.display = 'none';
-      document.getElementById('dashboard-screen').style.display = 'block';
+    function goHome() {
+      document.getElementById('result-screen').style.display = 'none';
+      document.getElementById('home-screen').style.display = 'block';
+      renderLB();
     }
 
-    function initPortal() {
-      onClassChange();
-      updateQuota();
+    function initApp() {
+      try {
+        var saved = localStorage.getItem('aissee_saved_cadet');
+        if (saved) {
+          var inp = document.getElementById('cadet-name');
+          inp.value = saved;
+          inp.disabled = true;
+        }
+      } catch (e) {}
+      updateQuotaText();
+      renderLB();
     }
 
-    window.onload = initPortal;
+    window.onload = initApp;
   </script>
 </body>
 </html>
