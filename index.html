@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AISSEE Portal</title>
+<title>AISSEE Sainik School Practice Portal</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
 body{margin:0;background:#050505;color:#f3e5ab;min-height:100vh}
 header{background:#0a0a0a;padding:15px;text-align:center;border-bottom:2px solid #fff;font-weight:800;font-size:18px;color:#d4af37;letter-spacing:1px}
 .box{max-width:780px;margin:20px auto;background:rgba(10,10,10,.84);border:1.5px solid #fff;border-radius:12px;padding:22px;position:relative;z-index:2}
@@ -16,11 +16,11 @@ select,input{width:100%;padding:11px;background:#111;color:#f3e5ab;border:1.5px 
 .btn{width:100%;padding:14px;background:linear-gradient(135deg,#b8860b,#d4af37);color:#000;border:1.5px solid #fff;border-radius:8px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
 .hide{display:none!important}
 .rec{background:#121008;border:1.5px solid #fff;padding:10px 14px;border-radius:8px;color:#d4af37;font-weight:700;margin-bottom:14px}
-.note{background:#121008;border:1.5px solid #fff;border-radius:10px;padding:14px;margin-bottom:16px;line-height:1.5;font-size:14px}
-.crest{margin-top:20px;border:1.5px solid #fff;border-radius:12px;padding:18px;text-align:center;background:rgba(15,15,15,.9)}
-.sig{font-family:'Great Vibes',cursive;font-size:38px;color:#f3e5ab;margin:4px 0}
-.pre{font-size:12px;line-height:1.5;color:#e5e5e5;font-style:italic;border-top:1px solid #fff;border-bottom:1px solid #fff;padding:10px 0;margin:10px 0;text-align:justify}
-#wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;pointer-events:none;z-index:1;opacity:.22}
+.note{background:#121008;border:1.5px solid #fff;border-radius:10px;padding:14px;margin-bottom:16px;line-height:1.55;font-size:14px}
+.crest{margin-top:20px;border:1.5px solid #fff;border-radius:12px;padding:20px 16px;text-align:center;background:rgba(12,12,12,.92)}
+.sig{font-family:'Great Vibes',cursive;font-size:44px;color:#f3e5ab;margin:2px 0 0;line-height:1.1;text-shadow:0 2px 8px rgba(212,175,55,.35)}
+.pre{font-size:12.5px;line-height:1.55;color:#e5e5e5;font-style:italic;border-top:1px solid #fff;border-bottom:1px solid #fff;padding:10px 0;margin:12px 0;text-align:justify}
+#wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;pointer-events:none;z-index:1;opacity:.22}
 .top{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #fff;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-weight:700}
 .qc{border:1.5px solid #fff;border-radius:8px;padding:14px;margin-bottom:12px;background:rgba(12,12,12,.86)}
 .opt{display:block;padding:9px;margin:6px 0;border:1px solid #fff;border-radius:6px;cursor:pointer}
@@ -29,57 +29,164 @@ select,input{width:100%;padding:11px;background:#111;color:#f3e5ab;border:1.5px 
 </style>
 </head>
 <body>
+
+<!-- BACKGROUND WATERMARK (CROSSED SWORDS + LAUREL WREATH + CREST) -->
 <div id="wm">
-  <svg viewBox="0 0 200 200" fill="none">
-    <circle cx="100" cy="100" r="88" stroke="#d4af37" stroke-width="5"/>
-    <path d="M35 160 L165 40 M165 160 L35 40" stroke="#e5e5e5" stroke-width="6" stroke-linecap="round"/>
-    <polygon points="100,45 114,82 154,82 122,105 134,142 100,120 66,142 78,105 46,82 86,82" fill="#d4af37"/>
-    <path d="M55 48 Q100 18 145 48 L125 65 Q100 50 75 65 Z" fill="#f3e5ab"/>
+  <svg viewBox="0 0 240 220" fill="none">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="240" y2="220" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#f3e5ab"/>
+        <stop offset="50%" stop-color="#d4af37"/>
+        <stop offset="100%" stop-color="#8a6508"/>
+      </linearGradient>
+    </defs>
+    <!-- Laurel Wreath Left & Right -->
+    <path d="M72 162 C38 142, 30 95, 58 62 M66 148 C46 132, 42 98, 62 74" stroke="url(#g1)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M168 162 C202 142, 210 95, 182 62 M174 148 C194 132, 198 98, 178 74" stroke="url(#g1)" stroke-width="4" stroke-linecap="round"/>
+    <!-- Wreath Leaves -->
+    <ellipse cx="48" cy="128" rx="8" ry="4" transform="rotate(-35 48 128)" fill="url(#g1)"/>
+    <ellipse cx="44" cy="105" rx="8" ry="4" transform="rotate(-15 44 105)" fill="url(#g1)"/>
+    <ellipse cx="50" cy="82" rx="8" ry="4" transform="rotate(15 50 82)" fill="url(#g1)"/>
+    <ellipse cx="192" cy="128" rx="8" ry="4" transform="rotate(35 192 128)" fill="url(#g1)"/>
+    <ellipse cx="196" cy="105" rx="8" ry="4" transform="rotate(15 196 105)" fill="url(#g1)"/>
+    <ellipse cx="190" cy="82" rx="8" ry="4" transform="rotate(-15 190 82)" fill="url(#g1)"/>
+    <!-- Crossed Swords -->
+    <path d="M52 168 L184 44 L190 40 L186 48 L56 172 Z" fill="url(#g1)"/>
+    <path d="M188 168 L56 44 L50 40 L54 48 L184 172 Z" fill="url(#g1)"/>
+    <!-- Sword Hilts & Guards -->
+    <path d="M44 156 L66 176 M196 156 L174 176" stroke="#f3e5ab" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="44" cy="176" r="5" fill="#d4af37"/><circle cx="196" cy="176" r="5" fill="#d4af37"/>
+    <!-- Top Royal Crest (Triple-Lion Inspired Crown & Pedestal) -->
+    <path d="M104 68 L106 42 C106 33, 134 33, 134 42 L136 68 Z" fill="url(#g1)"/>
+    <circle cx="120" cy="36" r="9" fill="#f3e5ab"/>
+    <circle cx="107" cy="44" r="7" fill="#d4af37"/>
+    <circle cx="133" cy="44" r="7" fill="#d4af37"/>
+    <rect x="98" y="68" width="44" height="9" rx="2" fill="#0a0a0a" stroke="#d4af37" stroke-width="2"/>
+    <circle cx="120" cy="72.5" r="3" fill="#f3e5ab"/>
+    <!-- Curved Ribbon Banner -->
+    <path d="M62 154 Q120 140 178 154 L172 172 Q120 158 68 172 Z" fill="#121008" stroke="#d4af37" stroke-width="2.5"/>
+    <text x="120" y="163" text-anchor="middle" fill="#f3e5ab" font-size="11" font-weight="900" letter-spacing="1.5">INDIAN ARMY</text>
   </svg>
 </div>
+
 <header>🎖️ AISSEE SAINIK SCHOOL PRACTICE PORTAL</header>
+
 <div class="box">
+  <!-- CADET NAME ENTRY GATE -->
   <div id="g-scr">
     <h2 style="margin:0 0 10px;color:#d4af37;text-align:center">CADET ENTRY GATE</h2>
     <label>Enter Your Full Name:</label>
     <input id="cname" placeholder="Type your name here...">
     <button class="btn" onclick="enter()">ENTER PORTAL 🚀</button>
   </div>
+
+  <!-- HOME SCREEN -->
   <div id="h-scr" class="hide">
     <div class="note" id="wnote"></div>
     <div class="rec" id="rtxt">🏆 Fastest Record: None yet</div>
+
     <div class="grid">
-      <div><label>Mode</label><select id="m"><option value="ai">24/7 AI Mode (2000+)</option><option value="pyq">PYQs (2000+)</option></select></div>
-      <div><label>Class</label><select id="c"><option value="6">Class 6</option><option value="9">Class 9</option></select></div>
-      <div><label>Subject</label><select id="s"><option value="all">All Mix</option><option value="math">Maths</option><option value="sst">SST</option><option value="gk">GK</option><option value="intel">Reasoning</option><option value="lang">English</option></select></div>
-      <div><label>Difficulty</label><select id="d"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
-      <div><label>Questions</label><select id="n"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option><option value="40">40</option><option value="50">50</option></select></div>
+      <div>
+        <label>Mode</label>
+        <select id="m">
+          <option value="ai">24/7 AI Mode</option>
+          <option value="pyq">PYQs</option>
+        </select>
+      </div>
+      <div>
+        <label>Class</label>
+        <select id="c">
+          <option value="6">Class 6</option>
+          <option value="9">Class 9</option>
+        </select>
+      </div>
+      <div>
+        <label>Subject</label>
+        <select id="s">
+          <option value="all">All Mix</option>
+          <option value="math">Maths</option>
+          <option value="sst">SST</option>
+          <option value="gk">GK</option>
+          <option value="intel">Reasoning</option>
+          <option value="lang">English</option>
+        </select>
+      </div>
+      <div>
+        <label>Difficulty</label>
+        <select id="d">
+          <option value="easy">Easy</option>
+          <option value="normal" selected>Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div>
+        <label>Questions</label>
+        <select id="n">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="30">30</option>
+          <option value="40">40</option>
+          <option value="50">50</option>
+        </select>
+      </div>
     </div>
+
     <button class="btn" onclick="start()">START TEST 🚀</button>
+
+    <!-- ROYAL CREST + SAKSHAM GOYAL SIGNATURE + PREAMBLE -->
     <div class="crest">
-      <svg width="75" height="75" viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="100" r="88" stroke="#d4af37" stroke-width="5"/>
-        <path d="M35 160 L165 40 M165 160 L35 40" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-        <polygon points="100,45 114,82 154,82 122,105 134,142 100,120 66,142 78,105 46,82 86,82" fill="#d4af37"/>
-        <path d="M55 48 Q100 18 145 48 L125 65 Q100 50 75 65 Z" fill="#f3e5ab"/>
+      <svg width="160" height="145" viewBox="0 0 240 220" fill="none">
+        <defs>
+          <linearGradient id="g2" x1="0" y1="0" x2="240" y2="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f3e5ab"/>
+            <stop offset="50%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#8a6508"/>
+          </linearGradient>
+        </defs>
+        <path d="M72 162 C38 142, 30 95, 58 62 M66 148 C46 132, 42 98, 62 74" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M168 162 C202 142, 210 95, 182 62 M174 148 C194 132, 198 98, 178 74" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="48" cy="128" rx="8" ry="4" transform="rotate(-35 48 128)" fill="url(#g2)"/>
+        <ellipse cx="44" cy="105" rx="8" ry="4" transform="rotate(-15 44 105)" fill="url(#g2)"/>
+        <ellipse cx="50" cy="82" rx="8" ry="4" transform="rotate(15 50 82)" fill="url(#g2)"/>
+        <ellipse cx="192" cy="128" rx="8" ry="4" transform="rotate(35 192 128)" fill="url(#g2)"/>
+        <ellipse cx="196" cy="105" rx="8" ry="4" transform="rotate(15 196 105)" fill="url(#g2)"/>
+        <ellipse cx="190" cy="82" rx="8" ry="4" transform="rotate(-15 190 82)" fill="url(#g2)"/>
+        <path d="M52 168 L184 44 L190 40 L186 48 L56 172 Z" fill="url(#g2)"/>
+        <path d="M188 168 L56 44 L50 40 L54 48 L184 172 Z" fill="url(#g2)"/>
+        <path d="M44 156 L66 176 M196 156 L174 176" stroke="#f3e5ab" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="44" cy="176" r="5" fill="#d4af37"/><circle cx="196" cy="176" r="5" fill="#d4af37"/>
+        <path d="M104 68 L106 42 C106 33, 134 33, 134 42 L136 68 Z" fill="url(#g2)"/>
+        <circle cx="120" cy="36" r="9" fill="#f3e5ab"/>
+        <circle cx="107" cy="44" r="7" fill="#d4af37"/>
+        <circle cx="133" cy="44" r="7" fill="#d4af37"/>
+        <rect x="98" y="68" width="44" height="9" rx="2" fill="#0a0a0a" stroke="#d4af37" stroke-width="2"/>
+        <circle cx="120" cy="72.5" r="3" fill="#f3e5ab"/>
+        <path d="M62 154 Q120 140 178 154 L172 172 Q120 158 68 172 Z" fill="#121008" stroke="#d4af37" stroke-width="2.5"/>
+        <text x="120" y="163" text-anchor="middle" fill="#f3e5ab" font-size="11" font-weight="900" letter-spacing="1.5">INDIAN ARMY</text>
       </svg>
+
       <div class="sig">Saksham Goyal</div>
-      <div style="font-size:11px;letter-spacing:1.5px;color:#d4af37">FOUNDER & DIRECTOR</div>
-      <div class="pre">“WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, LIBERTY, EQUALITY and FRATERNITY.”</div>
-      <div style="font-size:11px;font-weight:700">🎖️ DUTY • HONOUR • COURAGE</div>
+      <div style="font-size:11px;letter-spacing:1.8px;color:#d4af37;font-weight:700">FOUNDER & DIRECTOR</div>
+      <div class="pre">“WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation.”</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px">🎖️ DUTY • HONOUR • COURAGE</div>
     </div>
   </div>
+
+  <!-- QUIZ SCREEN -->
   <div id="q-scr" class="hide">
     <div class="top"><span id="inf">Test</span><span id="tm">00:00</span></div>
     <div id="ql"></div>
     <button class="btn" onclick="sub()">SUBMIT PAPER ✅</button>
   </div>
+
+  <!-- RESULT SCREEN -->
   <div id="r-scr" class="hide">
     <div class="note" style="text-align:center"><h2 id="rs" style="margin:0;color:#d4af37"></h2><p id="rt"></p><p id="rr" style="font-weight:800"></p></div>
     <div id="rl"></div>
     <button class="btn" onclick="home()">🏠 HOME</button>
   </div>
 </div>
+
 <script>
 let tmr=null,sec=0,cur=[];
 const bank={
@@ -87,13 +194,17 @@ const bank={
   gk:[['First PVC awardee?',['Maj Somnath Sharma','Capt Vikram Batra','Maj Shaitan Singh','Sub Joginder Singh']],['NDA location?',['Khadakwasla, Pune','Dehradun','Chennai','Wellington']],['IMA location?',['Dehradun','Pune','Gaya','Chennai']],['Missile Man of India?',['Dr APJ Abdul Kalam','Homi Bhabha','Sarabhai','CV Raman']],['Army Day date?',['15 Jan','8 Oct','4 Dec','26 Jan']],['Air Force Day?',['8 Oct','15 Jan','4 Dec','1 May']],['Navy Day date?',['4 Dec','15 Jan','8 Oct','2 Oct']],['SI unit of Force?',['Newton','Joule','Watt','Pascal']]],
   lang:[['Synonym of COURAGEOUS:',['Valiant','Timid','Cowardly','Weak']],['Antonym of VICTORY:',['Defeat','Triumph','Success','Win']],['Plural of CHILD:',['Children','Childs','Childrens','Childes']],['Plural of MOUSE:',['Mice','Mouses','Mices','Mouse']],['Lover of own country:',['Patriot','Traitor','Pilgrim','Tourist']],['Feminine of HORSE:',['Mare','Filly','Vixen','Doe']],['Proud ___ his nation:',['of','with','at','from']],['Reading ___ 2 hours:',['for','since','from','at']]]
 };
+function loadRec(){
+  let l=localStorage.getItem('bl');
+  if(l) document.getElementById('rtxt').innerText='🏆 Fastest Record: '+l;
+}
 function enter(){
   let nm=document.getElementById('cname').value.trim()||'Future Officer';
   localStorage.setItem('cname',nm);
   document.getElementById('g-scr').classList.add('hide');
   document.getElementById('h-scr').classList.remove('hide');
   document.getElementById('wnote').innerHTML=`Welcome, <b style="color:#d4af37;font-size:17px">${nm.toUpperCase()}</b>! Every question you solve today brings you one step closer to wearing the proud Sainik School uniform. Stay focused, stay disciplined, and conquer this test like a true leader!`;
-  let l=localStorage.getItem('bl'); if(l)document.getElementById('rtxt').innerText='🏆 Fastest Record: '+l;
+  loadRec();
 }
 function gen(sub,cnt,cls,diff,ai){
   let key='p_'+sub+'_'+(ai?'ai':'pyq'), idx=+(localStorage.getItem(key)||0), out=[];
@@ -140,7 +251,7 @@ function sub(){
   document.getElementById('rt').innerText=`Time: ${tStr} | Accuracy: ${acc}%`;
   document.getElementById('rr').innerText=msg;
 }
-function home(){document.getElementById('r-scr').classList.add('hide');document.getElementById('h-scr').classList.remove('hide');}
+function home(){document.getElementById('r-scr').classList.add('hide');document.getElementById('h-scr').classList.remove('hide');loadRec();}
 window.onload=()=>{let n=localStorage.getItem('cname');if(n)document.getElementById('cname').value=n;};
 </script>
 </body>
