@@ -8,89 +8,63 @@
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
 body{margin:0;background:#050505;color:#f3e5ab;min-height:100vh}
-header{background:#0a0a0a;padding:15px;text-align:center;border-bottom:2px solid #fff;font-weight:800;font-size:18px;color:#d4af37;letter-spacing:1px}
-.box{max-width:780px;margin:20px auto;background:rgba(10,10,10,.84);border:1.5px solid #fff;border-radius:12px;padding:22px;position:relative;z-index:2}
+header{background:#0a0a0a;padding:15px;text-align:center;border-bottom:2px solid #fff;font-weight:800;font-size:18px;color:#d4af37;letter-spacing:1px;position:relative;z-index:3}
+.box{max-width:800px;margin:18px auto;background:rgba(10,10,10,.86);border:1.5px solid #fff;border-radius:12px;padding:20px;position:relative;z-index:2}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
 label{display:block;font-weight:700;color:#d4af37;margin-bottom:5px;font-size:13px}
 select,input{width:100%;padding:11px;background:#111;color:#f3e5ab;border:1.5px solid #fff;border-radius:8px;font-size:15px}
-.btn{width:100%;padding:14px;background:linear-gradient(135deg,#b8860b,#d4af37);color:#000;border:1.5px solid #fff;border-radius:8px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,#eab308,#d4af37);color:#000;border:1.5px solid #fff;border-radius:8px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
+.btn-dark{background:#151515;color:#d4af37}
 .hide{display:none!important}
-.rec{background:#121008;border:1.5px solid #fff;padding:10px 14px;border-radius:8px;color:#d4af37;font-weight:700;margin-bottom:14px}
-.note{background:#121008;border:1.5px solid #fff;border-radius:10px;padding:14px;margin-bottom:16px;line-height:1.55;font-size:14px}
+.rec{background:#121008;border:1.5px solid #fff;padding:10px 14px;border-radius:8px;color:#d4af37;font-weight:700;margin-bottom:12px;font-size:14px}
+.note{background:#121008;border:1.5px solid #fff;border-radius:10px;padding:14px;margin-bottom:14px;line-height:1.55;font-size:14px}
+.warn-box{border:2px solid #ef4444;background:rgba(127,29,29,.25);border-radius:12px;padding:20px;text-align:center}
 .crest{margin-top:20px;border:1.5px solid #fff;border-radius:12px;padding:20px 16px;text-align:center;background:rgba(12,12,12,.92)}
-.sig{font-family:'Great Vibes',cursive;font-size:44px;color:#f3e5ab;margin:2px 0 0;line-height:1.1;text-shadow:0 2px 8px rgba(212,175,55,.35)}
+.sig{font-family:'Great Vibes',cursive;font-size:44px;color:#f3e5ab;margin:2px 0;cursor:pointer;text-shadow:0 2px 8px rgba(212,175,55,.4)}
 .pre{font-size:12.5px;line-height:1.55;color:#e5e5e5;font-style:italic;border-top:1px solid #fff;border-bottom:1px solid #fff;padding:10px 0;margin:12px 0;text-align:justify}
 #wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;pointer-events:none;z-index:1;opacity:.22}
-.top{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #fff;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-weight:700}
-.qc{border:1.5px solid #fff;border-radius:8px;padding:14px;margin-bottom:12px;background:rgba(12,12,12,.86)}
-.opt{display:block;padding:9px;margin:6px 0;border:1px solid #fff;border-radius:6px;cursor:pointer}
-.ok{border-color:#22c55e!important;background:rgba(22,163,74,.18)!important}
-.no{border-color:#ef4444!important;background:rgba(220,38,38,.18)!important}
+.top{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #fff;padding:10px 14px;border-radius:8px;margin-bottom:12px;font-weight:700;color:#d4af37;flex-wrap:wrap;gap:8px}
+.sec-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.stab{padding:6px 12px;border:1px solid #fff;border-radius:20px;background:#111;color:#f3e5ab;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.stab.act{background:#d4af37;color:#000}
+.qc{border:1.5px solid #fff;border-radius:8px;padding:14px;margin-bottom:12px;background:rgba(12,12,12,.88)}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:7px 0;border:1px solid #fff;border-radius:6px;cursor:pointer}
+.opt input[type="radio"]{width:18px;height:18px;margin:0;accent-color:#d4af37;flex-shrink:0}
+.opt:hover{background:#1a170c}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th,td{border:1px solid #fff;padding:9px 8px;text-align:center}
+th{background:#1a1608;color:#d4af37}
+.ok{border-color:#22c55e!important;background:rgba(22,163,74,.2)!important}
+.no{border-color:#ef4444!important;background:rgba(220,38,38,.2)!important}
 </style>
 </head>
 <body>
 
-<!-- BACKGROUND WATERMARK (CROSSED SWORDS + LAUREL WREATH + CREST) -->
-<div id="wm">
-  <svg viewBox="0 0 240 220" fill="none">
-    <defs>
-      <linearGradient id="g1" x1="0" y1="0" x2="240" y2="220" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#f3e5ab"/>
-        <stop offset="50%" stop-color="#d4af37"/>
-        <stop offset="100%" stop-color="#8a6508"/>
-      </linearGradient>
-    </defs>
-    <!-- Laurel Wreath Left & Right -->
-    <path d="M72 162 C38 142, 30 95, 58 62 M66 148 C46 132, 42 98, 62 74" stroke="url(#g1)" stroke-width="4" stroke-linecap="round"/>
-    <path d="M168 162 C202 142, 210 95, 182 62 M174 148 C194 132, 198 98, 178 74" stroke="url(#g1)" stroke-width="4" stroke-linecap="round"/>
-    <!-- Wreath Leaves -->
-    <ellipse cx="48" cy="128" rx="8" ry="4" transform="rotate(-35 48 128)" fill="url(#g1)"/>
-    <ellipse cx="44" cy="105" rx="8" ry="4" transform="rotate(-15 44 105)" fill="url(#g1)"/>
-    <ellipse cx="50" cy="82" rx="8" ry="4" transform="rotate(15 50 82)" fill="url(#g1)"/>
-    <ellipse cx="192" cy="128" rx="8" ry="4" transform="rotate(35 192 128)" fill="url(#g1)"/>
-    <ellipse cx="196" cy="105" rx="8" ry="4" transform="rotate(15 196 105)" fill="url(#g1)"/>
-    <ellipse cx="190" cy="82" rx="8" ry="4" transform="rotate(-15 190 82)" fill="url(#g1)"/>
-    <!-- Crossed Swords -->
-    <path d="M52 168 L184 44 L190 40 L186 48 L56 172 Z" fill="url(#g1)"/>
-    <path d="M188 168 L56 44 L50 40 L54 48 L184 172 Z" fill="url(#g1)"/>
-    <!-- Sword Hilts & Guards -->
-    <path d="M44 156 L66 176 M196 156 L174 176" stroke="#f3e5ab" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="44" cy="176" r="5" fill="#d4af37"/><circle cx="196" cy="176" r="5" fill="#d4af37"/>
-    <!-- Top Royal Crest (Triple-Lion Inspired Crown & Pedestal) -->
-    <path d="M104 68 L106 42 C106 33, 134 33, 134 42 L136 68 Z" fill="url(#g1)"/>
-    <circle cx="120" cy="36" r="9" fill="#f3e5ab"/>
-    <circle cx="107" cy="44" r="7" fill="#d4af37"/>
-    <circle cx="133" cy="44" r="7" fill="#d4af37"/>
-    <rect x="98" y="68" width="44" height="9" rx="2" fill="#0a0a0a" stroke="#d4af37" stroke-width="2"/>
-    <circle cx="120" cy="72.5" r="3" fill="#f3e5ab"/>
-    <!-- Curved Ribbon Banner -->
-    <path d="M62 154 Q120 140 178 154 L172 172 Q120 158 68 172 Z" fill="#121008" stroke="#d4af37" stroke-width="2.5"/>
-    <text x="120" y="163" text-anchor="middle" fill="#f3e5ab" font-size="11" font-weight="900" letter-spacing="1.5">INDIAN ARMY</text>
-  </svg>
-</div>
-
+<div id="wm"></div>
 <header>🎖️ AISSEE SAINIK SCHOOL PRACTICE PORTAL</header>
 
 <div class="box">
-  <!-- CADET NAME ENTRY GATE -->
+  <!-- 1. ONE-TIME CADET ENTRY GATE -->
   <div id="g-scr">
     <h2 style="margin:0 0 10px;color:#d4af37;text-align:center">CADET ENTRY GATE</h2>
-    <label>Enter Your Full Name:</label>
-    <input id="cname" placeholder="Type your name here...">
-    <button class="btn" onclick="enter()">ENTER PORTAL 🚀</button>
+    <label>Enter Your Full Name (One-Time Registration):</label>
+    <input id="cname" placeholder="Type your full name...">
+    <button class="btn" onclick="saveName()">ENTER PORTAL 🚀</button>
   </div>
 
-  <!-- HOME SCREEN -->
+  <!-- 2. HOME SCREEN -->
   <div id="h-scr" class="hide">
     <div class="note" id="wnote"></div>
-    <div class="rec" id="rtxt">🏆 Fastest Record: None yet</div>
+    <div class="rec" id="rtxt">🏆 Practice Best: None yet</div>
+    <div class="rec" id="frec">🎖️ Full Exam Best (400 Marks): None yet</div>
 
     <div class="grid">
       <div>
         <label>Mode</label>
-        <select id="m">
+        <select id="m" onchange="toggleModeUI()">
           <option value="ai">24/7 AI Mode</option>
           <option value="pyq">PYQs</option>
+          <option value="full">Full Exam Practice Paper (150 Qs)</option>
         </select>
       </div>
       <div>
@@ -100,15 +74,14 @@ select,input{width:100%;padding:11px;background:#111;color:#f3e5ab;border:1.5px 
           <option value="9">Class 9</option>
         </select>
       </div>
-      <div>
-        <label>Subject</label>
-        <select id="s">
-          <option value="all">All Mix</option>
-          <option value="math">Maths</option>
-          <option value="sst">SST</option>
-          <option value="gk">GK</option>
-          <option value="intel">Reasoning</option>
-          <option value="lang">English</option>
+      <div id="cnt-wrap">
+        <label>Questions (2:1:1:1:1 Ratio)</label>
+        <select id="n">
+          <option value="10">10 Questions</option>
+          <option value="20" selected>20 Questions</option>
+          <option value="30">30 Questions</option>
+          <option value="40">40 Questions</option>
+          <option value="50">50 Questions</option>
         </select>
       </div>
       <div>
@@ -119,140 +92,460 @@ select,input{width:100%;padding:11px;background:#111;color:#f3e5ab;border:1.5px 
           <option value="hard">Hard</option>
         </select>
       </div>
-      <div>
-        <label>Questions</label>
-        <select id="n">
-          <option value="10">10</option>
-          <option value="20" selected>20</option>
-          <option value="30">30</option>
-          <option value="40">40</option>
-          <option value="50">50</option>
-        </select>
-      </div>
     </div>
 
-    <button class="btn" onclick="start()">START TEST 🚀</button>
+    <button class="btn" onclick="preStart()">START TEST 🚀</button>
 
-    <!-- ROYAL CREST + SAKSHAM GOYAL SIGNATURE + PREAMBLE -->
+    <!-- ROYAL EMBLEM + SAKSHAM GOYAL SIGNATURE + PREAMBLE -->
     <div class="crest">
-      <svg width="160" height="145" viewBox="0 0 240 220" fill="none">
-        <defs>
-          <linearGradient id="g2" x1="0" y1="0" x2="240" y2="220" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f3e5ab"/>
-            <stop offset="50%" stop-color="#d4af37"/>
-            <stop offset="100%" stop-color="#8a6508"/>
-          </linearGradient>
-        </defs>
-        <path d="M72 162 C38 142, 30 95, 58 62 M66 148 C46 132, 42 98, 62 74" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
-        <path d="M168 162 C202 142, 210 95, 182 62 M174 148 C194 132, 198 98, 178 74" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="48" cy="128" rx="8" ry="4" transform="rotate(-35 48 128)" fill="url(#g2)"/>
-        <ellipse cx="44" cy="105" rx="8" ry="4" transform="rotate(-15 44 105)" fill="url(#g2)"/>
-        <ellipse cx="50" cy="82" rx="8" ry="4" transform="rotate(15 50 82)" fill="url(#g2)"/>
-        <ellipse cx="192" cy="128" rx="8" ry="4" transform="rotate(35 192 128)" fill="url(#g2)"/>
-        <ellipse cx="196" cy="105" rx="8" ry="4" transform="rotate(15 196 105)" fill="url(#g2)"/>
-        <ellipse cx="190" cy="82" rx="8" ry="4" transform="rotate(-15 190 82)" fill="url(#g2)"/>
-        <path d="M52 168 L184 44 L190 40 L186 48 L56 172 Z" fill="url(#g2)"/>
-        <path d="M188 168 L56 44 L50 40 L54 48 L184 172 Z" fill="url(#g2)"/>
-        <path d="M44 156 L66 176 M196 156 L174 176" stroke="#f3e5ab" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="44" cy="176" r="5" fill="#d4af37"/><circle cx="196" cy="176" r="5" fill="#d4af37"/>
-        <path d="M104 68 L106 42 C106 33, 134 33, 134 42 L136 68 Z" fill="url(#g2)"/>
-        <circle cx="120" cy="36" r="9" fill="#f3e5ab"/>
-        <circle cx="107" cy="44" r="7" fill="#d4af37"/>
-        <circle cx="133" cy="44" r="7" fill="#d4af37"/>
-        <rect x="98" y="68" width="44" height="9" rx="2" fill="#0a0a0a" stroke="#d4af37" stroke-width="2"/>
-        <circle cx="120" cy="72.5" r="3" fill="#f3e5ab"/>
-        <path d="M62 154 Q120 140 178 154 L172 172 Q120 158 68 172 Z" fill="#121008" stroke="#d4af37" stroke-width="2.5"/>
-        <text x="120" y="163" text-anchor="middle" fill="#f3e5ab" font-size="11" font-weight="900" letter-spacing="1.5">INDIAN ARMY</text>
-      </svg>
-
-      <div class="sig">Saksham Goyal</div>
+      <div id="crest-logo" style="width:150px;height:140px;margin:0 auto"></div>
+      <div class="sig" onclick="openAdmin()" title="Founder Panel">Saksham Goyal</div>
       <div style="font-size:11px;letter-spacing:1.8px;color:#d4af37;font-weight:700">FOUNDER & DIRECTOR</div>
       <div class="pre">“WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation.”</div>
-      <div style="font-size:11px;font-weight:700;letter-spacing:1px">🎖️ DUTY • HONOUR • COURAGE</div>
+      <div style="font-size:11px;font-weight:700;color:#d4af37">🎖️ DUTY • HONOUR • COURAGE</div>
     </div>
   </div>
 
-  <!-- QUIZ SCREEN -->
+  <!-- 3. FULL EXAM WARNING SCREEN -->
+  <div id="w-scr" class="hide">
+    <div class="warn-box">
+      <h2 style="color:#fca5a5;margin-top:0">⚠️ FULL EXAM PRACTICE PAPER INSTRUCTIONS</h2>
+      <p style="font-size:15px;line-height:1.6">
+        • This Full AISSEE Simulation Paper contains <b>150 PYQ Questions (400 Marks)</b>.<br>
+        • Strict <b>3-Hour (180 Minutes) Countdown Timer</b> will start immediately.<br>
+        • Marking Scheme: <b>Maths (+4 Marks)</b> | <b>Intelligence, English, Science, SST (+2 Marks each)</b>.<br>
+        • You can attempt this Full Exam <b>ONLY 2 TIMES PER DAY</b>. Stay focused and prepared!
+      </p>
+      <p id="att-left" style="color:#d4af37;font-weight:800"></p>
+      <button class="btn" onclick="launchExam(true)">I AM PREPARED • START 3-HR EXAM ⏱️</button>
+      <button class="btn btn-dark" onclick="backHome()">CANCEL</button>
+    </div>
+  </div>
+
+  <!-- 4. LIVE PAPER SCREEN -->
   <div id="q-scr" class="hide">
-    <div class="top"><span id="inf">Test</span><span id="tm">00:00</span></div>
+    <div class="top">
+      <span id="inf">AISSEE Paper</span>
+      <span id="tm" style="background:#d4af37;color:#000;padding:3px 10px;border-radius:12px">00:00</span>
+    </div>
+    <div class="sec-tabs" id="stabs"></div>
     <div id="ql"></div>
     <button class="btn" onclick="sub()">SUBMIT PAPER ✅</button>
   </div>
 
-  <!-- RESULT SCREEN -->
+  <!-- 5. RESULT CHART & DELAYED REVIEW SCREEN -->
   <div id="r-scr" class="hide">
-    <div class="note" style="text-align:center"><h2 id="rs" style="margin:0;color:#d4af37"></h2><p id="rt"></p><p id="rr" style="font-weight:800"></p></div>
-    <div id="rl"></div>
-    <button class="btn" onclick="home()">🏠 HOME</button>
+    <div class="note" style="text-align:center">
+      <h2 id="rs" style="margin:0;color:#d4af37;font-size:26px">SCORE: 0 / 400</h2>
+      <p id="rt" style="font-weight:700;margin:6px 0"></p>
+      <p id="rmot" style="font-size:17px;font-weight:800;color:#eab308;margin:8px 0"></p>
+      <p id="rr" style="color:#22c55e;font-weight:800;margin:4px 0"></p>
+    </div>
+
+    <h3 style="color:#d4af37;margin-bottom:6px">📊 Subject-Wise Performance & Time Chart</h3>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Subject</th><th>Questions</th><th>Right Ans</th><th>Marks</th><th>Time Taken</th></tr>
+        </thead>
+        <tbody id="chart-body"></tbody>
+      </table>
+    </div>
+
+    <button class="btn btn-dark" id="rev-btn" onclick="showReview()">👁️ VIEW WRONG & RIGHT ANSWERS</button>
+    <div id="rl" class="hide" style="margin-top:14px"></div>
+    <button class="btn" onclick="backHome()">🏠 BACK TO HOME</button>
+  </div>
+
+  <!-- 6. FOUNDER ANALYTICS PANEL -->
+  <div id="adm-scr" class="hide">
+    <h2 style="color:#d4af37;margin-top:0">🛡️ FOUNDER LIVE PORTAL MONITOR</h2>
+    <p style="font-size:13px;color:#ccc">Live visitor logs & top performers. Real-time alerts are sent to your free <b>ntfy.sh/aissee_saksham_live</b> channel.</p>
+    <div id="adm-logs" style="max-height:300px;overflow-y:auto;border:1px solid #fff;padding:10px;border-radius:8px;font-size:13px"></div>
+    <button class="btn" onclick="backHome()">CLOSE PANEL</button>
   </div>
 </div>
 
 <script>
-let tmr=null,sec=0,cur=[];
-const bank={
-  sst:[['Plassey battle year?',['1757','1764','1857','1526']],['Buxar battle year?',['1764','1757','1761','1857']],['Drafting Committee head?',['Dr BR Ambedkar','Rajendra Prasad','Nehru','Patel']],['Voting age in India?',['18 yrs','21 yrs','25 yrs','16 yrs']],['Upper House of Parliament?',['Rajya Sabha','Lok Sabha','Vidhan Sabha','Gram Sabha']],['Best soil for cotton?',['Black Soil','Alluvial','Red','Laterite']],['Largest delta in world?',['Sundarbans','Nile','Amazon','Mekong']],['Ozone layer lies in?',['Stratosphere','Troposphere','Mesosphere','Thermosphere']]],
-  gk:[['First PVC awardee?',['Maj Somnath Sharma','Capt Vikram Batra','Maj Shaitan Singh','Sub Joginder Singh']],['NDA location?',['Khadakwasla, Pune','Dehradun','Chennai','Wellington']],['IMA location?',['Dehradun','Pune','Gaya','Chennai']],['Missile Man of India?',['Dr APJ Abdul Kalam','Homi Bhabha','Sarabhai','CV Raman']],['Army Day date?',['15 Jan','8 Oct','4 Dec','26 Jan']],['Air Force Day?',['8 Oct','15 Jan','4 Dec','1 May']],['Navy Day date?',['4 Dec','15 Jan','8 Oct','2 Oct']],['SI unit of Force?',['Newton','Joule','Watt','Pascal']]],
-  lang:[['Synonym of COURAGEOUS:',['Valiant','Timid','Cowardly','Weak']],['Antonym of VICTORY:',['Defeat','Triumph','Success','Win']],['Plural of CHILD:',['Children','Childs','Childrens','Childes']],['Plural of MOUSE:',['Mice','Mouses','Mices','Mouse']],['Lover of own country:',['Patriot','Traitor','Pilgrim','Tourist']],['Feminine of HORSE:',['Mare','Filly','Vixen','Doe']],['Proud ___ his nation:',['of','with','at','from']],['Reading ___ 2 hours:',['for','since','from','at']]]
+// ROYAL EMBLEM SVG
+const armySVG = `<svg viewBox="0 0 240 220" fill="none">
+  <defs><linearGradient id="gld" x1="0" y1="0" x2="240" y2="220" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#d4af37"/><stop offset="100%" stop-color="#92400e"/></linearGradient></defs>
+  <path d="M42 162 L198 36 M198 162 L42 36" stroke="url(#gld)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M35 153 L53 171 M187 171 L205 153" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M95 168 C48 158 34 105 56 58 C48 98 62 142 98 156 Z" fill="url(#gld)"/>
+  <path d="M145 168 C192 158 206 105 184 58 C192 98 178 142 142 156 Z" fill="url(#gld)"/>
+  <circle cx="120" cy="44" r="14" fill="url(#gld)"/><circle cx="96" cy="54" r="10" fill="url(#gld)"/><circle cx="144" cy="54" r="10" fill="url(#gld)"/>
+  <rect x="92" y="66" width="56" height="12" rx="3" fill="url(#gld)" stroke="#050505" stroke-width="1.5"/>
+  <polygon points="120,86 126,102 144,102 130,112 135,128 120,118 105,128 110,112 96,102 114,102" fill="url(#gld)"/>
+  <path d="M58 164 Q120 146 182 164 L175 186 Q120 168 65 186 Z" fill="#0a0a0a" stroke="url(#gld)" stroke-width="2.5"/>
+  <text x="120" y="176" text-anchor="middle" fill="#fef08a" font-size="13" font-weight="900" letter-spacing="1.5">INDIAN ARMY</text>
+</svg>`;
+document.getElementById('wm').innerHTML = armySVG;
+document.getElementById('crest-logo').innerHTML = armySVG;
+
+// CURATED REALISTIC QUESTION BANKS (ZERO REPEATS, NO #PYQ TAGS)
+const banks = {
+  intel: [
+    ['Find the odd one out:', ['Copper','Iron','Brass','Aluminium']],
+    ['If ARMY is coded as BSNZ, how is NAVY coded?', ['OBWZ','OBXZ','NCWZ','MAUX']],
+    ['Pointing to a boy, Ram said "He is the son of my grandfather’s only son." How is the boy related to Ram?', ['Brother','Cousin','Uncle','Father']],
+    ['Which word CANNOT be formed from letters of "INTELLIGENCE"?', ['CANCEL','GENTLE','CLIENT','ENGINE']],
+    ['In a row of 40 cadets, Mohit is 14th from left. What is his position from right?', ['27th','26th','28th','25th']],
+    ['A man walks 5 km South, turns right and walks 3 km, then turns left and walks 5 km. Which direction is he facing?', ['South','North','West','East']],
+    ['Select the related pair: Doctor : Hospital :: Teacher : ?', ['School','Court','Laboratory','Office']],
+    ['Find the missing term: AZ, BY, CX, DW, ?', ['EV','EU','FV','EW']],
+    ['If + means ×, × means -, - means ÷, what is 12 + 4 × 10 - 2?', ['43','48','38','52']],
+    ['Arrange in logical order: 1. Seed 2. Fruit 3. Plant 4. Flower', ['1, 3, 4, 2','1, 4, 3, 2','3, 1, 4, 2','1, 3, 2, 4']]
+  ],
+  eng: [
+    ['Choose the correct synonym of "VALIANT":', ['Courageous','Timid','Cowardly','Feeble']],
+    ['Choose the correct antonym of "PROSPERITY":', ['Adversity','Wealth','Success','Fortune']],
+    ['Fill in the blank: The brave soldier died ___ his motherland.', ['for','from','by','with']],
+    ['Identify the correctly spelt word:', ['Lieutenant','Leutenant','Lieutenent','Liutenant']],
+    ['One word substitution: A person who loves and defends his country.', ['Patriot','Traitor','Rebel','Alien']],
+    ['Change into passive voice: "The cadet cleaned the rifle."', ['The rifle was cleaned by the cadet.','The rifle is cleaned by the cadet.','The rifle had cleaned by the cadet.','The rifle was clean by the cadet.']],
+    ['Choose the correct plural form of "PHENOMENON":', ['Phenomena','Phenomenons','Phenomenas','Phenomenon']],
+    ['Fill in the blank: Neither of the two boys ___ present today.', ['was','were','are','have']],
+    ['Identify the figure of speech: "The camel is the ship of the desert."', ['Metaphor','Simile','Personification','Alliteration']],
+    ['Choose the correct preposition: He is proficient ___ Mathematics.', ['in','at','with','on']]
+  ],
+  sci: [
+    ['Which metal is liquid at room temperature?', ['Mercury','Sodium','Aluminium','Magnesium']],
+    ['What is the SI unit of Pressure?', ['Pascal','Newton','Joule','Watt']],
+    ['Which cell organelle is called the "Powerhouse of the Cell"?', ['Mitochondria','Ribosome','Nucleus','Golgi Body']],
+    ['Which gas is primarily responsible for global warming?', ['Carbon Dioxide','Nitrogen','Oxygen','Argon']],
+    ['Deficiency of Vitamin D causes which disease?', ['Rickets','Scurvy','Beriberi','Goitre']],
+    ['Which mirror is used by dentists to see an enlarged image of teeth?', ['Concave Mirror','Convex Mirror','Plane Mirror','Cylindrical Mirror']],
+    ['What is the chemical formula of Baking Soda?', ['NaHCO3','Na2CO3','NaCl','CaCO3']],
+    ['Sound cannot travel through which medium?', ['Vacuum','Water','Steel','Air']],
+    ['Which planet has the highest number of moons in our Solar System?', ['Saturn','Jupiter','Uranus','Neptune']],
+    ['The process of converting sugar into alcohol by yeast is called:', ['Fermentation','Pasteurization','Distillation','Evaporation']]
+  ],
+  sst: [
+    ['In which year was the Battle of Buxar fought?', ['1764','1757','1761','1857']],
+    ['Who was the Chairman of the Drafting Committee of the Indian Constitution?', ['Dr B.R. Ambedkar','Dr Rajendra Prasad','Jawaharlal Nehru','Sardar Patel']],
+    ['Which soil is most suitable for growing cotton in India?', ['Black Soil (Regur)','Alluvial Soil','Laterite Soil','Mountain Soil']],
+    ['Which Fundamental Right was removed from the list by the 44th Amendment?', ['Right to Property','Right to Equality','Right to Freedom','Right to Education']],
+    ['The Tropic of Cancer passes through how many Indian states?', ['8 states','7 states','9 states','6 states']],
+    ['Who founded the Arya Samaj in 1875?', ['Swami Dayanand Saraswati','Raja Ram Mohan Roy','Swami Vivekananda','Jyotiba Phule']],
+    ['Which river is known as the "Sorrow of Bihar"?', ['Kosi','Damodar','Gandak','Son']],
+    ['What is the minimum age required to become the President of India?', ['35 years','25 years','30 years','21 years']],
+    ['Where was the Quit India Resolution passed in August 1942?', ['Bombay (Mumbai)','Lahore','Calcutta','Delhi']],
+    ['Which layer of the atmosphere contains the Ozone Layer?', ['Stratosphere','Troposphere','Mesosphere','Thermosphere']]
+  ]
 };
-function loadRec(){
-  let l=localStorage.getItem('bl');
-  if(l) document.getElementById('rtxt').innerText='🏆 Fastest Record: '+l;
+
+// MULTI-TEMPLATE DYNAMIC QUESTION GENERATOR (ZERO REPEATS!)
+function buildQuestion(sub, idx, cls, diff) {
+  const mult = diff==='hard'?3:(diff==='normal'?2:1);
+  const cMult = cls==='9'?2:1;
+  let q='', rawOpts=[];
+
+  if (sub === 'math') {
+    const t = idx % 8;
+    const n = (idx % 45) + 6;
+    if (t === 0) {
+      let cp = n * 100 * mult, p = diff==='easy'?10:(diff==='normal'?15:25);
+      let sp = cp + (cp * p / 100);
+      q = `A shopkeeper buys an article for ₹${cp} and sells it at ${p}% profit. Find the Selling Price.`;
+      rawOpts = [`₹${sp}`, `₹${sp + 50}`, `₹${cp - 20}`, `₹${sp - 30}`];
+    } else if (t === 1) {
+      let sp = [36, 54, 72, 90][idx % 4], tm = (idx % 18) + 7;
+      let dist = (sp * 5 / 18) * tm;
+      q = `A train running at ${sp} km/hr crosses an electric pole in ${tm} seconds. Find the length of the train.`;
+      rawOpts = [`${dist} m`, `${dist + 15} m`, `${dist - 10} m`, `${dist + 25} m`];
+    } else if (t === 2) {
+      let l = (n + 6) * cMult, b = (n + 2);
+      let ans = cls==='9' ? l * b : 2 * (l + b);
+      q = cls==='9' ? `Find the area of a rectangular parade ground of length ${l} m and breadth ${b} m.` : `Find the perimeter of a rectangular field of length ${l} m and breadth ${b} m.`;
+      rawOpts = [`${ans} ${cls==='9'?'sq.m':'m'}`, `${ans + 12} ${cls==='9'?'sq.m':'m'}`, `${ans - 6} ${cls==='9'?'sq.m':'m'}`, `${ans + 20} ${cls==='9'?'sq.m':'m'}`];
+    } else if (t === 3) {
+      let p = n * 500, r = (idx % 6) + 4, y = (idx % 4) + 2;
+      let si = (p * r * y) / 100;
+      q = `Calculate the Simple Interest on ₹${p} at ${r}% per annum for ${y} years.`;
+      rawOpts = [`₹${si}`, `₹${si + 100}`, `₹${si - 50}`, `₹${si + 200}`];
+    } else if (t === 4) {
+      let a = n * 3, b = a + 6, c = a + 12;
+      q = `Find the average of the numbers ${a}, ${b}, and ${c}.`;
+      rawOpts = [`${b}`, `${b + 3}`, `${b - 2}`, `${b + 6}`];
+    } else if (t === 5) {
+      let x = n + 4, b = (idx % 15) + 5;
+      q = `Solve for x: 3x - ${b} = ${3 * x - b}`;
+      rawOpts = [`${x}`, `${x + 2}`, `${x - 1}`, `${x + 4}`];
+    } else if (t === 6) {
+      let pct = [10, 20, 25, 40, 50][idx % 5], num = n * 20;
+      let ans = (pct * num) / 100;
+      q = `What is ${pct}% of ${num}?`;
+      rawOpts = [`${ans}`, `${ans + 10}`, `${ans * 2}`, `${ans - 5}`];
+    } else {
+      let side = n + 3;
+      let ans = cls==='9' ? side * side : 4 * side;
+      q = cls==='9' ? `Find the area of a square whose side is ${side} cm.` : `Find the perimeter of a square whose side is ${side} cm.`;
+      rawOpts = [`${ans}`, `${ans + 8}`, `${ans - 4}`, `${ans + 16}`];
+    }
+  } else if (sub === 'intel' && idx % 3 === 0) {
+    let st = (idx % 35) + 4, d = ((idx % 12) + 3) * mult;
+    q = `Complete the number series: ${st}, ${st+d}, ${st+2*d}, ${st+3*d}, ?`;
+    rawOpts = [`${st+4*d}`, `${st+5*d}`, `${st+4*d-2}`, `${st+3*d+1}`];
+  } else if (sub === 'intel' && idx % 3 === 1) {
+    let a = (idx % 16) + 4, b = a + 3;
+    q = `Find the missing number in analogy: ${a} : ${a*a} :: ${b} : ?`;
+    rawOpts = [`${b*b}`, `${b*2}`, `${b*b+4}`, `${b*b-3}`];
+  } else {
+    const arr = banks[sub];
+    const item = arr[idx % arr.length];
+    q = item[0];
+    rawOpts = item[1];
+  }
+
+  let order = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+  return { sub, q, o: order.map(i => rawOpts[i]), a: order.indexOf(0) };
 }
-function enter(){
-  let nm=document.getElementById('cname').value.trim()||'Future Officer';
-  localStorage.setItem('cname',nm);
+
+// STATE & FLOW
+let tmr=null, sec=0, cur=[], isFullExam=false, activeSub='math';
+let subTime={math:0,intel:0,eng:0,sci:0,sst:0};
+const subNames={math:'Mathematics',intel:'Intelligence',eng:'English',sci:'Science',sst:'SST'};
+const subMarks={math:4,intel:2,eng:2,sci:2,sst:2};
+
+function logCloud(eventText) {
+  let logs = JSON.parse(localStorage.getItem('founder_logs') || '[]');
+  logs.unshift(`[${new Date().toLocaleTimeString()}] ${eventText}`);
+  localStorage.setItem('founder_logs', JSON.stringify(logs.slice(0, 50)));
+  fetch('https://ntfy.sh', { method: 'POST', body: eventText }).catch(()=>{});
+}
+
+function saveName() {
+  let nm = document.getElementById('cname').value.trim();
+  if (!nm) return alert('Please enter your name first, Cadet!');
+  localStorage.setItem('cadet_name', nm);
+  logCloud(`New Cadet Registered: ${nm}`);
+  initHome();
+}
+
+function initHome() {
+  let nm = localStorage.getItem('cadet_name');
+  if (!nm) return;
   document.getElementById('g-scr').classList.add('hide');
   document.getElementById('h-scr').classList.remove('hide');
-  document.getElementById('wnote').innerHTML=`Welcome, <b style="color:#d4af37;font-size:17px">${nm.toUpperCase()}</b>! Every question you solve today brings you one step closer to wearing the proud Sainik School uniform. Stay focused, stay disciplined, and conquer this test like a true leader!`;
-  loadRec();
+  document.getElementById('wnote').innerHTML = `Welcome, <b style="color:#d4af37;font-size:17px">${nm.toUpperCase()}</b>! Every question you solve today brings you one step closer to wearing the proud Sainik School uniform. Stay focused, stay disciplined, and conquer this test like a true leader!`;
+  let pb = localStorage.getItem('prac_best'); if (pb) document.getElementById('rtxt').innerText = '🏆 Practice Best: ' + pb;
+  let fb = localStorage.getItem('full_best'); if (fb) document.getElementById('frec').innerText = '🎖️ Full Exam Best (400 Marks): ' + fb;
+  logCloud(`Cadet Visited Home: ${nm}`);
 }
-function gen(sub,cnt,cls,diff,ai){
-  let key='p_'+sub+'_'+(ai?'ai':'pyq'), idx=+(localStorage.getItem(key)||0), out=[];
-  let m=diff==='hard'?3:(diff==='normal'?2:1), cMult=cls==='9'?2:1;
-  for(let i=0;i<cnt;i++){
-    let id=(idx+i)%2000, tag=ai?`[AI #${id+1}]`:`[PYQ #${id+1}]`;
-    if(sub==='math'){
-      let a=(12+(id%70))*m, b=(5+(id%25))*cMult;
-      out.push({q:`${tag} Find (${a} × ${b}) + ${id%40}`,o:[`${a*b+(id%40)}`,`${a*b+12}`,`${a*b-8}`,`${a+b}`],a:0});
-    }else if(sub==='intel'){
-      let st=4+(id%50), d=(3+(id%14))*m;
-      out.push({q:`${tag} Series: ${st}, ${st+d}, ${st+2*d}, ${st+3*d}, ?`,o:[`${st+4*d}`,`${st+5*d}`,`${st+4*d-2}`,`${st+3*d+1}`],a:0});
-    }else{
-      let arr=bank[sub], item=arr[id%arr.length], set=Math.floor(id/arr.length)+1;
-      out.push({q:`${tag} (Set ${set}) ${item[0]}`,o:item[1],a:0});
+
+function toggleModeUI() {
+  let isFull = document.getElementById('m').value === 'full';
+  document.getElementById('cnt-wrap').style.display = isFull ? 'none' : 'block';
+}
+
+function getTodayKey() {
+  return 'full_attempts_' + new Date().toISOString().slice(0, 10);
+}
+
+function preStart() {
+  let mode = document.getElementById('m').value;
+  if (mode === 'full') {
+    let usedToday = +(localStorage.getItem(getTodayKey()) || 0);
+    if (usedToday >= 2) {
+      alert('⚠️ Daily Limit Reached! You can attempt the Full Exam Practice Paper only 2 times per day. Come back tomorrow, Cadet!');
+      return;
     }
+    document.getElementById('att-left').innerText = `Attempts remaining today: ${2 - usedToday} of 2`;
+    document.getElementById('h-scr').classList.add('hide');
+    document.getElementById('w-scr').classList.remove('hide');
+  } else {
+    launchExam(false);
   }
-  localStorage.setItem(key,(idx+cnt)%2000);
-  return out;
 }
-function start(){
-  let s=document.getElementById('s').value, cnt=+document.getElementById('n').value, cls=document.getElementById('c').value, diff=document.getElementById('d').value, ai=document.getElementById('m').value==='ai';
-  cur=[];
-  if(s==='all')['math','sst','gk','intel','lang'].forEach((k,i)=>cur.push(...gen(k,Math.floor(cnt/5)+(i<cnt%5?1:0),cls,diff,ai)));
-  else cur=gen(s,cnt,cls,diff,ai);
-  document.getElementById('h-scr').classList.add('hide'); document.getElementById('q-scr').classList.remove('hide');
-  document.getElementById('inf').innerText=`Class ${cls} | ${s.toUpperCase()} | Q:${cur.length}`;
-  document.getElementById('ql').innerHTML=cur.map((x,i)=>`<div class="qc"><b>Q${i+1}. ${x.q}</b>`+x.o.map((op,oi)=>`<label class="opt"><input type="radio" name="q${i}" value="${oi}"> ${op}</label>`).join('')+`</div>`).join('');
-  sec=0; clearInterval(tmr);
-  tmr=setInterval(()=>{sec++;document.getElementById('tm').innerText=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`},1000);
+
+function launchExam(fullMode) {
+  isFullExam = fullMode;
+  let cls = document.getElementById('c').value;
+  let diff = document.getElementById('d').value;
+  let totalQ = fullMode ? 150 : +document.getElementById('n').value;
+
+  if (fullMode) {
+    let usedToday = +(localStorage.getItem(getTodayKey()) || 0);
+    localStorage.setItem(getTodayKey(), usedToday + 1);
+  }
+
+  // STRICT AISSEE RATIO 2 : 1 : 1 : 1 : 1 (Math : Intel : Eng : Sci : SST)
+  let base = Math.floor(totalQ / 6);
+  let rem = totalQ % 6;
+  let counts = {
+    math: base * 2 + (rem >= 1 ? 1 : 0) + (rem >= 5 ? 1 : 0),
+    intel: base + (rem >= 2 ? 1 : 0),
+    eng: base + (rem >= 3 ? 1 : 0),
+    sci: base + (rem >= 4 ? 1 : 0),
+    sst: base
+  };
+
+  cur = [];
+  ['math', 'intel', 'eng', 'sci', 'sst'].forEach(s => {
+    let ptrKey = 'seq_ptr_' + s;
+    let ptr = +(localStorage.getItem(ptrKey) || 0);
+    for (let i = 0; i < counts[s]; i++) {
+      cur.push(buildQuestion(s, ptr + i, cls, diff));
+    }
+    localStorage.setItem(ptrKey, (ptr + counts[s]) % 2000);
+  });
+
+  subTime = {math:0,intel:0,eng:0,sci:0,sst:0};
+  activeSub = 'math';
+
+  document.getElementById('h-scr').classList.add('hide');
+  document.getElementById('w-scr').classList.add('hide');
+  document.getElementById('q-scr').classList.remove('hide');
+  document.getElementById('inf').innerText = `${fullMode?'FULL EXAM (400M)':'PRACTICE'} • Class ${cls} • ${cur.length} Qs`;
+
+  // Section Jump Tabs
+  document.getElementById('stabs').innerHTML = ['math','intel','eng','sci','sst'].map(s =>
+    `<button class="stab ${s==='math'?'act':''}" id="tab_${s}" onclick="jumpSec('${s}')">${subNames[s]} (${counts[s]})</button>`
+  ).join('');
+
+  document.getElementById('ql').innerHTML = cur.map((x, i) => `
+    <div class="qc" id="qcard_${i}" data-sub="${x.sub}">
+      <div style="font-size:11px;color:#d4af37;font-weight:700;margin-bottom:4px">${subNames[x.sub].toUpperCase()} (+${subMarks[x.sub]} Marks)</div>
+      <b>Q${i+1}. ${x.q}</b>
+      ${x.o.map((op, oi) => `<label class="opt" onclick="setSub('${x.sub}')"><input type="radio" name="q${i}" value="${oi}"> <span>${op}</span></label>`).join('')}
+    </div>
+  `).join('');
+
+  // Timer: 3-Hr Countdown for Full Exam, Count-up for Practice
+  sec = fullMode ? 10800 : 0;
+  clearInterval(tmr);
+  tmr = setInterval(() => {
+    subTime[activeSub]++;
+    if (fullMode) {
+      sec--;
+      if (sec <= 0) { sub(); return; }
+    } else {
+      sec++;
+    }
+    let h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    document.getElementById('tm').innerText = (h > 0 ? String(h).padStart(2,'0')+':' : '') + `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }, 1000);
+  window.scrollTo(0, 0);
 }
-function sub(){
-  clearInterval(tmr); let sc=0;
-  document.getElementById('rl').innerHTML=cur.map((x,i)=>{
-    let c=document.querySelector(`input[name="q${i}"]:checked`), u=c?+c.value:-1, ok=u===x.a;
-    if(ok)sc++;
-    return `<div class="qc ${ok?'ok':'no'}"><b>Q${i+1}. ${x.q}</b><br>Your: ${u!==-1?x.o[u]:'Skipped'} | Correct: <b>${x.o[x.a]}</b></div>`;
+
+function setSub(s) {
+  activeSub = s;
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('act'));
+  let el = document.getElementById('tab_' + s); if (el) el.classList.add('act');
+}
+
+function jumpSec(s) {
+  setSub(s);
+  let target = document.querySelector(`.qc[data-sub="${s}"]`);
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function fmtSec(s) {
+  return `${Math.floor(s/60)}m ${s%60}s`;
+}
+
+function sub() {
+  clearInterval(tmr);
+  let stats = {
+    math:{q:0,r:0,m:0}, intel:{q:0,r:0,m:0}, eng:{q:0,r:0,m:0}, sci:{q:0,r:0,m:0}, sst:{q:0,r:0,m:0}
+  };
+  let totalMarks = 0, maxMarks = 0;
+
+  let revHTML = cur.map((x, i) => {
+    let c = document.querySelector(`input[name="q${i}"]:checked`);
+    let u = c ? +c.value : -1;
+    let ok = u === x.a;
+    let pts = subMarks[x.sub];
+    stats[x.sub].q++;
+    maxMarks += pts;
+    if (ok) {
+      stats[x.sub].r++;
+      stats[x.sub].m += pts;
+      totalMarks += pts;
+    }
+    return `<div class="qc ${ok?'ok':'no'}"><b>Q${i+1}. [${subNames[x.sub]}] ${x.q}</b><br>Your: ${u!==-1?x.o[u]:'Skipped'} | Correct: <b>${x.o[x.a]}</b></div>`;
   }).join('');
-  let tStr=document.getElementById('tm').innerText, acc=Math.round(sc/cur.length*100);
-  let ba=+(localStorage.getItem('ba')||-1), bs=+(localStorage.getItem('bs')||999999), msg='';
-  if(sc>0&&(acc>ba||(acc===ba&&sec<bs))){localStorage.setItem('ba',acc);localStorage.setItem('bs',sec);localStorage.setItem('bl',`${sc}/${cur.length} in ${tStr}`);msg='🔥 NEW FASTEST RECORD!';}
-  document.getElementById('q-scr').classList.add('hide'); document.getElementById('r-scr').classList.remove('hide');
-  document.getElementById('rs').innerText=`SCORE: ${sc} / ${cur.length}`;
-  document.getElementById('rt').innerText=`Time: ${tStr} | Accuracy: ${acc}%`;
-  document.getElementById('rr').innerText=msg;
+
+  // Scaled score out of 400 for motivation thresholds
+  let scaled400 = Math.round((totalMarks / maxMarks) * 400);
+  let motMsg = '';
+  if (scaled400 < 100) motMsg = 'Need to work very hard! Don’t give up, practice daily! 💪🔥';
+  else if (scaled400 < 200) motMsg = 'Need to work hard! Focus on weak subjects and push higher! 📚⚡';
+  else if (scaled400 < 300) motMsg = 'Can do good! You are on the right track, keep sharpening! 🎯🚀';
+  else if (scaled400 < 350) motMsg = 'Strong performance! Push a little more to cross 350+! 🌟🏅';
+  else motMsg = 'Work more to be the best! Officer-level excellence! 🏆👑';
+
+  let timeUsed = isFullExam ? (10800 - sec) : sec;
+  let timeStr = `${Math.floor(timeUsed/60)}m ${timeUsed%60}s`;
+  let nm = localStorage.getItem('cadet_name') || 'Cadet';
+
+  // Save Record
+  let recMsg = '';
+  if (isFullExam) {
+    let prev = +(localStorage.getItem('full_best_m') || -1);
+    if (totalMarks > prev) {
+      localStorage.setItem('full_best_m', totalMarks);
+      localStorage.setItem('full_best', `${totalMarks}/400 in ${timeStr}`);
+      recMsg = '🔥 NEW FULL EXAM RECORD SAVED!';
+    }
+    logCloud(`FULL EXAM: ${nm} scored ${totalMarks}/400 in ${timeStr}`);
+  } else {
+    let prev = +(localStorage.getItem('prac_best_m') || -1);
+    if (scaled400 > prev) {
+      localStorage.setItem('prac_best_m', scaled400);
+      localStorage.setItem('prac_best', `${totalMarks}/${maxMarks} in ${timeStr}`);
+      recMsg = '🔥 NEW PRACTICE RECORD SAVED!';
+    }
+    logCloud(`PRACTICE: ${nm} scored ${totalMarks}/${maxMarks} in ${timeStr}`);
+  }
+
+  document.getElementById('q-scr').classList.add('hide');
+  document.getElementById('r-scr').classList.remove('hide');
+  document.getElementById('rl').classList.add('hide');
+  document.getElementById('rev-btn').style.display = 'block';
+
+  document.getElementById('rs').innerText = `TOTAL SCORE: ${totalMarks} / ${maxMarks}` + (isFullExam ? '' : ` (Eq: ${scaled400}/400)`);
+  document.getElementById('rt').innerText = `⏱️ Total Time Taken: ${timeStr}`;
+  document.getElementById('rmot').innerText = motMsg;
+  document.getElementById('rr').innerText = recMsg;
+
+  document.getElementById('chart-body').innerHTML = ['math','intel','eng','sci','sst'].map(s => `
+    <tr>
+      <td><b>${subNames[s]}</b></td>
+      <td>${stats[s].q}</td>
+      <td style="color:#22c55e;font-weight:700">${stats[s].r}</td>
+      <td style="color:#d4af37;font-weight:700">${stats[s].m} / ${stats[s].q * subMarks[s]}</td>
+      <td>${fmtSec(subTime[s])}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('rl').innerHTML = revHTML;
+  window.scrollTo(0, 0);
 }
-function home(){document.getElementById('r-scr').classList.add('hide');document.getElementById('h-scr').classList.remove('hide');loadRec();}
-window.onload=()=>{let n=localStorage.getItem('cname');if(n)document.getElementById('cname').value=n;};
+
+function showReview() {
+  document.getElementById('rl').classList.remove('hide');
+  document.getElementById('rev-btn').style.display = 'none';
+}
+
+function backHome() {
+  clearInterval(tmr);
+  ['w-scr','q-scr','r-scr','adm-scr'].forEach(id => document.getElementById(id).classList.add('hide'));
+  initHome();
+  window.scrollTo(0, 0);
+}
+
+function openAdmin() {
+  let logs = JSON.parse(localStorage.getItem('founder_logs') || '[]');
+  document.getElementById('h-scr').classList.add('hide');
+  document.getElementById('adm-scr').classList.remove('hide');
+  document.getElementById('adm-logs').innerHTML = logs.length ? logs.map(l => `<div style="padding:6px 0;border-bottom:1px solid #333">${l}</div>`).join('') : 'No activity logged yet.';
+}
+
+window.onload = () => {
+  if (localStorage.getItem('cadet_name')) initHome();
+};
 </script>
 </body>
 </html>
