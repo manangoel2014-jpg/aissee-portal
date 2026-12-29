@@ -37,44 +37,59 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
+      overflow-y: auto;
     }
 
     .entry-card {
       width: 100%;
-      max-width: 460px;
-      background: rgba(18, 18, 24, 0.96);
+      max-width: 470px;
+      background: rgba(18, 18, 24, 0.97);
       border: 1.5px solid var(--gold-primary);
       border-radius: 20px;
-      padding: 32px 24px;
+      padding: 26px 22px;
       text-align: center;
       box-shadow: 0 0 50px rgba(212, 175, 55, 0.25);
     }
 
+    .entry-leadership {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(153, 122, 21, 0.14));
+      border: 1px solid var(--gold-primary);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffe98a;
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+      line-height: 1.45;
+    }
+
     .entry-crest {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       object-fit: contain;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
       display: block;
       filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.5));
     }
 
     .entry-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 900;
       color: var(--gold-light);
       margin-bottom: 6px;
     }
 
     .entry-sub {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    /* ================= 2. MAIN DASHBOARD (WITH HIGH-OPACITY WATERMARK) ================= */
+    /* ================= 2. MAIN DASHBOARD ================= */
     #dashboard-screen {
       display: none;
       position: relative;
@@ -108,7 +123,6 @@
       margin: 0 auto;
     }
 
-    /* TOP FOUNDER & CO-FOUNDER BANNER (SABSE TOP PAR) */
     .top-leadership-bar {
       text-align: center;
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(153, 122, 21, 0.14));
@@ -122,7 +136,7 @@
     .top-leadership-bar span {
       font-family: 'Cinzel', serif;
       font-weight: 800;
-      font-size: clamp(0.88rem, 2.2vw, 1.05rem);
+      font-size: clamp(0.86rem, 2.2vw, 1.05rem);
       color: #ffe98a;
       text-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
       letter-spacing: 0.7px;
@@ -172,7 +186,6 @@
       font-weight: 700;
     }
 
-    /* PREAMBLE STAMBH */
     .preamble-card {
       text-align: center;
       background: rgba(16, 16, 22, 0.88);
@@ -207,6 +220,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .form-group { margin-bottom: 15px; text-align: left; }
@@ -229,7 +244,6 @@
       outline: none;
     }
 
-    /* MODE TABS */
     .mode-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -258,7 +272,6 @@
     .mode-card-btn strong { display: block; font-size: 0.96rem; margin-bottom: 3px; }
     .mode-card-btn small { font-size: 0.78rem; color: var(--text-muted); }
 
-    /* QUESTION COUNT CHIPS (10, 20, 30, 40, 50, 100) */
     .count-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
@@ -310,7 +323,7 @@
       cursor: pointer;
     }
 
-    /* ================= 3. WARNING & INSTRUCTION MODAL ================= */
+    /* ================= 3. WARNING & INSTRUCTION SCREEN ================= */
     #instruction-screen {
       display: none;
       position: fixed;
@@ -480,6 +493,15 @@
       padding: 18px;
     }
 
+    .wrong-card {
+      background: #141419;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
     th { color: var(--gold-primary); }
@@ -487,9 +509,14 @@
 </head>
 <body>
 
-  <!-- ==================== 1. ENTRY SCREEN (NAME + CLASS) ==================== -->
+  <!-- ==================== 1. ENTRY SCREEN (NAME + CLASS VI / IX) ==================== -->
   <div id="entry-screen">
     <div class="entry-card">
+      <div class="entry-leadership">
+        FOUNDER &amp; DIRECTOR: SAKSHAM GOYAL<br>
+        CO-FOUNDER: PARTH JAISWAL
+      </div>
+
       <img src="crest.png" alt="Army Officers Crest" class="entry-crest" onerror="this.style.display='none'">
       <h1 class="entry-title">AISSEE SAINIK SCHOOL PORTAL</h1>
       <p class="entry-sub">Enter Cadet Identity &amp; Class to Launch Command Center</p>
@@ -502,11 +529,12 @@
       <div class="form-group">
         <label>Select Class</label>
         <select id="entry-class">
-          <option value="9" selected>Class 9 (AISSEE IX — 400 Marks)</option>
+          <option value="VI">Class VI</option>
+          <option value="IX" selected>Class IX</option>
         </select>
       </div>
 
-      <button class="btn-gold" id="enter-portal-btn">Enter Portal &rarr;</button>
+      <button type="button" class="btn-gold" onclick="handleEnterPortal()">Enter Portal &rarr;</button>
     </div>
   </div>
 
@@ -522,7 +550,7 @@
       <!-- LIVE TELEMETRY STRIP -->
       <div class="telemetry-strip">
         <span style="color:#34d399; font-weight:700;">&#9679; AI SUPERVISION ENGINE LIVE</span>
-        <span id="telemetry-msg" style="color:#e4e4e7;">Monitoring Cadet Entry &amp; Class IX Merit...</span>
+        <span id="telemetry-msg" style="color:#e4e4e7;">Monitoring Cadet Entry &amp; Merit...</span>
       </div>
 
       <!-- HERO HEADER -->
@@ -530,10 +558,10 @@
         <img src="crest.png" alt="Crest" class="entry-crest" onerror="this.style.display='none'">
         <h2 class="hero-title">AISSEE SAINIK SCHOOL PRACTICE PORTAL</h2>
         <div class="cadet-tag">
-          Cadet: <span id="dash-cadet-name">Cadet</span> &bull; Class <span id="dash-cadet-class">9</span>
+          Cadet: <span id="dash-cadet-name">Cadet</span> &bull; Class <span id="dash-cadet-class">IX</span>
         </div>
         <p style="font-size:0.86rem; color:var(--text-muted); max-width:650px; margin:10px auto 0;">
-          Zero-Repetition AI Supervision &bull; Complete 112+ Syllabus Topics Verified &bull; Official 2:1:1:1:1 Exam Pattern
+          Zero-Repetition AI Supervision &bull; Complete Syllabus Verified &bull; Official AISSEE Exam Pattern
         </p>
       </div>
 
@@ -554,7 +582,7 @@
       <!-- SCROLL DOWN: MODE SELECTION -->
       <div class="card">
         <div class="section-title">
-          <span>Step 1: Choose Practice / Exam Mode</span>
+          <span>Choose Practice / Exam Mode</span>
           <span style="font-size:0.78rem; color:#34d399;" id="quota-info">2/2 Full Papers Left Today</span>
         </div>
 
@@ -570,8 +598,8 @@
           </button>
 
           <button type="button" class="mode-card-btn" id="mode-btn-paper" onclick="selectMainMode('paper')">
-            <strong>Practice Paper Mode (150 Qs)</strong>
-            <small>Full 400-Marks Mock Exam (All 5 Subjects)</small>
+            <strong>Practice Paper Mode</strong>
+            <small id="paper-mode-desc">Full Mock Exam (All Subjects)</small>
           </button>
         </div>
 
@@ -588,14 +616,7 @@
 
           <div class="form-group">
             <label>Select Subject</label>
-            <select id="subject-select">
-              <option value="ALL">All 5 Subjects Mixed (2:1:1:1:1 Ratio)</option>
-              <option value="Mathematics">Mathematics</option>
-              <option value="Intelligence">Intelligence (Reasoning)</option>
-              <option value="English">English</option>
-              <option value="General Science">General Science</option>
-              <option value="Social Science">Social Science</option>
-            </select>
+            <select id="subject-select"></select>
           </div>
 
           <div class="form-group">
@@ -614,24 +635,22 @@
         <!-- PRACTICE PAPER SUB-MODES (DIFFICULTY & SUBJECT BOTH HIDDEN HERE) -->
         <div id="paper-options-panel" style="display:none;">
           <div class="form-group">
-            <label>Select Practice Paper Analysis Mode (150 Qs | 400 Marks | 3 Hours)</label>
+            <label>Select Practice Paper Analysis Mode</label>
             <select id="paper-submode-select">
               <option value="high_prob">High Analysed Probability Questions Mode (Most Imp + Imp + Regular)</option>
               <option value="most_imp_pyq">Most Important PYQs Mode (Exam Core Selection)</option>
             </select>
           </div>
-          <p style="font-size:0.82rem; color:var(--gold-light); margin-bottom:10px;">
-            &#9733; Full Paper Automatically Covers All 5 Subjects in Exact Sequence: Maths (50), Intelligence (25), English (25), General Science (25), Social Science (25).
-          </p>
+          <p style="font-size:0.82rem; color:var(--gold-light); margin-bottom:10px;" id="paper-ratio-note"></p>
         </div>
 
         <button type="button" class="btn-gold" onclick="openInstructions()">Proceed to Instructions &amp; Start &rarr;</button>
       </div>
 
-      <!-- CLASS LEADERBOARD -->
+      <!-- MERIT LEADERBOARD -->
       <div class="card">
         <div class="section-title">
-          <span>Class IX Merit Leaderboard</span>
+          <span>Cadet Merit Leaderboard</span>
           <span style="font-size:0.78rem; color:var(--gold-primary);">Zero-Repeat Supervised</span>
         </div>
         <table>
@@ -639,7 +658,7 @@
             <tr>
               <th>Rank</th>
               <th>Cadet</th>
-              <th>Mode</th>
+              <th>Class &amp; Mode</th>
               <th>Score</th>
               <th>Accuracy</th>
             </tr>
@@ -663,12 +682,7 @@
         &#9888; WARNING: Do not refresh or close the browser tab once the examination timer begins. Every question and option is uniquely supervised against repetition.
       </div>
 
-      <ul class="inst-list">
-        <li><strong>Marking Scheme:</strong> Mathematics carries <strong>+4 Marks</strong> per correct answer; Intelligence, English, General Science, and Social Science carry <strong>+2 Marks</strong> each. No negative marking.</li>
-        <li><strong>AI Supervision Guarantee:</strong> No question, answer, or consecutive topic is repeated in your paper.</li>
-        <li><strong>Navigation:</strong> Use the Question Palette on the right to jump to any question, or click <em>Save &amp; Next</em>.</li>
-        <li><strong>Auto-Submit:</strong> When the countdown clock hits <code>00:00:00</code>, your paper will automatically submit and display detailed explanations for wrong answers.</li>
-      </ul>
+      <ul class="inst-list" id="inst-dynamic-list"></ul>
 
       <div style="display:flex; gap:12px; justify-content:flex-end;">
         <button type="button" class="btn-outline" onclick="closeInstructions()">Cancel</button>
@@ -681,7 +695,7 @@
   <div id="exam-screen">
     <div class="exam-topbar">
       <div>
-        <strong style="color:var(--gold-light); font-family:'Cinzel',serif;" id="exam-title">AISSEE CLASS IX EXAM</strong>
+        <strong style="color:var(--gold-light); font-family:'Cinzel',serif;" id="exam-title">AISSEE EXAM</strong>
         <div style="font-size:0.8rem; color:var(--text-muted);" id="exam-subtitle">Zero-Repeat AI Engine Active</div>
       </div>
       <div class="timer-box" id="timer-display">03:00:00</div>
@@ -731,372 +745,464 @@
 
   <script>
     /* =========================================================================
-       COMPLETE CLASS 9 SYLLABUS (ALL 112+ TOPICS)
+       SYLLABUS REGISTRY FOR CLASS IX & CLASS VI
        ========================================================================= */
-    const CLASS_9_SYLLABUS = {
-      "Mathematics": {
-        marksPerQ: 4,
-        topics: [
-          "Rational Numbers", "Linear Equations in One Variable", "Understanding Quadrilaterals",
-          "Data Handling (Bar Graph, Line Graph, Pie Chart)", "Squares and Square Roots",
-          "Cubes and Cube Roots", "Comparing Quantities (Percentage, Profit and Loss, Discount, Simple and Compound Interest)",
-          "Algebraic Expressions and Identities", "Area and Perimeters",
-          "Volumes and Surface Areas (Cube, Cuboid, Cylinder)", "Exponents and Powers",
-          "Direct and Inverse Proportions", "Factorisation", "Introduction to Graphs",
-          "Playing with Numbers", "Triangles (Angle Sum Property, Pythagoras Theorem)",
-          "Parallel Lines", "Average", "Mean, Median and Mode", "Probability",
-          "Simplifications", "Number Series", "Time and Work", "Lines and Angles",
-          "Plane Figures", "Area and Perimeter of Circles",
-          "Algebraic Expression (Addition, Subtraction, Multiplication, Division)", "Euler's Formula"
-        ]
+    var SYLLABUS_DATA = {
+      "IX": {
+        fullCount: 150,
+        fullTimeSec: 10800,
+        sequence: ["Mathematics", "Intelligence", "English", "General Science", "Social Science"],
+        weights: [2, 1, 1, 1, 1],
+        ratioNote: "Full Paper Automatically Covers All 5 Subjects in Exact Sequence: Maths (50), Intelligence (25), English (25), General Science (25), Social Science (25).",
+        subjects: {
+          "Mathematics": {
+            marksPerQ: 4,
+            topics: [
+              "Rational Numbers", "Linear Equations in One Variable", "Understanding Quadrilaterals",
+              "Data Handling (Bar Graph, Line Graph, Pie Chart)", "Squares and Square Roots",
+              "Cubes and Cube Roots", "Comparing Quantities (Percentage, Profit and Loss, Discount, Simple and Compound Interest)",
+              "Algebraic Expressions and Identities", "Area and Perimeters",
+              "Volumes and Surface Areas (Cube, Cuboid, Cylinder)", "Exponents and Powers",
+              "Direct and Inverse Proportions", "Factorisation", "Introduction to Graphs",
+              "Playing with Numbers", "Triangles (Angle Sum Property, Pythagoras Theorem)",
+              "Parallel Lines", "Average", "Mean, Median and Mode", "Probability",
+              "Simplifications", "Number Series", "Time and Work", "Lines and Angles",
+              "Plane Figures", "Area and Perimeter of Circles",
+              "Algebraic Expression (Addition, Subtraction, Multiplication, Division)", "Euler's Formula"
+            ]
+          },
+          "Intelligence": {
+            marksPerQ: 2,
+            topics: [
+              "Analogies (Mathematical & Verbal)", "Pattern (Spatial and Mathematical)",
+              "Classification", "Visual", "Logical", "Reasoning",
+              "Series (Number & Alphabet)", "Coding-Decoding", "Blood Relations",
+              "Direction Sense Test", "Ranking", "Mirror and Water Images",
+              "Paper Folding and Cutting", "Embedded Figures"
+            ]
+          },
+          "English": {
+            marksPerQ: 2,
+            topics: [
+              "Spotting Errors", "Comprehension Passage", "Antonyms", "Synonyms",
+              "Prepositions", "Articles", "Types of Verbs", "Tense Form",
+              "Narration (Direct and Indirect)", "Voices (Active and Passive)", "Modals",
+              "Confusing Words", "Subject-Verb Agreement", "Correct Spellings",
+              "Order of Words in a Sentence", "Idioms and Phrases", "Sentence Improvement",
+              "Change of Sentence as Directed", "Sentence Formation", "Types of Sentences",
+              "Phrase and Clauses", "Kinds of Noun", "Adjectives", "Interjection",
+              "Question Tags", "Adverbs", "Conjunctions", "Conditions",
+              "Comparison of Adjectives", "Personal Pronoun", "Change of Gender", "Change of Number"
+            ]
+          },
+          "General Science": {
+            marksPerQ: 2,
+            topics: [
+              "Fossil Fuel (Coal and Petroleum)", "Combustion and Flame", "Cell Structure and Function",
+              "Reproduction in Plants and Animals", "Force, Friction and Pressure", "Sound and its Basics",
+              "Reflection and Dispersion of Light", "Metals and Non-Metals", "Synthetic Fibres and Plastics",
+              "Chemical Effects of Electric Current", "Stars and Solar Systems",
+              "Pollution of Air and Water", "Global Warming", "Micro-Organisms",
+              "Some Natural Phenomenon (Lightning, Earthquake)", "How to find calorific value of fuel",
+              "Electroplating and Artificial Jewellery", "Relating to light (Eye)",
+              "Cropping Seasons", "Agricultural Practices", "Conservation of Plants and Animals",
+              "Biosphere Reserve", "National Parks and Sanctuaries",
+              "Reaching the age of Adolescence", "Changes during Puberty", "Endocrine Glands and Hormones"
+            ]
+          },
+          "Social Science": {
+            marksPerQ: 2,
+            topics: [
+              "History: Revolt of 1857", "History: Freedom Fighters & Movements", "History: Delhi Sultanate",
+              "History: Mughals", "History: Bhakti & Sufi Movements", "History: Art Changes",
+              "Geography: Resources & Sustainable Development", "Geography: Rock, Water & Wind Cycles",
+              "Geography: Soil & Minerals", "Geography: Interior of Earth", "Geography: Climate & Landforms",
+              "Geography: Forests, Grasslands & Deserts", "Geography: Transport & Communication",
+              "Geography: Natural Vegetation & Wildlife", "Geography: Industries & Human Resources",
+              "Civics: Indian Constitution & Secularism", "Civics: Parliament & Government Types/Tiers",
+              "Civics: Markets & Elections", "Civics: Health Role & Public Facilities",
+              "Civics: Panchayat System & Local Self Government", "Civics: Law & Social Justice",
+              "Civics: Judiciary & Criminal Justice", "Civics: Marginalisation"
+            ]
+          }
+        }
       },
-      "Intelligence": {
-        marksPerQ: 2,
-        topics: [
-          "Analogies (Mathematical & Verbal)", "Pattern (Spatial and Mathematical)",
-          "Classification", "Visual", "Logical", "Reasoning",
-          "Series (Number & Alphabet)", "Coding-Decoding", "Blood Relations",
-          "Direction Sense Test", "Ranking", "Mirror and Water Images",
-          "Paper Folding and Cutting", "Embedded Figures"
-        ]
-      },
-      "English": {
-        marksPerQ: 2,
-        topics: [
-          "Spotting Errors", "Comprehension Passage", "Antonyms", "Synonyms",
-          "Prepositions", "Articles", "Types of Verbs", "Tense Form",
-          "Narration (Direct and Indirect)", "Voices (Active and Passive)", "Modals",
-          "Confusing Words", "Subject-Verb Agreement", "Correct Spellings",
-          "Order of Words in a Sentence", "Idioms and Phrases", "Sentence Improvement",
-          "Change of Sentence as Directed", "Sentence Formation", "Types of Sentences",
-          "Phrase and Clauses", "Kinds of Noun", "Adjectives", "Interjection",
-          "Question Tags", "Adverbs", "Conjunctions", "Conditions",
-          "Comparison of Adjectives", "Personal Pronoun", "Change of Gender", "Change of Number"
-        ]
-      },
-      "General Science": {
-        marksPerQ: 2,
-        topics: [
-          "Fossil Fuel (Coal and Petroleum)", "Combustion and Flame", "Cell Structure and Function",
-          "Reproduction in Plants and Animals", "Force, Friction and Pressure", "Sound and its Basics",
-          "Reflection and Dispersion of Light", "Metals and Non-Metals", "Synthetic Fibres and Plastics",
-          "Chemical Effects of Electric Current", "Stars and Solar Systems",
-          "Pollution of Air and Water", "Global Warming", "Micro-Organisms",
-          "Some Natural Phenomenon (Lightning, Earthquake)", "How to find calorific value of fuel",
-          "Electroplating and Artificial Jewellery", "Relating to light (Eye)",
-          "Cropping Seasons", "Agricultural Practices", "Conservation of Plants and Animals",
-          "Biosphere Reserve", "National Parks and Sanctuaries",
-          "Reaching the age of Adolescence", "Changes during Puberty", "Endocrine Glands and Hormones"
-        ]
-      },
-      "Social Science": {
-        marksPerQ: 2,
-        topics: [
-          "History: Revolt of 1857", "History: Freedom Fighters & Movements", "History: Delhi Sultanate",
-          "History: Mughals", "History: Bhakti & Sufi Movements", "History: Art Changes",
-          "Geography: Resources & Sustainable Development", "Geography: Rock, Water & Wind Cycles",
-          "Geography: Soil & Minerals", "Geography: Interior of Earth", "Geography: Climate & Landforms",
-          "Geography: Forests, Grasslands & Deserts", "Geography: Transport & Communication",
-          "Geography: Natural Vegetation & Wildlife", "Geography: Industries & Human Resources",
-          "Civics: Indian Constitution & Secularism", "Civics: Parliament & Government Types/Tiers",
-          "Civics: Markets & Elections", "Civics: Health Role & Public Facilities",
-          "Civics: Panchayat System & Local Self Government", "Civics: Law & Social Justice",
-          "Civics: Judiciary & Criminal Justice", "Civics: Marginalisation"
-        ]
+      "VI": {
+        fullCount: 125,
+        fullTimeSec: 9000,
+        sequence: ["Mathematics", "Intelligence", "English", "General Knowledge"],
+        weights: [2, 1, 1, 1],
+        ratioNote: "Full Paper Automatically Covers All 4 Subjects in Exact Sequence: Maths (50), Intelligence (25), English (25), General Knowledge (25).",
+        subjects: {
+          "Mathematics": {
+            marksPerQ: 3,
+            topics: [
+              "Natural Numbers", "LCM and HCF", "Unitary Method", "Fractions",
+              "Ratio and Proportion", "Profit and Loss", "Simplification", "Average",
+              "Percentage", "Area and Perimeter", "Simple Interest", "Lines and Angles",
+              "Temperature", "Conversion of Units", "Roman Numerals", "Types of Angles",
+              "Circle", "Volume of Cube and Cuboids", "Prime and Composite Numbers", "Decimal Numbers"
+            ]
+          },
+          "Intelligence": {
+            marksPerQ: 2,
+            topics: [
+              "Analogies (Mathematical & Verbal)", "Pattern (Spatial and Mathematical)",
+              "Classification", "Visual & Logical Reasoning", "Series (Number & Alphabet)",
+              "Coding-Decoding", "Direction Sense Test", "Ranking", "Mirror and Water Images"
+            ]
+          },
+          "English": {
+            marksPerQ: 2,
+            topics: [
+              "Comprehension Passage", "Prepositions", "Articles", "Vocabulary",
+              "Verbs and Type", "Confusing Words", "Question Tags", "Types of Sentence",
+              "Tense Forms", "Kinds of Nouns", "Kinds of Pronouns", "Correct Spelling",
+              "Ordering of Words in Sentence", "Sentence Formation", "Antonyms & Synonyms",
+              "Adjectives", "Interjection", "Idioms and Phrases", "Singular/Plural", "Gender"
+            ]
+          },
+          "General Knowledge": {
+            marksPerQ: 2,
+            topics: [
+              "Different Types of Scientific Devices", "Icons and Symbols of India",
+              "Major Religions of India", "Art and Culture", "Defence & Armed Forces",
+              "Sports and Games", "Superlatives of India", "Solar System & Planets",
+              "National Parks & Wildlife Sanctuaries", "Freedom Fighters & National Movements"
+            ]
+          }
+        }
       }
     };
-
-    const SUBJECT_SEQUENCE = ["Mathematics", "Intelligence", "English", "General Science", "Social Science"];
 
     /* =========================================================================
        AI GENERATIVE & SUPERVISION ENGINE
        ========================================================================= */
-    class AISSEE_Supervisor {
-      constructor() {
-        this.usedQ = new Set(JSON.parse(localStorage.getItem('aissee_used_q') || '[]'));
-        this.usedA = new Set();
-        this.lastTopic = "";
+    var usedQuestionHashes = {};
+    try {
+      var savedHashes = JSON.parse(localStorage.getItem('aissee_used_q') || '[]');
+      for (var i = 0; i < savedHashes.length; i++) {
+        usedQuestionHashes[savedHashes[i]] = true;
       }
+    } catch (e) {}
 
-      hash(s) {
-        let h = 0;
-        for (let i = 0; i < s.length; i++) {
-          h = ((h << 5) - h) + s.charCodeAt(i);
-          h |= 0;
-        }
-        return String(h);
+    function hashStr(s) {
+      var h = 0;
+      for (var i = 0; i < s.length; i++) {
+        h = ((h << 5) - h) + s.charCodeAt(i);
+        h |= 0;
       }
-
-      buildQuestion(subject, topic, tier, difficulty) {
-        const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-        const shuffle = (arr) => arr.sort(() => Math.random() - 0.5);
-        let qText = "", correct = "", distractors = [], explanation = "";
-
-        if (subject === "Mathematics") {
-          if (topic.includes("Euler")) {
-            const F = rand(6, 22), V = rand(8, 26), E = F + V - 2;
-            qText = `A polyhedron has ${F} faces and ${V} vertices. Using Euler's Formula, find the number of edges.`;
-            correct = `${E}`;
-            distractors = [`${E + 2}`, `${E - 2}`, `${F + V}`];
-            explanation = `F + V - E = 2 => ${F} + ${V} - E = 2 => E = ${E}.`;
-          } else if (topic.includes("Comparing Quantities") || topic.includes("Profit")) {
-            const cp = rand(5, 30) * 200, pct = rand(10, 35), sp = cp + (cp * pct) / 100;
-            qText = `An article costing ₹${cp} is sold at a profit of ${pct}%. Find its selling price.`;
-            correct = `₹${sp}`;
-            distractors = [`₹${sp + 150}`, `₹${sp - 90}`, `₹${cp + pct * 10}`];
-            explanation = `SP = ${cp} × (100 + ${pct})/100 = ₹${sp}.`;
-          } else if (topic.includes("Pythagoras") || topic.includes("Triangles")) {
-            const k = rand(2, 11), a = 3 * k, b = 4 * k, c = 5 * k;
-            qText = `In a right-angled triangle, the perpendicular sides are ${a} cm and ${b} cm. Calculate the hypotenuse.`;
-            correct = `${c} cm`;
-            distractors = [`${c + k} cm`, `${a + b} cm`, `${c - 2} cm`];
-            explanation = `Hypotenuse = √(${a}² + ${b}²) = ${c} cm.`;
-          } else if (topic.includes("Volumes") || topic.includes("Cylinder")) {
-            const r = 7 * rand(1, 3), h = rand(4, 16), vol = Math.round((22 / 7) * r * r * h);
-            qText = `Find the volume of a right circular cylinder with radius ${r} cm and height ${h} cm (π = 22/7).`;
-            correct = `${vol} cm³`;
-            distractors = [`${vol + 154} cm³`, `${Math.round(vol / 2)} cm³`, `${vol - 88} cm³`];
-            explanation = `Volume = πr²h = (22/7) × ${r}² × ${h} = ${vol} cm³.`;
-          } else if (topic.includes("Time and Work")) {
-            const a = rand(10, 24), b = a * 2, res = ((a * b) / (a + b)).toFixed(2);
-            qText = `A finishes a task in ${a} days and B takes ${b} days. Together, how many days will they take?`;
-            correct = `${res} days`;
-            distractors = [`${(a + b) / 2} days`, `${a - 2} days`, `${(res * 1.5).toFixed(2)} days`];
-            explanation = `Time = (${a} × ${b}) / (${a} + ${b}) = ${res} days.`;
-          } else {
-            const x = rand(3, 19), m = rand(4, 13), c = rand(5, 35), rhs = m * x + c;
-            qText = `[${topic}] Solve for x: ${m}x + ${c} = ${rhs}.`;
-            correct = `x = ${x}`;
-            distractors = [`x = ${x + 2}`, `x = ${x - 1}`, `x = ${m + x}`];
-            explanation = `${m}x = ${rhs - c} => x = ${x}.`;
-          }
-        } else if (subject === "Intelligence") {
-          if (topic.includes("Series") || topic.includes("Pattern")) {
-            const s = rand(2, 10), d = rand(3, 8);
-            const n1 = s, n2 = n1 + d, n3 = n2 + 2 * d, n4 = n3 + 3 * d, ans = n4 + 4 * d;
-            qText = `Complete the series: ${n1}, ${n2}, ${n3}, ${n4}, ?`;
-            correct = `${ans}`;
-            distractors = [`${ans + d}`, `${ans - d}`, `${n4 + 3 * d}`];
-            explanation = `Step increases by +${d}, +${2 * d}, +${3 * d}, +${4 * d} => ${ans}.`;
-          } else if (topic.includes("Coding-Decoding")) {
-            const shift = rand(2, 4);
-            const words = ["ARMY", "RANK", "HERO", "FORT", "STAR", "BRAVE"];
-            const w = words[rand(0, words.length - 1)];
-            const coded = w.split('').map(ch => String.fromCharCode(ch.charCodeAt(0) + shift)).join('');
-            qText = `If each letter in "${w}" is shifted +${shift} places forward in the English alphabet, what is the code?`;
-            correct = coded;
-            distractors = [
-              w.split('').map(ch => String.fromCharCode(ch.charCodeAt(0) + shift + 1)).join(''),
-              w.split('').map(ch => String.fromCharCode(ch.charCodeAt(0) - 1)).join(''),
-              w.split('').reverse().join('')
-            ];
-            explanation = `Each letter of ${w} + ${shift} = ${coded}.`;
-          } else {
-            const top = rand(7, 25), bot = rand(9, 30), total = top + bot - 1;
-            qText = `[${topic}] In a merit row, a cadet is ${top}th from the left and ${bot}th from the right. Total cadets in row?`;
-            correct = `${total}`;
-            distractors = [`${total + 1}`, `${total - 1}`, `${top + bot + 2}`];
-            explanation = `Total = ${top} + ${bot} - 1 = ${total}.`;
-          }
-        } else if (subject === "English") {
-          const items = [
-            { q: "Choose the grammatically correct sentence:", c: "Neither the commander nor the cadets were late.", d: ["Neither the commander nor the cadets was late.", "Neither the commander or the cadets was late.", "Neither the commander nor the cadets is late."], e: "Verb agrees with the plural noun 'cadets' nearest to it." },
-            { q: "Add the right question tag: 'He rarely misses parade, ____?'", c: "does he", d: ["doesn't he", "is he", "did he"], e: "'Rarely' is negative, requiring a positive tag 'does he'." },
-            { q: "Convert to Passive Voice: 'The cadets hoisted the tricolor.'", c: "The tricolor was hoisted by the cadets.", d: ["The tricolor is hoisted by the cadets.", "The tricolor had hoisted by the cadets.", "The tricolor were hoisted by the cadets."], e: "Simple past active changes to 'was + V3'." },
-            { q: "Select the correct preposition: 'A soldier never yields ____ fear.'", c: "to", d: ["with", "from", "by"], e: "'Yield to' is the correct prepositional usage." }
-          ];
-          const p = items[rand(0, items.length - 1)];
-          qText = `[${topic}] ${p.q}`;
-          correct = p.c;
-          distractors = p.d;
-          explanation = p.e;
-        } else if (subject === "General Science") {
-          const items = [
-            { q: "Which hormone triggers the 'fight or flight' response during emergencies?", c: "Adrenaline", d: ["Insulin", "Thyroxine", "Estrogen"], e: "Adrenaline secreted by adrenal glands prepares the body for emergency action." },
-            { q: "Which instrument detects and records seismic waves during an earthquake?", c: "Seismograph", d: ["Barometer", "Anemometer", "Lactometer"], e: "Seismograph records seismic ground vibrations." },
-            { q: "Which cell organelle is known as the powerhouse of the cell?", c: "Mitochondria", d: ["Ribosome", "Lysosome", "Vacuole"], e: "Mitochondria generate cellular energy (ATP)." },
-            { q: "Why is chromium used for electroplating iron parts?", c: "It resists corrosion, prevents scratches, and gives a shiny finish", d: ["It lowers iron's melting point", "It makes iron magnetic", "It increases rusting"], e: "Chromium is non-corrosive and scratch-resistant." }
-          ];
-          const p = items[rand(0, items.length - 1)];
-          qText = `[${topic}] ${p.q}`;
-          correct = p.c;
-          distractors = p.d;
-          explanation = p.e;
-        } else {
-          const items = [
-            { q: "Who led the Revolt of 1857 in Kanpur?", c: "Nana Saheb", d: ["Kunwar Singh", "Rani Lakshmibai", "Begum Hazrat Mahal"], e: "Nana Saheb led the 1857 uprising at Kanpur." },
-            { q: "Which Article of the Indian Constitution guarantees the Right to Constitutional Remedies?", c: "Article 32", d: ["Article 14", "Article 19", "Article 21A"], e: "Article 32 allows citizens to approach the Supreme Court for enforcement of Fundamental Rights." },
-            { q: "The innermost layer of the Earth composed mainly of Nickel and Iron (NiFe) is:", c: "Core", d: ["Crust", "Mantle", "Lithosphere"], e: "The Earth's core is rich in nickel and iron." },
-            { q: "Which Constitutional Amendment gave constitutional status to Panchayati Raj?", c: "73rd Amendment Act", d: ["42nd Amendment Act", "86th Amendment Act", "101st Amendment Act"], e: "The 73rd Amendment Act (1992) established Panchayati Raj." }
-          ];
-          const p = items[rand(0, items.length - 1)];
-          qText = `[${topic}] ${p.q}`;
-          correct = p.c;
-          distractors = p.d;
-          explanation = p.e;
-        }
-
-        const options = shuffle([correct, ...distractors]);
-        return {
-          subject,
-          topic,
-          tier,
-          marks: CLASS_9_SYLLABUS[subject].marksPerQ,
-          qText,
-          options,
-          correctAnswer: correct,
-          explanation
-        };
-      }
-
-      generatePaper(count, subjectFilter, tierMode, difficulty) {
-        this.usedA.clear();
-        const paper = [];
-        let plan = [];
-
-        if (subjectFilter !== "ALL") {
-          plan.push({ subject: subjectFilter, count });
-        } else {
-          const unit = count / 6;
-          if (Number.isInteger(unit)) {
-            plan = [
-              { subject: "Mathematics", count: unit * 2 },
-              { subject: "Intelligence", count: unit * 1 },
-              { subject: "English", count: unit * 1 },
-              { subject: "General Science", count: unit * 1 },
-              { subject: "Social Science", count: unit * 1 }
-            ];
-          } else {
-            const weights = [2, 1, 1, 1, 1];
-            let used = 0;
-            SUBJECT_SEQUENCE.forEach((sub, idx) => {
-              const c = idx === 4 ? (count - used) : Math.max(1, Math.round((weights[idx] / 6) * count));
-              used += c;
-              plan.push({ subject: sub, count: c });
-            });
-          }
-        }
-
-        const getTierLabel = (i, n) => {
-          if (tierMode === "most_imp_pyq") return "Most Important PYQ";
-          const r = i / n;
-          if (r < 0.4) return "Most Important (High Probability)";
-          if (r < 0.75) return "Important (Exam Pattern)";
-          return "Regular Standard";
-        };
-
-        for (const sec of plan) {
-          const topics = [...CLASS_9_SYLLABUS[sec.subject].topics];
-          let tIdx = Math.floor(Math.random() * topics.length);
-
-          for (let i = 0; i < sec.count; i++) {
-            let topic = topics[tIdx % topics.length];
-            if (topic === this.lastTopic && topics.length > 1) {
-              tIdx++;
-              topic = topics[tIdx % topics.length];
-            }
-            this.lastTopic = topic;
-            tIdx++;
-
-            const tier = getTierLabel(i, sec.count);
-            let qObj = null;
-            for (let tries = 0; tries < 15; tries++) {
-              const cand = this.buildQuestion(sec.subject, topic, tier, difficulty);
-              const qH = this.hash(cand.qText);
-              const aH = this.hash(cand.correctAnswer);
-              if (!this.usedQ.has(qH) && !this.usedA.has(aH)) {
-                this.usedQ.add(qH);
-                this.usedA.add(aH);
-                qObj = cand;
-                break;
-              }
-            }
-            if (!qObj) qObj = this.buildQuestion(sec.subject, topic, tier, difficulty);
-            paper.push(qObj);
-          }
-        }
-
-        localStorage.setItem('aissee_used_q', JSON.stringify(Array.from(this.usedQ).slice(-600)));
-        return paper;
-      }
+      return String(h);
     }
 
-    const supervisor = new AISSEE_Supervisor();
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffleArray(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = a[i];
+        a[i] = a[j];
+        a[j] = temp;
+      }
+      return a;
+    }
+
+    function createSupervisedQuestion(classCode, subject, topic, tier, difficulty) {
+      var qText = "", correct = "", distractors = [], explanation = "";
+      var marks = SYLLABUS_DATA[classCode].subjects[subject].marksPerQ;
+
+      if (subject === "Mathematics") {
+        if (topic.indexOf("Euler") !== -1) {
+          var F = randInt(6, 22), V = randInt(8, 26), E = F + V - 2;
+          qText = "A convex polyhedron has " + F + " faces and " + V + " vertices. Using Euler's Formula, calculate the exact number of edges.";
+          correct = String(E);
+          distractors = [String(E + 2), String(E - 2), String(F + V)];
+          explanation = "By Euler's formula, F + V - E = 2 => " + F + " + " + V + " - E = 2 => E = " + E + ".";
+        } else if (topic.indexOf("Profit") !== -1 || topic.indexOf("Comparing Quantities") !== -1) {
+          var cp = randInt(5, 30) * 200, pct = randInt(10, 35), sp = cp + (cp * pct) / 100;
+          qText = "An article costing Rs. " + cp + " is sold at a profit of " + pct + "%. Find its selling price.";
+          correct = "Rs. " + sp;
+          distractors = ["Rs. " + (sp + 150), "Rs. " + (sp - 90), "Rs. " + (cp + pct * 10)];
+          explanation = "SP = " + cp + " x (100 + " + pct + ")/100 = Rs. " + sp + ".";
+        } else if (topic.indexOf("Pythagoras") !== -1 || topic.indexOf("Triangles") !== -1) {
+          var k = randInt(2, 11), a = 3 * k, b = 4 * k, c = 5 * k;
+          qText = "In a right-angled triangle, the perpendicular sides are " + a + " cm and " + b + " cm. Calculate the hypotenuse.";
+          correct = c + " cm";
+          distractors = [(c + k) + " cm", (a + b) + " cm", (c - 2) + " cm"];
+          explanation = "Hypotenuse = sqrt(" + a + "^2 + " + b + "^2) = " + c + " cm.";
+        } else if (topic.indexOf("Volumes") !== -1 || topic.indexOf("Cylinder") !== -1 || topic.indexOf("Volume") !== -1) {
+          var side = randInt(4, 14), vol = side * side * side;
+          qText = "Calculate the volume of a cube whose each edge measures " + side + " cm.";
+          correct = vol + " cm3";
+          distractors = [(6 * side * side) + " cm3", (vol + 24) + " cm3", (side * side) + " cm3"];
+          explanation = "Volume of cube = side^3 = " + side + "^3 = " + vol + " cm3.";
+        } else if (topic.indexOf("Simple Interest") !== -1) {
+          var p = randInt(10, 40) * 100, r = randInt(4, 12), t = randInt(2, 5);
+          var si = (p * r * t) / 100;
+          qText = "Find the Simple Interest on Rs. " + p + " at " + r + "% per annum for " + t + " years.";
+          correct = "Rs. " + si;
+          distractors = ["Rs. " + (si + 120), "Rs. " + (si - 60), "Rs. " + (p + si)];
+          explanation = "SI = (P x R x T)/100 = (" + p + " x " + r + " x " + t + ")/100 = Rs. " + si + ".";
+        } else {
+          var x = randInt(3, 19), m = randInt(4, 13), c = randInt(5, 35), rhs = m * x + c;
+          qText = "[" + topic + "] Solve for x: " + m + "x + " + c + " = " + rhs + ".";
+          correct = "x = " + x;
+          distractors = ["x = " + (x + 2), "x = " + (x - 1), "x = " + (m + x)];
+          explanation = m + "x = " + (rhs - c) + " => x = " + x + ".";
+        }
+      } else if (subject === "Intelligence") {
+        if (topic.indexOf("Series") !== -1 || topic.indexOf("Pattern") !== -1) {
+          var s = randInt(2, 10), d = randInt(3, 8);
+          var n1 = s, n2 = n1 + d, n3 = n2 + 2 * d, n4 = n3 + 3 * d, ans = n4 + 4 * d;
+          qText = "Complete the number series: " + n1 + ", " + n2 + ", " + n3 + ", " + n4 + ", ?";
+          correct = String(ans);
+          distractors = [String(ans + d), String(ans - d), String(n4 + 3 * d)];
+          explanation = "Differences increase by +" + d + ", +" + (2 * d) + ", +" + (3 * d) + ", +" + (4 * d) + " => " + ans + ".";
+        } else if (topic.indexOf("Coding-Decoding") !== -1) {
+          var shift = randInt(2, 4);
+          var words = ["ARMY", "RANK", "HERO", "FORT", "STAR", "BRAVE"];
+          var w = words[randInt(0, words.length - 1)];
+          var coded = "", wrong1 = "", wrong2 = "";
+          for (var j = 0; j < w.length; j++) {
+            coded += String.fromCharCode(w.charCodeAt(j) + shift);
+            wrong1 += String.fromCharCode(w.charCodeAt(j) + shift + 1);
+            wrong2 += String.fromCharCode(w.charCodeAt(j) - 1);
+          }
+          qText = "If each letter in '" + w + "' is shifted +" + shift + " places forward in the English alphabet, what is the code?";
+          correct = coded;
+          distractors = [wrong1, wrong2, w.split("").reverse().join("")];
+          explanation = "Shifting each character of " + w + " by +" + shift + " yields " + coded + ".";
+        } else {
+          var top = randInt(7, 25), bot = randInt(9, 30), total = top + bot - 1;
+          qText = "[" + topic + "] In a merit row, a cadet is " + top + "th from the left and " + bot + "th from the right. Total cadets in the row?";
+          correct = String(total);
+          distractors = [String(total + 1), String(total - 1), String(top + bot + 2)];
+          explanation = "Total = " + top + " + " + bot + " - 1 = " + total + ".";
+        }
+      } else if (subject === "English") {
+        var engBank = [
+          { q: "Choose the grammatically correct sentence:", c: "Neither the commander nor the cadets were late.", d: ["Neither the commander nor the cadets was late.", "Neither the commander or the cadets was late.", "Neither the commander nor the cadets is late."], e: "Verb agrees with the plural noun 'cadets' nearest to it." },
+          { q: "Add the right question tag: 'He rarely misses parade, ____?'", c: "does he", d: ["doesn't he", "is he", "did he"], e: "'Rarely' is negative, requiring a positive tag 'does he'." },
+          { q: "Convert to Passive Voice: 'The cadets hoisted the tricolor.'", c: "The tricolor was hoisted by the cadets.", d: ["The tricolor is hoisted by the cadets.", "The tricolor had hoisted by the cadets.", "The tricolor were hoisted by the cadets."], e: "Simple past active changes to 'was + V3'." },
+          { q: "Select the correct preposition: 'A soldier never yields ____ fear.'", c: "to", d: ["with", "from", "by"], e: "'Yield to' is the correct prepositional usage." }
+        ];
+        var ep = engBank[randInt(0, engBank.length - 1)];
+        qText = "[" + topic + "] " + ep.q;
+        correct = ep.c;
+        distractors = ep.d;
+        explanation = ep.e;
+      } else if (subject === "General Science") {
+        var sciBank = [
+          { q: "Which hormone triggers the 'fight or flight' response during emergencies?", c: "Adrenaline", d: ["Insulin", "Thyroxine", "Estrogen"], e: "Adrenaline secreted by adrenal glands prepares the body for emergency action." },
+          { q: "Which instrument detects and records seismic waves during an earthquake?", c: "Seismograph", d: ["Barometer", "Anemometer", "Lactometer"], e: "Seismograph records seismic ground vibrations." },
+          { q: "Which cell organelle is known as the powerhouse of the cell?", c: "Mitochondria", d: ["Ribosome", "Lysosome", "Vacuole"], e: "Mitochondria generate cellular energy (ATP)." },
+          { q: "Why is chromium used for electroplating iron parts?", c: "It resists corrosion, prevents scratches, and gives a shiny finish", d: ["It lowers iron's melting point", "It makes iron magnetic", "It increases rusting"], e: "Chromium is non-corrosive and scratch-resistant." }
+        ];
+        var spItem = sciBank[randInt(0, sciBank.length - 1)];
+        qText = "[" + topic + "] " + spItem.q;
+        correct = spItem.c;
+        distractors = spItem.d;
+        explanation = spItem.e;
+      } else if (subject === "General Knowledge") {
+        var gkBank = [
+          { q: "Which instrument is used to measure atmospheric pressure?", c: "Barometer", d: ["Thermometer", "Hydrometer", "Voltmeter"], e: "A barometer measures atmospheric pressure." },
+          { q: "Where is Kaziranga National Park, famous for the one-horned rhinoceros, located?", c: "Assam", d: ["Uttarakhand", "Madhya Pradesh", "Rajasthan"], e: "Kaziranga National Park is located in Assam." },
+          { q: "Which planet in our Solar System is known as the 'Red Planet'?", c: "Mars", d: ["Venus", "Jupiter", "Saturn"], e: "Mars appears reddish due to iron oxide on its surface." },
+          { q: "Who gave the famous slogan 'Jai Jawan, Jai Kisan'?", c: "Lal Bahadur Shastri", d: ["Subhas Chandra Bose", "Sardar Patel", "Bhagat Singh"], e: "Former Prime Minister Lal Bahadur Shastri coined 'Jai Jawan, Jai Kisan'." }
+        ];
+        var gkp = gkBank[randInt(0, gkBank.length - 1)];
+        qText = "[" + topic + "] " + gkp.q;
+        correct = gkp.c;
+        distractors = gkp.d;
+        explanation = gkp.e;
+      } else {
+        var sstBank = [
+          { q: "Who led the Revolt of 1857 in Kanpur?", c: "Nana Saheb", d: ["Kunwar Singh", "Rani Lakshmibai", "Begum Hazrat Mahal"], e: "Nana Saheb led the 1857 uprising at Kanpur." },
+          { q: "Which Article of the Indian Constitution guarantees the Right to Constitutional Remedies?", c: "Article 32", d: ["Article 14", "Article 19", "Article 21A"], e: "Article 32 allows citizens to approach the Supreme Court for enforcement of Fundamental Rights." },
+          { q: "The innermost layer of the Earth composed mainly of Nickel and Iron (NiFe) is:", c: "Core", d: ["Crust", "Mantle", "Lithosphere"], e: "The Earth's core is rich in nickel and iron." },
+          { q: "Which Constitutional Amendment gave constitutional status to Panchayati Raj?", c: "73rd Amendment Act", d: ["42nd Amendment Act", "86th Amendment Act", "101st Amendment Act"], e: "The 73rd Amendment Act (1992) established Panchayati Raj." }
+        ];
+        var sstp = sstBank[randInt(0, sstBank.length - 1)];
+        qText = "[" + topic + "] " + sstp.q;
+        correct = sstp.c;
+        distractors = sstp.d;
+        explanation = sstp.e;
+      }
+
+      var options = shuffleArray([correct, distractors[0], distractors[1], distractors[2]]);
+      return {
+        subject: subject,
+        topic: topic,
+        tier: tier,
+        marks: marks,
+        qText: qText,
+        options: options,
+        correctAnswer: correct,
+        explanation: explanation
+      };
+    }
+
+    function generateSupervisedPaper(classCode, count, subjectFilter, tierMode, difficulty) {
+      var classInfo = SYLLABUS_DATA[classCode];
+      var usedAnswersInPaper = {};
+      var lastTopic = "";
+      var paper = [];
+      var plan = [];
+
+      if (subjectFilter !== "ALL") {
+        plan.push({ subject: subjectFilter, count: count });
+      } else {
+        var totalWeight = 0;
+        for (var w = 0; w < classInfo.weights.length; w++) {
+          totalWeight += classInfo.weights[w];
+        }
+        var assigned = 0;
+        for (var sIdx = 0; sIdx < classInfo.sequence.length; sIdx++) {
+          var subName = classInfo.sequence[sIdx];
+          var c = (sIdx === classInfo.sequence.length - 1)
+            ? (count - assigned)
+            : Math.max(1, Math.round((classInfo.weights[sIdx] / totalWeight) * count));
+          assigned += c;
+          plan.push({ subject: subName, count: c });
+        }
+      }
+
+      for (var p = 0; p < plan.length; p++) {
+        var sec = plan[p];
+        var topics = classInfo.subjects[sec.subject].topics;
+        var tIdx = randInt(0, topics.length - 1);
+
+        for (var i = 0; i < sec.count; i++) {
+          var topic = topics[tIdx % topics.length];
+          if (topic === lastTopic && topics.length > 1) {
+            tIdx++;
+            topic = topics[tIdx % topics.length];
+          }
+          lastTopic = topic;
+          tIdx++;
+
+          var tierLabel = "Regular Standard";
+          if (tierMode === "most_imp_pyq") {
+            tierLabel = "Most Important PYQ";
+          } else {
+            var ratio = i / sec.count;
+            if (ratio < 0.4) tierLabel = "Most Important (High Probability)";
+            else if (ratio < 0.75) tierLabel = "Important (Exam Pattern)";
+          }
+
+          var qObj = null;
+          for (var tries = 0; tries < 15; tries++) {
+            var cand = createSupervisedQuestion(classCode, sec.subject, topic, tierLabel, difficulty);
+            var qH = hashStr(cand.qText);
+            var aH = hashStr(cand.correctAnswer);
+            if (!usedQuestionHashes[qH] && !usedAnswersInPaper[aH]) {
+              usedQuestionHashes[qH] = true;
+              usedAnswersInPaper[aH] = true;
+              qObj = cand;
+              break;
+            }
+          }
+          if (!qObj) {
+            qObj = createSupervisedQuestion(classCode, sec.subject, topic, tierLabel, difficulty);
+          }
+          paper.push(qObj);
+        }
+      }
+
+      try {
+        var allKeys = Object.keys(usedQuestionHashes).slice(-600);
+        localStorage.setItem('aissee_used_q', JSON.stringify(allKeys));
+      } catch (e) {}
+
+      return paper;
+    }
 
     /* =========================================================================
-       PORTAL STATE & NAVIGATION LOGIC
+       PORTAL STATE & NAVIGATION
        ========================================================================= */
-    let selectedMainMode = 'pyq'; // 'pyq' | 'ai' | 'paper'
-    let selectedQCount = 10;
-    let activeQuestions = [];
-    let userAnswers = {};
-    let currentIndex = 0;
-    let timerInterval = null;
-    let remainingSeconds = 10800;
+    var currentClass = "IX";
+    var selectedMainMode = "pyq";
+    var selectedQCount = 10;
+    var activeQuestions = [];
+    var userAnswers = {};
+    var currentIndex = 0;
+    var timerInterval = null;
+    var remainingSeconds = 10800;
 
-    const defaultBoard = [
-      { name: "Aarav Sharma", mode: "Practice Paper (150 Qs)", score: "368 / 400", acc: "92%" },
-      { name: "Divyansh Singh", mode: "Practice Paper (150 Qs)", score: "352 / 400", acc: "88%" },
-      { name: "Kabir Verma", mode: "AI Quiz (50 Qs)", score: "136 / 160", acc: "85%" }
+    var defaultBoard = [
+      { name: "Aarav Sharma", mode: "Class IX Paper", score: "368 / 400", acc: "92%" },
+      { name: "Divyansh Singh", mode: "Class IX Paper", score: "352 / 400", acc: "88%" },
+      { name: "Rohan Verma", mode: "Class VI Paper", score: "276 / 300", acc: "92%" }
     ];
 
-    function initPortal() {
-      const savedName = localStorage.getItem('aissee_cadet_name') || "";
-      const savedClass = localStorage.getItem('aissee_cadet_class') || "9";
-      if (savedName) {
-        document.getElementById('entry-name').value = savedName;
-      }
-      document.getElementById('entry-class').value = savedClass;
-
-      document.getElementById('enter-portal-btn').addEventListener('click', handleEnterPortal);
-      document.getElementById('entry-name').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') handleEnterPortal();
-      });
-
-      updateQuota();
-      renderLeaderboard();
-    }
-
     function handleEnterPortal() {
-      const nameInput = document.getElementById('entry-name').value.trim();
-      const classInput = document.getElementById('entry-class').value;
+      var nameInput = document.getElementById('entry-name').value.trim();
+      var classInput = document.getElementById('entry-class').value;
+
       if (!nameInput) {
         alert("Please enter your Cadet Name first!");
         return;
       }
 
-      localStorage.setItem('aissee_cadet_name', nameInput);
-      localStorage.setItem('aissee_cadet_class', classInput);
+      currentClass = classInput;
+      try {
+        localStorage.setItem('aissee_cadet_name', nameInput);
+        localStorage.setItem('aissee_cadet_class', classInput);
+      } catch (e) {}
 
       document.getElementById('dash-cadet-name').textContent = nameInput;
       document.getElementById('dash-cadet-class').textContent = classInput;
 
-      // Immediately hide entry screen & open main dashboard
+      // Populate subjects for chosen class
+      populateClassSubjects(classInput);
+
+      // Switch screens
       document.getElementById('entry-screen').style.display = 'none';
       document.getElementById('dashboard-screen').style.display = 'block';
 
-      startTelemetry(nameInput);
+      startTelemetry(nameInput, classInput);
     }
 
-    function startTelemetry(cadetName) {
-      const board = JSON.parse(localStorage.getItem('aissee_leaderboard') || JSON.stringify(defaultBoard));
-      const top = board[0];
-      const msgs = [
-        `Active Cadet: <strong style="color:var(--gold-light);">${cadetName}</strong> entered Class IX Portal.`,
-        `Class IX Top Performer: <strong style="color:#34d399;">${top.name}</strong> (${top.score} | ${top.acc}).`,
-        `AI Supervisor: <strong style="color:var(--gold-light);">112 Syllabus Topics</strong> verified &bull; 0% Repeat active.`
+    function populateClassSubjects(classCode) {
+      var info = SYLLABUS_DATA[classCode];
+      var subSelect = document.getElementById('subject-select');
+      subSelect.innerHTML = '<option value="ALL">All Subjects Mixed (Official Ratio)</option>';
+      for (var i = 0; i < info.sequence.length; i++) {
+        var s = info.sequence[i];
+        subSelect.innerHTML += '<option value="' + s + '">' + s + '</option>';
+      }
+
+      document.getElementById('paper-mode-desc').textContent = "Full Mock Exam (" + info.fullCount + " Qs | All Subjects)";
+      document.getElementById('paper-ratio-note').textContent = "* " + info.ratioNote;
+    }
+
+    function startTelemetry(cadetName, classCode) {
+      var board = defaultBoard;
+      try {
+        board = JSON.parse(localStorage.getItem('aissee_leaderboard') || JSON.stringify(defaultBoard));
+      } catch (e) {}
+      var top = board[0];
+      var msgs = [
+        'Active Cadet: <strong style="color:var(--gold-light);">' + cadetName + '</strong> entered Class ' + classCode + ' Portal.',
+        'Top Performer: <strong style="color:#34d399;">' + top.name + '</strong> (' + top.score + ' | ' + top.acc + ').',
+        'AI Supervisor: <strong style="color:var(--gold-light);">Class ' + classCode + ' Syllabus</strong> armed &bull; 0% Repeat active.'
       ];
-      let i = 0;
+      var idx = 0;
       document.getElementById('telemetry-msg').innerHTML = msgs[0];
-      setInterval(() => {
-        i = (i + 1) % msgs.length;
-        document.getElementById('telemetry-msg').innerHTML = msgs[i];
+      setInterval(function () {
+        idx = (idx + 1) % msgs.length;
+        document.getElementById('telemetry-msg').innerHTML = msgs[idx];
       }, 4000);
     }
 
     function selectMainMode(mode) {
       selectedMainMode = mode;
-      document.querySelectorAll('.mode-card-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('mode-btn-pyq').classList.remove('active');
+      document.getElementById('mode-btn-ai').classList.remove('active');
+      document.getElementById('mode-btn-paper').classList.remove('active');
       document.getElementById('mode-btn-' + mode).classList.add('active');
 
       // Practice Paper Mode hides Difficulty AND Subject dropdowns
@@ -1111,196 +1217,78 @@
 
     function selectQCount(num, btnEl) {
       selectedQCount = num;
-      document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
+      var btns = document.querySelectorAll('.count-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
       btnEl.classList.add('active');
     }
 
     function updateQuota() {
-      const today = new Date().toDateString();
-      const usage = JSON.parse(localStorage.getItem('aissee_daily_usage') || '{}');
-      const used = usage.date === today ? usage.count : 0;
-      document.getElementById('quota-info').textContent = `${Math.max(0, 2 - used)}/2 Full Papers Left Today`;
+      var today = new Date().toDateString();
+      var used = 0;
+      try {
+        var usage = JSON.parse(localStorage.getItem('aissee_daily_usage') || '{}');
+        used = usage.date === today ? usage.count : 0;
+      } catch (e) {}
+      document.getElementById('quota-info').textContent = Math.max(0, 2 - used) + "/2 Full Papers Left Today";
     }
 
     function openInstructions() {
-      const count = selectedMainMode === 'paper' ? 150 : selectedQCount;
-      const subText = selectedMainMode === 'paper'
-        ? `Full Practice Paper (150 Qs | All 5 Subjects in 2:1:1:1:1 Ratio)`
-        : `${selectedMainMode.toUpperCase()} Mode (${count} Qs | Subject: ${document.getElementById('subject-select').value})`;
-
-      document.getElementById('inst-summary-line').textContent = subText;
-      document.getElementById('instruction-screen').style.display = 'flex';
-    }
-
-    function closeInstructions() {
-      document.getElementById('instruction-screen').style.display = 'none';
-    }
-
-    function startActualExam() {
-      closeInstructions();
-
-      const isPaper = selectedMainMode === 'paper';
-      const count = isPaper ? 150 : selectedQCount;
-      const subjectFilter = isPaper ? "ALL" : document.getElementById('subject-select').value;
-      const tierMode = isPaper ? document.getElementById('paper-submode-select').value : "standard";
-      const difficulty = isPaper ? "Exam" : document.getElementById('difficulty-select').value;
-
-      if (isPaper) {
-        const today = new Date().toDateString();
-        const usage = JSON.parse(localStorage.getItem('aissee_daily_usage') || '{}');
-        const used = usage.date === today ? usage.count : 0;
-        if (used >= 2) {
-          alert("Daily Limit Reached: 2/2 Full Practice Papers completed today. Use PYQ or AI Quiz Mode for more drills!");
-          return;
-        }
-        localStorage.setItem('aissee_daily_usage', JSON.stringify({ date: today, count: used + 1 }));
-        updateQuota();
-      }
-
-      activeQuestions = supervisor.generatePaper(count, subjectFilter, tierMode, difficulty);
-      userAnswers = {};
-      currentIndex = 0;
-
-      document.getElementById('dashboard-screen').style.display = 'none';
-      document.getElementById('result-screen').style.display = 'none';
-      document.getElementById('exam-screen').style.display = 'block';
-
-      document.getElementById('exam-title').textContent = isPaper
-        ? `AISSEE CLASS IX PRACTICE PAPER (150 QUESTIONS)`
-        : `AISSEE CLASS IX ${selectedMainMode.toUpperCase()} (${count} QUESTIONS)`;
-
-      buildPalette();
-      renderQuestion(0);
-
-      remainingSeconds = isPaper ? 10800 : count * 72;
-      clearInterval(timerInterval);
-      timerInterval = setInterval(tickTimer, 1000);
-      tickTimer();
-    }
-
-    function tickTimer() {
-      if (remainingSeconds <= 0) {
-        clearInterval(timerInterval);
-        submitExam();
-        return;
-      }
-      remainingSeconds--;
-      const h = String(Math.floor(remainingSeconds / 3600)).padStart(2, '0');
-      const m = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
-      const s = String(remainingSeconds % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${h}:${m}:${s}`;
-    }
-
-    function buildPalette() {
-      document.getElementById('palette-grid').innerHTML = activeQuestions.map((_, i) =>
-        `<button type="button" class="pal-btn" id="pal-${i}" onclick="renderQuestion(${i})">${i + 1}</button>`
-      ).join('');
-    }
-
-    function renderQuestion(idx) {
-      currentIndex = idx;
-      const q = activeQuestions[idx];
-
-      document.getElementById('q-num-tag').textContent = `Q. ${idx + 1} / ${activeQuestions.length}`;
-      document.getElementById('q-sub-tag').textContent = q.subject;
-      document.getElementById('q-top-tag').textContent = q.topic;
-      document.getElementById('q-tier-tag').textContent = q.tier;
-      document.getElementById('q-mark-tag').textContent = `+${q.marks} Marks`;
-      document.getElementById('q-text').textContent = q.qText;
-
-      const optList = document.getElementById('options-list');
-      optList.innerHTML = '';
-      q.options.forEach((opt, oIdx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'opt-btn' + (userAnswers[idx] === opt ? ' selected' : '');
-        btn.innerHTML = `<strong>(${String.fromCharCode(65 + oIdx)})</strong> ${opt}`;
-        btn.onclick = () => selectOption(idx, opt);
-        optList.appendChild(btn);
-      });
-
-      document.querySelectorAll('.pal-btn').forEach(b => b.classList.remove('current'));
-      const curPal = document.getElementById('pal-' + idx);
-      if (curPal) curPal.classList.add('current');
-    }
-
-    function selectOption(qIdx, val) {
-      userAnswers[qIdx] = val;
-      const pal = document.getElementById('pal-' + qIdx);
-      if (pal) pal.classList.add('answered');
-      renderQuestion(qIdx);
-    }
-
-    function prevQuestion() {
-      if (currentIndex > 0) renderQuestion(currentIndex - 1);
-    }
-
-    function nextQuestion() {
-      if (currentIndex < activeQuestions.length - 1) renderQuestion(currentIndex + 1);
-    }
-
-    function submitExam() {
-      clearInterval(timerInterval);
-      let scored = 0, maxMarks = 0, correct = 0;
-      const wrongs = [];
-
-      activeQuestions.forEach((q, i) => {
-        maxMarks += q.marks;
-        if (userAnswers[i] === q.correctAnswer) {
-          scored += q.marks;
-          correct++;
-        } else {
-          wrongs.push({
-            num: i + 1,
-            subject: q.subject,
-            topic: q.topic,
-            qText: q.qText,
-            given: userAnswers[i] || "Not Attempted",
-            ans: q.correctAnswer,
-            exp: q.explanation
-          });
-        }
-      });
-
-      const pct = Math.round((correct / activeQuestions.length)
-• 100);
-const cadet = localStorage.getItem('aissee_cadet_name') || "Cadet";
-const board = JSON.parse(localStorage.getItem('aissee_leaderboard') || JSON.stringify(defaultBoard));
-board.push({
-name: cadet,
-mode: \${selectedMainMode.toUpperCase()} (\({activeQuestions.length} Qs), score: \){scored} / \({maxMarks}, acc: \){pct}%
-});
-board.sort((a, b) => parseInt(b.acc) - parseInt(a.acc));
-localStorage.setItem('aissee_leaderboard', JSON.stringify(board.slice(0, 10)));
-document.getElementById('exam-screen').style.display = 'none';
-document.getElementById('result-screen').style.display = 'block';
-document.getElementById('res-summary').textContent = Cadet: \({cadet} \vert{} Correct:\){correct}/\({activeQuestions.length} \vert{} Accuracy:\){pct}%;
-document.getElementById('res-score').textContent = scored / {maxMarks};
-document.getElementById('res-remark').textContent =
-pct >= 85 ? "OUTSTANDING OFFICER MATERIAL! Ready for National Merit." :
-pct >= 65 ? "STRONG PERFORMANCE! Review wrong answers to hit 360+." :
-"KEEP PRACTICING CADET! Consistency creates Sainik School toppers.";
-const wDiv = document.getElementById('wrong-list');
+      var info = SYLLABUS_DATA[currentClass];
+      var wDiv = document.getElementById('wrong-list');
 if (wrongs.length === 0) {
-wDiv.innerHTML = <p style="color:#34d399;">100% Accuracy! Zero mistakes made.</p>;
+wDiv.innerHTML = '100% Accuracy! Zero mistakes made.';
 } else {
-wDiv.innerHTML = wrongs.map(w => `
-Q.${w.num} • w.subject ({w.topic})
-${w.qText}
-Your Answer: ${w.given}
-Correct Answer: ${w.ans}
-Solution: ${w.exp}
-`).join('');}
+var wHtml = "";
+for (var w = 0; w < wrongs.length; w++) {
+var item = wrongs[w];
+wHtml +=
+'' +
+'Q.' + item.num + ' • ' + item.subject + ' (' + item.topic + ')' +
+'' + item.qText + '' +
+'Your Answer: ' + item.given + '' +
+'Correct Answer: ' + item.ans + '' +
+'Solution: ' + item.exp + '' +
+'';
+}
+wDiv.innerHTML = wHtml;
+}
 }
 function renderLeaderboard() {
-const board = JSON.parse(localStorage.getItem('aissee_leaderboard') || JSON.stringify(defaultBoard));
-document.getElementById('leaderboard-body').innerHTML = board.map((r, i) => `
-#${i + 1}
-${r.name}${r.mode}${r.score}${r.acc}`).join('');
+var board = defaultBoard;
+try {
+board = JSON.parse(localStorage.getItem('aissee_leaderboard') || JSON.stringify(defaultBoard));
+} catch (e) {}
+var rowsHtml = "";
+for (var i = 0; i < board.length; i++) {
+var r = board[i];
+rowsHtml +=
+'' +
+'#' + (i + 1) + '' +
+'' + r.name + '' +
+'' + r.mode + '' +
+'' + r.score + '' +
+'' + r.acc + '' +
+'';
+}
+document.getElementById('leaderboard-body').innerHTML = rowsHtml;
 }
 function backToDashboard() {
 document.getElementById('result-screen').style.display = 'none';
 document.getElementById('dashboard-screen').style.display = 'block';
+renderLeaderboard();
+}
+function initPortal() {
+try {
+var savedName = localStorage.getItem('aissee_cadet_name') || "";
+var savedClass = localStorage.getItem('aissee_cadet_class') || "IX";
+if (savedName) document.getElementById('entry-name').value = savedName;
+if (savedClass === "VI" || savedClass === "IX") {
+document.getElementById('entry-class').value = savedClass;
+}
+} catch (e) {}
+updateQuota();
 renderLeaderboard();
 }
 window.onload = initPortal;  
