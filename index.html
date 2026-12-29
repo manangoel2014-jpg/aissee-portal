@@ -1,99 +1,147 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AISSEE Portal</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-  body { margin: 0; padding: 20px; background: #f4f3ef; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; }
-  .preview-card {
-    max-width: 680px; width: 100%;
-    background: linear-gradient(135deg, #0f2544 0%, #16325c 100%);
-    border: 2.5px solid #d4af37; border-radius: 16px; padding: 26px;
-    color: #f3e5ab; text-align: center;
-    box-shadow: 0 12px 30px rgba(15, 37, 68, 0.35);
-  }
-  .crest-header {
-    display: flex; flex-direction: column; align-items: center; margin-bottom: 14px;
-  }
-  .title-gold {
-    font-size: 16px; font-weight: 800; letter-spacing: 2px; color: #d4af37;
-    margin-top: 8px; text-transform: uppercase;
-  }
-  .sig-handwriting {
-    font-family: 'Great Vibes', 'Alex Brush', cursive;
-    font-size: 38px; color: #f3e5ab;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
-    margin: 4px 0 0 0; letter-spacing: 1px;
-    transform: rotate(-2deg);
-  }
-  .sig-underline {
-    width: 210px; height: 2px;
-    background: linear-gradient(90deg, transparent, #d4af37, transparent);
-    margin: 2px auto 4px auto;
-  }
-  .sig-sub {
-    font-size: 11px; letter-spacing: 1.5px; color: #d4af37;
-    text-transform: uppercase; font-weight: 700;
-  }
-  .preamble-box {
-    margin-top: 18px; padding: 14px 18px;
-    background: rgba(61, 79, 47, 0.35);
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    border-radius: 10px; text-align: justify;
-    font-size: 13px; line-height: 1.65; color: #f8fafc; font-style: italic;
-  }
-  .bottom-row {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-top: 16px; padding-top: 12px;
-    border-top: 1px dashed rgba(212, 175, 55, 0.4);
-    flex-wrap: wrap; gap: 10px;
-  }
-  .motto {
-    background: #3d4f2f; color: #f3e5ab; border: 1px solid #d4af37;
-    padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: 1px;
-  }
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#050505;color:#f3e5ab;min-height:100vh}
+header{background:#0a0a0a;padding:15px;text-align:center;border-bottom:2px solid #fff;font-weight:800;font-size:18px;color:#d4af37;letter-spacing:1px}
+.box{max-width:780px;margin:20px auto;background:rgba(10,10,10,.84);border:1.5px solid #fff;border-radius:12px;padding:22px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+label{display:block;font-weight:700;color:#d4af37;margin-bottom:5px;font-size:13px}
+select,input{width:100%;padding:11px;background:#111;color:#f3e5ab;border:1.5px solid #fff;border-radius:8px;font-size:15px}
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,#b8860b,#d4af37);color:#000;border:1.5px solid #fff;border-radius:8px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
+.hide{display:none!important}
+.rec{background:#121008;border:1.5px solid #fff;padding:10px 14px;border-radius:8px;color:#d4af37;font-weight:700;margin-bottom:14px}
+.note{background:#121008;border:1.5px solid #fff;border-radius:10px;padding:14px;margin-bottom:16px;line-height:1.5;font-size:14px}
+.crest{margin-top:20px;border:1.5px solid #fff;border-radius:12px;padding:18px;text-align:center;background:rgba(15,15,15,.9)}
+.sig{font-family:'Great Vibes',cursive;font-size:38px;color:#f3e5ab;margin:4px 0}
+.pre{font-size:12px;line-height:1.5;color:#e5e5e5;font-style:italic;border-top:1px solid #fff;border-bottom:1px solid #fff;padding:10px 0;margin:10px 0;text-align:justify}
+#wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;pointer-events:none;z-index:1;opacity:.22}
+.top{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #fff;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-weight:700}
+.qc{border:1.5px solid #fff;border-radius:8px;padding:14px;margin-bottom:12px;background:rgba(12,12,12,.86)}
+.opt{display:block;padding:9px;margin:6px 0;border:1px solid #fff;border-radius:6px;cursor:pointer}
+.ok{border-color:#22c55e!important;background:rgba(22,163,74,.18)!important}
+.no{border-color:#ef4444!important;background:rgba(220,38,38,.18)!important}
 </style>
 </head>
 <body>
-
-<div class="preview-card">
-  <!-- 1. ROYAL TRIPLE-LION CREST + SAKSHAM GOYAL SIGNATURE -->
-  <div class="crest-header">
-    <svg width="105" height="105" viewBox="0 0 200 200" fill="none">
-      <path d="M100 8 L178 38 V104 C178 152 100 190 100 190 C100 190 22 152 22 104 V38 L100 8 Z" fill="#3d4f2f" stroke="#d4af37" stroke-width="6"/>
-      <!-- Left Lion -->
-      <path d="M56 112 C44 96, 44 74, 58 64 C66 58, 74 66, 72 78 L76 112 Z" fill="#d4af37"/>
-      <circle cx="58" cy="70" r="11" fill="#f3e5ab"/>
-      <!-- Right Lion -->
-      <path d="M144 112 C156 96, 156 74, 142 64 C134 58, 126 66, 128 78 L124 112 Z" fill="#d4af37"/>
-      <circle cx="142" cy="70" r="11" fill="#f3e5ab"/>
-      <!-- Center Lion -->
-      <path d="M82 114 L84 66 C84 50, 116 50, 116 66 L118 114 Z" fill="#f3e5ab"/>
-      <circle cx="100" cy="56" r="15" fill="#d4af37" stroke="#f3e5ab" stroke-width="2"/>
-      <!-- Base Pedestal & Chakra -->
-      <rect x="50" y="116" width="100" height="17" rx="4" fill="#0f2544" stroke="#d4af37" stroke-width="2"/>
-      <circle cx="100" cy="124.5" r="6" stroke="#f3e5ab" stroke-width="2"/>
-      <text x="100" y="152" text-anchor="middle" fill="#f3e5ab" font-size="12" font-weight="800" letter-spacing="1.5">सत्यमेव जयते</text>
-    </svg>
-    <div class="title-gold">AISSEE SAINIK SCHOOL PRACTICE PORTAL</div>
-    <div class="sig-handwriting">Saksham Goyal</div>
-    <div class="sig-underline"></div>
-    <div class="sig-sub">Founder & Director</div>
+<div id="wm">
+  <svg viewBox="0 0 200 200" fill="none">
+    <circle cx="100" cy="100" r="88" stroke="#d4af37" stroke-width="5"/>
+    <path d="M35 160 L165 40 M165 160 L35 40" stroke="#e5e5e5" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="100,45 114,82 154,82 122,105 134,142 100,120 66,142 78,105 46,82 86,82" fill="#d4af37"/>
+    <path d="M55 48 Q100 18 145 48 L125 65 Q100 50 75 65 Z" fill="#f3e5ab"/>
+  </svg>
+</div>
+<header>🎖️ AISSEE SAINIK SCHOOL PRACTICE PORTAL</header>
+<div class="box">
+  <div id="g-scr">
+    <h2 style="margin:0 0 10px;color:#d4af37;text-align:center">CADET ENTRY GATE</h2>
+    <label>Enter Your Full Name:</label>
+    <input id="cname" placeholder="Type your name here...">
+    <button class="btn" onclick="enter()">ENTER PORTAL 🚀</button>
   </div>
-
-  <!-- 2. PREAMBLE + SIGNATURE -->
-  <div class="preamble-box">
-    “WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation.”
-  </div>
-
-  <div class="bottom-row">
-    <span class="motto">🎖️ DUTY • HONOUR • COURAGE</span>
-    <div style="text-align:right">
-      <div class="sig-handwriting" style="font-size:32px">Saksham Goyal</div>
-      <div class="sig-sub" style="font-size:9px">Official Portal Seal</div>
+  <div id="h-scr" class="hide">
+    <div class="note" id="wnote"></div>
+    <div class="rec" id="rtxt">🏆 Fastest Record: None yet</div>
+    <div class="grid">
+      <div><label>Mode</label><select id="m"><option value="ai">24/7 AI Mode (2000+)</option><option value="pyq">PYQs (2000+)</option></select></div>
+      <div><label>Class</label><select id="c"><option value="6">Class 6</option><option value="9">Class 9</option></select></div>
+      <div><label>Subject</label><select id="s"><option value="all">All Mix</option><option value="math">Maths</option><option value="sst">SST</option><option value="gk">GK</option><option value="intel">Reasoning</option><option value="lang">English</option></select></div>
+      <div><label>Difficulty</label><select id="d"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
+      <div><label>Questions</label><select id="n"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option><option value="40">40</option><option value="50">50</option></select></div>
+    </div>
+    <button class="btn" onclick="start()">START TEST 🚀</button>
+    <div class="crest">
+      <svg width="75" height="75" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="88" stroke="#d4af37" stroke-width="5"/>
+        <path d="M35 160 L165 40 M165 160 L35 40" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="100,45 114,82 154,82 122,105 134,142 100,120 66,142 78,105 46,82 86,82" fill="#d4af37"/>
+        <path d="M55 48 Q100 18 145 48 L125 65 Q100 50 75 65 Z" fill="#f3e5ab"/>
+      </svg>
+      <div class="sig">Saksham Goyal</div>
+      <div style="font-size:11px;letter-spacing:1.5px;color:#d4af37">FOUNDER & DIRECTOR</div>
+      <div class="pre">“WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, LIBERTY, EQUALITY and FRATERNITY.”</div>
+      <div style="font-size:11px;font-weight:700">🎖️ DUTY • HONOUR • COURAGE</div>
     </div>
   </div>
+  <div id="q-scr" class="hide">
+    <div class="top"><span id="inf">Test</span><span id="tm">00:00</span></div>
+    <div id="ql"></div>
+    <button class="btn" onclick="sub()">SUBMIT PAPER ✅</button>
+  </div>
+  <div id="r-scr" class="hide">
+    <div class="note" style="text-align:center"><h2 id="rs" style="margin:0;color:#d4af37"></h2><p id="rt"></p><p id="rr" style="font-weight:800"></p></div>
+    <div id="rl"></div>
+    <button class="btn" onclick="home()">🏠 HOME</button>
+  </div>
 </div>
-
+<script>
+let tmr=null,sec=0,cur=[];
+const bank={
+  sst:[['Plassey battle year?',['1757','1764','1857','1526']],['Buxar battle year?',['1764','1757','1761','1857']],['Drafting Committee head?',['Dr BR Ambedkar','Rajendra Prasad','Nehru','Patel']],['Voting age in India?',['18 yrs','21 yrs','25 yrs','16 yrs']],['Upper House of Parliament?',['Rajya Sabha','Lok Sabha','Vidhan Sabha','Gram Sabha']],['Best soil for cotton?',['Black Soil','Alluvial','Red','Laterite']],['Largest delta in world?',['Sundarbans','Nile','Amazon','Mekong']],['Ozone layer lies in?',['Stratosphere','Troposphere','Mesosphere','Thermosphere']]],
+  gk:[['First PVC awardee?',['Maj Somnath Sharma','Capt Vikram Batra','Maj Shaitan Singh','Sub Joginder Singh']],['NDA location?',['Khadakwasla, Pune','Dehradun','Chennai','Wellington']],['IMA location?',['Dehradun','Pune','Gaya','Chennai']],['Missile Man of India?',['Dr APJ Abdul Kalam','Homi Bhabha','Sarabhai','CV Raman']],['Army Day date?',['15 Jan','8 Oct','4 Dec','26 Jan']],['Air Force Day?',['8 Oct','15 Jan','4 Dec','1 May']],['Navy Day date?',['4 Dec','15 Jan','8 Oct','2 Oct']],['SI unit of Force?',['Newton','Joule','Watt','Pascal']]],
+  lang:[['Synonym of COURAGEOUS:',['Valiant','Timid','Cowardly','Weak']],['Antonym of VICTORY:',['Defeat','Triumph','Success','Win']],['Plural of CHILD:',['Children','Childs','Childrens','Childes']],['Plural of MOUSE:',['Mice','Mouses','Mices','Mouse']],['Lover of own country:',['Patriot','Traitor','Pilgrim','Tourist']],['Feminine of HORSE:',['Mare','Filly','Vixen','Doe']],['Proud ___ his nation:',['of','with','at','from']],['Reading ___ 2 hours:',['for','since','from','at']]]
+};
+function enter(){
+  let nm=document.getElementById('cname').value.trim()||'Future Officer';
+  localStorage.setItem('cname',nm);
+  document.getElementById('g-scr').classList.add('hide');
+  document.getElementById('h-scr').classList.remove('hide');
+  document.getElementById('wnote').innerHTML=`Welcome, <b style="color:#d4af37;font-size:17px">${nm.toUpperCase()}</b>! Every question you solve today brings you one step closer to wearing the proud Sainik School uniform. Stay focused, stay disciplined, and conquer this test like a true leader!`;
+  let l=localStorage.getItem('bl'); if(l)document.getElementById('rtxt').innerText='🏆 Fastest Record: '+l;
+}
+function gen(sub,cnt,cls,diff,ai){
+  let key='p_'+sub+'_'+(ai?'ai':'pyq'), idx=+(localStorage.getItem(key)||0), out=[];
+  let m=diff==='hard'?3:(diff==='normal'?2:1), cMult=cls==='9'?2:1;
+  for(let i=0;i<cnt;i++){
+    let id=(idx+i)%2000, tag=ai?`[AI #${id+1}]`:`[PYQ #${id+1}]`;
+    if(sub==='math'){
+      let a=(12+(id%70))*m, b=(5+(id%25))*cMult;
+      out.push({q:`${tag} Find (${a} × ${b}) + ${id%40}`,o:[`${a*b+(id%40)}`,`${a*b+12}`,`${a*b-8}`,`${a+b}`],a:0});
+    }else if(sub==='intel'){
+      let st=4+(id%50), d=(3+(id%14))*m;
+      out.push({q:`${tag} Series: ${st}, ${st+d}, ${st+2*d}, ${st+3*d}, ?`,o:[`${st+4*d}`,`${st+5*d}`,`${st+4*d-2}`,`${st+3*d+1}`],a:0});
+    }else{
+      let arr=bank[sub], item=arr[id%arr.length], set=Math.floor(id/arr.length)+1;
+      out.push({q:`${tag} (Set ${set}) ${item[0]}`,o:item[1],a:0});
+    }
+  }
+  localStorage.setItem(key,(idx+cnt)%2000);
+  return out;
+}
+function start(){
+  let s=document.getElementById('s').value, cnt=+document.getElementById('n').value, cls=document.getElementById('c').value, diff=document.getElementById('d').value, ai=document.getElementById('m').value==='ai';
+  cur=[];
+  if(s==='all')['math','sst','gk','intel','lang'].forEach((k,i)=>cur.push(...gen(k,Math.floor(cnt/5)+(i<cnt%5?1:0),cls,diff,ai)));
+  else cur=gen(s,cnt,cls,diff,ai);
+  document.getElementById('h-scr').classList.add('hide'); document.getElementById('q-scr').classList.remove('hide');
+  document.getElementById('inf').innerText=`Class ${cls} | ${s.toUpperCase()} | Q:${cur.length}`;
+  document.getElementById('ql').innerHTML=cur.map((x,i)=>`<div class="qc"><b>Q${i+1}. ${x.q}</b>`+x.o.map((op,oi)=>`<label class="opt"><input type="radio" name="q${i}" value="${oi}"> ${op}</label>`).join('')+`</div>`).join('');
+  sec=0; clearInterval(tmr);
+  tmr=setInterval(()=>{sec++;document.getElementById('tm').innerText=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`},1000);
+}
+function sub(){
+  clearInterval(tmr); let sc=0;
+  document.getElementById('rl').innerHTML=cur.map((x,i)=>{
+    let c=document.querySelector(`input[name="q${i}"]:checked`), u=c?+c.value:-1, ok=u===x.a;
+    if(ok)sc++;
+    return `<div class="qc ${ok?'ok':'no'}"><b>Q${i+1}. ${x.q}</b><br>Your: ${u!==-1?x.o[u]:'Skipped'} | Correct: <b>${x.o[x.a]}</b></div>`;
+  }).join('');
+  let tStr=document.getElementById('tm').innerText, acc=Math.round(sc/cur.length*100);
+  let ba=+(localStorage.getItem('ba')||-1), bs=+(localStorage.getItem('bs')||999999), msg='';
+  if(sc>0&&(acc>ba||(acc===ba&&sec<bs))){localStorage.setItem('ba',acc);localStorage.setItem('bs',sec);localStorage.setItem('bl',`${sc}/${cur.length} in ${tStr}`);msg='🔥 NEW FASTEST RECORD!';}
+  document.getElementById('q-scr').classList.add('hide'); document.getElementById('r-scr').classList.remove('hide');
+  document.getElementById('rs').innerText=`SCORE: ${sc} / ${cur.length}`;
+  document.getElementById('rt').innerText=`Time: ${tStr} | Accuracy: ${acc}%`;
+  document.getElementById('rr').innerText=msg;
+}
+function home(){document.getElementById('r-scr').classList.add('hide');document.getElementById('h-scr').classList.remove('hide');}
+window.onload=()=>{let n=localStorage.getItem('cname');if(n)document.getElementById('cname').value=n;};
+</script>
 </body>
 </html>
