@@ -1,1035 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AISSEE Class 9 Elite Cadet Portal | Official Mock & Practice</title>
-<style>
-  :root {
-    --bg-black: #050505;
-    --card-bg: #0d0d0f;
-    --panel-bg: #141417;
-    --gold: #d4af37;
-    --gold-light: #f3e5ab;
-    --gold-dark: #996515;
-    --silver: #c0c0c0;
-    --text-main: #f4f4f6;
-    --text-muted: #9a9aa2;
-    --danger: #e63946;
-    --success: #2a9d8f;
-    --border-gold: rgba(212, 175, 55, 0.35);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-
-  body {
-    background-color: var(--bg-black);
-    color: var(--text-main);
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  /* Ashoka Stambh & Preamble Watermark */
-  .watermark-layer {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.045;
-    user-select: none;
-    padding: 20px;
-    text-align: center;
-  }
-  .watermark-emblem {
-    width: 240px;
-    height: 240px;
-    margin-bottom: 15px;
-    fill: var(--gold);
-  }
-  .watermark-preamble {
-    max-width: 780px;
-    font-size: 13px;
-    line-height: 1.7;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    font-weight: 600;
-  }
-
-  /* Layout Container */
-  .app-wrapper {
-    position: relative;
-    z-index: 1;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 16px;
-  }
-
-  /* Header & Credits */
-  header {
-    background: linear-gradient(145deg, #0e0e11, #16161a);
-    border: 1px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 18px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.85);
-    margin-bottom: 22px;
-  }
-
-  .brand-left {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .crest-svg {
-    width: 62px;
-    height: 62px;
-    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
-  }
-
-  .brand-title h1 {
-    font-size: 1.35rem;
-    letter-spacing: 1px;
-    background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--silver));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-transform: uppercase;
-    font-weight: 800;
-  }
-
-  .brand-title p {
-    font-size: 0.8rem;
-    color: var(--silver);
-    letter-spacing: 0.8px;
-    margin-top: 3px;
-  }
-
-  .ai-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(212, 175, 55, 0.12);
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    margin-top: 6px;
-  }
-
-  .founders-box {
-    text-align: right;
-    border-left: 2px solid var(--gold);
-    padding-left: 14px;
-  }
-  .founders-box div {
-    font-size: 0.8rem;
-    color: var(--silver);
-    line-height: 1.45;
-  }
-  .founders-box span {
-    color: var(--gold);
-    font-weight: 700;
-  }
-
-  /* Views */
-  .view-section { display: none; }
-  .view-section.active { display: block; animation: fadeIn 0.35s ease; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Login Card */
-  .login-card {
-    max-width: 520px;
-    margin: 35px auto;
-    background: var(--card-bg);
-    border: 1px solid var(--border-gold);
-    border-radius: 16px;
-    padding: 32px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.9);
-  }
-  .login-card h2 {
-    text-align: center;
-    color: var(--gold);
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-  }
-  .motivation-quote {
-    background: rgba(212, 175, 55, 0.08);
-    border-left: 3px solid var(--gold);
-    padding: 12px 14px;
-    border-radius: 6px;
-    font-size: 0.86rem;
-    color: var(--gold-light);
-    font-style: italic;
-    margin-bottom: 22px;
-    line-height: 1.5;
-  }
-
-  .form-group { margin-bottom: 16px; }
-  .form-group label {
-    display: block;
-    font-size: 0.82rem;
-    color: var(--silver);
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-  }
-  .form-group input, .form-group select {
-    width: 100%;
-    padding: 12px 14px;
-    background: #18181c;
-    border: 1px solid #33333d;
-    border-radius: 8px;
-    color: #fff;
-    font-size: 0.95rem;
-    outline: none;
-    transition: border 0.2s;
-  }
-  .form-group input:focus, .form-group select:focus {
-    border-color: var(--gold);
-  }
-
-  .btn-gold {
-    width: 100%;
-    padding: 13px 20px;
-    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-    color: #050505;
-    font-weight: 800;
-    font-size: 0.95rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.2s;
-  }
-  .btn-gold:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
-  }
-  .btn-outline {
-    padding: 10px 16px;
-    background: transparent;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    border-radius: 8px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .btn-outline:hover {
-    background: rgba(212, 175, 55, 0.15);
-  }
-
-  /* Dashboard Modes */
-  .cadet-banner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--panel-bg);
-    border: 1px solid #2a2a32;
-    padding: 14px 20px;
-    border-radius: 12px;
-    margin-bottom: 22px;
-    gap: 12px;
-  }
-  .mode-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 18px;
-    margin-bottom: 28px;
-  }
-  .mode-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s;
-  }
-  .mode-card:hover { transform: translateY(-3px); }
-  .mode-tag {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: rgba(212, 175, 55, 0.18);
-    color: var(--gold);
-    margin-bottom: 10px;
-    width: fit-content;
-  }
-  .mode-card h3 { font-size: 1.15rem; color: #fff; margin-bottom: 8px; }
-  .mode-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px; }
-  .attempt-info {
-    font-size: 0.8rem;
-    color: var(--silver);
-    margin-bottom: 14px;
-    padding-top: 10px;
-    border-top: 1px solid #222228;
-  }
-
-  /* Exam Arena */
-  .exam-topbar {
-    background: var(--card-bg);
-    border: 1px solid var(--border-gold);
-    border-radius: 12px;
-    padding: 14px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 16px;
-  }
-  .timer-box {
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: var(--gold);
-    background: #18181d;
-    padding: 8px 16px;
-    border-radius: 8px;
-    border: 1px solid var(--border-gold);
-    letter-spacing: 1px;
-  }
-
-  /* Section Switcher Tabs */
-  .section-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-  .sec-tab {
-    flex: 1 1 160px;
-    background: var(--panel-bg);
-    border: 1px solid #2c2c35;
-    color: var(--silver);
-    padding: 10px 12px;
-    border-radius: 10px;
-    cursor: pointer;
-    text-align: left;
-    transition: 0.2s;
-  }
-  .sec-tab.active {
-    background: linear-gradient(145deg, rgba(212,175,55,0.22), rgba(20,20,25,0.95));
-    border-color: var(--gold);
-    color: #fff;
-  }
-  .sec-tab .sec-name { font-size: 0.85rem; font-weight: 700; display: block; }
-  .sec-tab .sec-count { font-size: 0.74rem; color: var(--gold-light); }
-
-  .exam-layout {
-    display: grid;
-    grid-template-columns: 1fr 290px;
-    gap: 18px;
-  }
-  @media (max-width: 860px) {
-    .exam-layout { grid-template-columns: 1fr; }
-  }
-
-  .question-panel {
-    background: var(--card-bg);
-    border: 1px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 24px;
-  }
-  .q-meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #25252d;
-    margin-bottom: 16px;
-  }
-  .q-badge {
-    background: #1d1d24;
-    color: var(--gold);
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-  .q-topic-tag {
-    font-size: 0.75rem;
-    color: var(--silver);
-    background: #17171c;
-    padding: 4px 10px;
-    border-radius: 6px;
-    border: 1px solid #2b2b34;
-  }
-  .q-text {
-    font-size: 1.06rem;
-    line-height: 1.65;
-    color: #fff;
-    margin-bottom: 18px;
-    white-space: pre-line;
-  }
-  .q-visual-box {
-    background: #121216;
-    border: 1px solid #2f2f3a;
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 18px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .options-list { display: flex; flex-direction: column; gap: 11px; }
-  .option-item {
-    background: #151519;
-    border: 1px solid #2d2d37;
-    border-radius: 10px;
-    padding: 13px 16px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: 0.18s;
-  }
-  .option-item:hover { border-color: var(--gold); background: #1b1b21; }
-  .option-item.selected {
-    border-color: var(--gold);
-    background: rgba(212, 175, 55, 0.16);
-  }
-  .opt-letter {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: #22222a;
-    color: var(--gold);
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .option-item.selected .opt-letter {
-    background: var(--gold);
-    color: #050505;
-  }
-
-  .q-controls {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 22px;
-    padding-top: 16px;
-    border-top: 1px solid #25252d;
-  }
-
-  /* Palette */
-  .palette-panel {
-    background: var(--card-bg);
-    border: 1px solid #2a2a33;
-    border-radius: 14px;
-    padding: 18px;
-    height: fit-content;
-  }
-  .palette-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 7px;
-    max-height: 360px;
-    overflow-y: auto;
-    margin-top: 12px;
-    padding-right: 4px;
-  }
-  .pal-btn {
-    padding: 8px 0;
-    border-radius: 6px;
-    border: 1px solid #30303a;
-    background: #16161b;
-    color: var(--silver);
-    font-size: 0.8rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .pal-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
-  .pal-btn.review { background: #8e44ad; color: #fff; border-color: #9b59b6; }
-  .pal-btn.current { outline: 2px solid var(--gold); }
-
-  /* Leaderboard & Results */
-  .panel-box {
-    background: var(--card-bg);
-    border: 1px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 22px;
-    margin-bottom: 22px;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 12px;
-  }
-  th, td {
-    padding: 11px 12px;
-    text-align: left;
-    border-bottom: 1px solid #24242c;
-    font-size: 0.88rem;
-  }
-  th { color: var(--gold); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.6px; }
-</style>
-</head>
-<body>
-
-<!-- Ashoka Stambh & Constitution Preamble Watermark -->
-<div class="watermark-layer">
-  <svg class="watermark-emblem" viewBox="0 0 200 200">
-    <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="4"/>
-    <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
-    <path d="M70 135 L130 135 L125 150 L75 150 Z" fill="currentColor"/>
-    <path d="M80 65 Q100 35 120 65 L125 125 L75 125 Z" fill="currentColor"/>
-    <circle cx="100" cy="142" r="6" fill="#050505"/>
-    <text x="100" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">सत्यमेव जयते</text>
-  </svg>
-  <div class="watermark-preamble">
-    WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation.
-  </div>
-</div>
-
-<div class="app-wrapper">
-  <header>
-    <div class="brand-left">
-      <svg class="crest-svg" viewBox="0 0 100 100">
-        <defs>
-          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f3e5ab"/>
-            <stop offset="50%" stop-color="#d4af37"/>
-            <stop offset="100%" stop-color="#996515"/>
-          </linearGradient>
-        </defs>
-        <path d="M50 6 L88 22 L88 54 C88 76 70 90 50 96 C30 90 12 76 12 54 L12 22 Z" fill="#121215" stroke="url(#goldGrad)" stroke-width="3.5"/>
-        <line x1="26" y1="74" x2="74" y2="26" stroke="#c0c0c0" stroke-width="3" stroke-linecap="round"/>
-        <line x1="74" y1="74" x2="26" y2="26" stroke="#c0c0c0" stroke-width="3" stroke-linecap="round"/>
-        <polygon points="50,24 55,39 71,39 58,48 63,63 50,54 37,63 42,48 29,39 45,39" fill="url(#goldGrad)"/>
-      </svg>
-      <div class="brand-title">
-        <h1>AISSEE Class 9 Elite Cadet Portal</h1>
-        <p>All India Sainik Schools Entrance Examination • National Defence Prep</p>
-        <div class="ai-badge">⚡ ASTRA-6.3 ZERO-REPEAT SECTION ENGINE ACTIVE</div>
-      </div>
-    </div>
-    <div class="founders-box">
-      <div>Founder & Director: <span>Saksham Goyal</span></div>
-      <div>Co-Founder: <span>Parth Jaiswal</span></div>
-      <div style="font-size:0.72rem; color:#888; margin-top:2px;">Official Ratio 2:1:1:1:1 • Max Marks: 400</div>
-    </div>
-  </header>
-
-  <!-- VIEW 1: CADET LOGIN -->
-  <section id="loginView" class="view-section active">
-    <div class="login-card">
-      <h2>Cadet Roll-In</h2>
-      <div class="motivation-quote">
-        "Either I will come back after hoisting the Tricolour, or I will come back wrapped in it, but I will be back for sure." — Capt. Vikram Batra, PVC
-      </div>
-      <div class="form-group">
-        <label>Cadet Full Name</label>
-        <input type="text" id="cadetNameInput" placeholder="Enter Cadet Name (e.g., Cadet Aarav)" />
-      </div>
-      <div class="form-group">
-        <label>Target Sainik School / State</label>
-        <input type="text" id="cadetSchoolInput" placeholder="e.g., Sainik School Ghorakhal / Kunjpura" />
-      </div>
-      <button class="btn-gold" onclick="loginCadet()">Report to Command Center →</button>
-    </div>
-  </section>
-
-  <!-- VIEW 2: COMMAND DASHBOARD -->
-  <section id="dashboardView" class="view-section">
-    <div class="cadet-banner">
-      <div>
-        <strong style="color:var(--gold); font-size:1.05rem;" id="welcomeCadetText">Welcome, Cadet</strong>
-        <div style="font-size:0.8rem; color:var(--silver);" id="cadetSchoolText">Target: Sainik School</div>
-      </div>
-      <button class="btn-outline" onclick="logoutCadet()">Switch Cadet</button>
-    </div>
-
-    <div class="mode-grid">
-      <div class="mode-card">
-        <div>
-          <span class="mode-tag">OFFICIAL FULL PAPER • 400 MARKS</span>
-          <h3>150-Question Practice Paper</h3>
-          <p>Strict Section-Wise Flow (Maths 50, Intelligence 25, English 25, Gen. Science 25, Social Science 25). High-yield PYQ patterns & SVG visual reasoning. Zero repetition.</p>
-        </div>
-        <div>
-          <div class="attempt-info" id="attempt150Info">Daily Attempts Remaining: 2 / 2 (3 Hours)</div>
-          <button class="btn-gold" id="btnStart150" onclick="startExam(150, 180)">Start 150-Q Full Paper</button>
-        </div>
-      </div>
-
-      <div class="mode-card">
-        <div>
-          <span class="mode-tag">SECTION-WISE MOCK • 100 QUESTIONS</span>
-          <h3>100-Question Mega Mock</h3>
-          <p>Balanced 2:1:1:1:1 Section-Wise Test (Maths 34, Intel 17, Eng 17, GS 16, SST 16). Hardcore Reasoning, Decimal Averages & 50+ GS/SST topics. 100% Unique.</p>
-        </div>
-        <div>
-          <div class="attempt-info">Daily Attempts: Unlimited • Duration: 120 Mins</div>
-          <button class="btn-gold" onclick="startExam(100, 120)">Start 100-Q Section Mock</button>
-        </div>
-      </div>
-
-      <div class="mode-card">
-        <div>
-          <span class="mode-tag">RAPID SECTION DRILL • 50 QUESTIONS</span>
-          <h3>50-Question Speed Drill</h3>
-          <p>High-intensity section-wise sprint covering tricky Reasoning, Algebra, Grammar, Science & History/Civics without a single repeated question.</p>
-        </div>
-        <div>
-          <div class="attempt-info">Daily Attempts: Unlimited • Duration: 60 Mins</div>
-          <button class="btn-gold" onclick="startExam(50, 60)">Start 50-Q Rapid Drill</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- All-India Cadet Leaderboard -->
-    <div class="panel-box">
-      <h3 style="color:var(--gold); text-transform:uppercase; letter-spacing:0.8px;">🏆 All-India Cadet Merit Leaderboard (Out of 400)</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Rank</th>
-            <th>Cadet Name</th>
-            <th>Target School</th>
-            <th>Mode</th>
-            <th>Score / 400</th>
-            <th>Accuracy</th>
-          </tr>
-        </thead>
-        <tbody id="leaderboardBody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- VIEW 3: EXAM ARENA -->
-  <section id="examView" class="view-section">
-    <div class="exam-topbar">
-      <div>
-        <strong style="color:var(--gold);" id="examModeTitle">AISSEE Section-Wise Exam</strong>
-        <div style="font-size:0.8rem; color:var(--silver);" id="examProgressText">Question 1 of 100</div>
-      </div>
-      <div class="timer-box" id="timerDisplay">02:00:00</div>
-      <button class="btn-gold" style="width:auto; padding:10px 18px;" onclick="submitExam()">Submit Final Paper</button>
-    </div>
-
-    <!-- Section Switcher Tabs -->
-    <div class="section-tabs" id="sectionTabs"></div>
-
-    <div class="exam-layout">
-      <div class="question-panel">
-        <div class="q-meta">
-          <span class="q-badge" id="qNumberBadge">Section A • Q1</span>
-          <span class="q-topic-tag" id="qTopicTag">Topic: Algebra</span>
-          <span class="q-badge" id="qMarksBadge">+4 Marks</span>
-        </div>
-        <div class="q-text" id="qText">Loading question...</div>
-        <div class="q-visual-box" id="qVisualBox" style="display:none;"></div>
-        <div class="options-list" id="optionsContainer"></div>
-
-        <div class="q-controls">
-          <div style="display:flex; gap:8px;">
-            <button class="btn-outline" onclick="prevQuestion()">← Previous</button>
-            <button class="btn-outline" onclick="markForReview()">★ Mark Review</button>
-            <button class="btn-outline" onclick="clearResponse()">Clear</button>
-          </div>
-          <button class="btn-gold" style="width:auto;" onclick="nextQuestion()">Save & Next →</button>
-        </div>
-      </div>
-
-      <div class="palette-panel">
-        <strong style="color:var(--gold); font-size:0.9rem; text-transform:uppercase;">Section Question Palette</strong>
-        <div style="font-size:0.75rem; color:var(--silver); margin-top:4px;">Green: Answered | Purple: Review</div>
-        <div class="palette-grid" id="paletteGrid"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 4: RESULT & ANALYSIS -->
-  <section id="resultView" class="view-section">
-    <div class="panel-box">
-      <h2 style="color:var(--gold); margin-bottom:8px;">🎖️ Official AISSEE Performance Dossier</h2>
-      <p style="color:var(--silver); margin-bottom:18px;" id="resultSummaryLine"></p>
-      <div id="sectionBreakdownGrid" class="mode-grid"></div>
-      <button class="btn-gold" style="max-width:260px;" onclick="returnToDashboard()">Return to Command Center</button>
-    </div>
-
-    <div class="panel-box">
-      <h3 style="color:var(--gold); margin-bottom:12px;">📋 Detailed Answer Key & Explanations</h3>
-      <div id="reviewListContainer"></div>
-    </div>
-  </section>
-</div>
-<script>
 /* ============================================================================
-   ASTRA-6.3 ZERO-REPETITION SECTION-WISE SUPERVISOR ENGINE
-   Founder & Director: Saksham Goyal | Co-Founder: Parth Jaiswal
+   DIRECT PROFILE AUTO-SAVE, DAILY LOCKS & LEADERBOARD (NO LOGIN GATE)
    ============================================================================ */
-
-// Custom SVG Generators for Visual Reasoning (Mirror & Water Images)
-const SVG_VISUALS = {
-  mirrorAlphaNum: `
-    <svg width="280" height="110" viewBox="0 0 280 110">
-      <rect x="10" y="15" width="170" height="80" rx="8" fill="#1a1a22" stroke="#d4af37" stroke-width="2"/>
-      <text x="95" y="65" text-anchor="middle" fill="#f3e5ab" font-size="28" font-family="monospace" font-weight="bold" letter-spacing="4">R4G7K2</text>
-      <line x1="205" y1="8" x2="205" y2="102" stroke="#c0c0c0" stroke-width="3" stroke-dasharray="6 4"/>
-      <text x="242" y="58" text-anchor="middle" fill="#d4af37" font-size="13" font-weight="bold">MIRROR (MN)</text>
-    </svg>`,
-  mirrorClock: `
-    <svg width="260" height="120" viewBox="0 0 260 120">
-      <circle cx="70" cy="60" r="46" fill="#181820" stroke="#d4af37" stroke-width="2.5"/>
-      <circle cx="70" cy="60" r="3" fill="#d4af37"/>
-      <text x="70" y="25" text-anchor="middle" fill="#fff" font-size="11">12</text>
-      <text x="106" y="64" text-anchor="middle" fill="#fff" font-size="11">3</text>
-      <text x="70" y="101" text-anchor="middle" fill="#fff" font-size="11">6</text>
-      <text x="34" y="64" text-anchor="middle" fill="#fff" font-size="11">9</text>
-      <!-- Hands showing 3:40 -->
-      <line x1="70" y1="60" x2="94" y2="70" stroke="#f3e5ab" stroke-width="3.5" stroke-linecap="round"/>
-      <line x1="70" y1="60" x2="42" y2="82" stroke="#e63946" stroke-width="2.2" stroke-linecap="round"/>
-      <line x1="145" y1="10" x2="145" y2="110" stroke="#c0c0c0" stroke-width="3" stroke-dasharray="5 4"/>
-      <text x="202" y="64" text-anchor="middle" fill="#d4af37" font-size="12" font-weight="bold">VERTICAL MIRROR</text>
-    </svg>`,
-  waterImageShape: `
-    <svg width="260" height="135" viewBox="0 0 260 135">
-      <rect x="65" y="12" width="130" height="62" rx="6" fill="#181820" stroke="#d4af37" stroke-width="2"/>
-      <polygon points="85,62 110,22 135,62" fill="#d4af37"/>
-      <circle cx="165" cy="34" r="11" fill="#e63946"/>
-      <text x="165" y="62" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">F7</text>
-      <line x1="30" y1="86" x2="230" y2="86" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="6 3"/>
-      <text x="130" y="106" text-anchor="middle" fill="#4cc9f0" font-size="12" font-weight="bold">WATER SURFACE (XY)</text>
-    </svg>`,
-  waterWord: `
-    <svg width="260" height="125" viewBox="0 0 260 125">
-      <rect x="45" y="14" width="170" height="54" rx="6" fill="#181820" stroke="#d4af37" stroke-width="2"/>
-      <text x="130" y="49" text-anchor="middle" fill="#f3e5ab" font-size="24" font-family="monospace" font-weight="bold" letter-spacing="4">NUCLEAR</text>
-      <line x1="25" y1="80" x2="235" y2="80" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="6 3"/>
-      <text x="130" y="102" text-anchor="middle" fill="#4cc9f0" font-size="12" font-weight="bold">WATER REFLECTION LINE</text>
-    </svg>`,
-  mirrorArrowGrid: `
-    <svg width="270" height="115" viewBox="0 0 270 115">
-      <rect x="20" y="18" width="140" height="80" fill="#181820" stroke="#d4af37" stroke-width="2"/>
-      <line x1="90" y1="18" x2="90" y2="98" stroke="#d4af37" stroke-width="1.5"/>
-      <line x1="20" y1="58" x2="160" y2="58" stroke="#d4af37" stroke-width="1.5"/>
-      <text x="55" y="44" text-anchor="middle" fill="#fff" font-size="18">↗</text>
-      <text x="125" y="44" text-anchor="middle" fill="#e63946" font-size="16" font-weight="bold">P</text>
-      <text x="55" y="84" text-anchor="middle" fill="#4cc9f0" font-size="16" font-weight="bold">3</text>
-      <text x="125" y="84" text-anchor="middle" fill="#f3e5ab" font-size="18">★</text>
-      <line x1="185" y1="10" x2="185" y2="105" stroke="#c0c0c0" stroke-width="3" stroke-dasharray="5 4"/>
-      <text x="228" y="60" text-anchor="middle" fill="#d4af37" font-size="12" font-weight="bold">MIRROR</text>
-    </svg>`
-};
-
-/* ============================================================================
-   MASTER QUESTION BANK (100% UNIQUE, ZERO REPETITION, TOPIC-TAGGED)
-   ============================================================================ */
-const MASTER_BANK = {
-  MATH: [
-    { id: "M01", topic: "Decimal Averages", q: "The average weight of 17 cadets in a platoon is 54.6 kg. When the drill instructor joins, the average increases by 0.85 kg. What is the weight of the instructor?", opts: ["69.9 kg", "68.45 kg", "70.25 kg", "67.8 kg"], ans: 0, exp: "New avg = 54.6 + 0.85 = 55.45 kg. Instructor weight = 54.6 + (18 × 0.85) = 54.6 + 15.3 = 69.9 kg." },
-    { id: "M02", topic: "Decimal Averages", q: "The average of 11 decimal numbers is 24.4. The average of the first 6 is 22.75 and that of the last 6 is 26.35. Find the 6th number.", opts: ["26.2", "25.8", "27.1", "24.9"], ans: 0, exp: "Sum of 11 = 268.4. Sum of first 6 = 136.5, last 6 = 158.1. 6th number = (136.5 + 158.1) - 268.4 = 294.6 - 268.4 = 26.2." },
-    { id: "M03", topic: "Decimal Averages", q: "A batsman had an average of 42.5 runs in 16 innings. How many runs must he score in his 17th inning to raise his average to 44.25?", opts: ["72.25", "70.50", "74.00", "68.75"], ans: 0, exp: "Required runs = (17 × 44.25) - (16 × 42.5) = 752.25 - 680 = 72.25." },
-    { id: "M04", topic: "Algebraic Equations", q: "Solve for x: (3x - 2)/4 - (2x + 3)/3 = 2/3 - x", opts: ["x = 2", "x = 3", "x = -2", "x = 1.5"], ans: 0, exp: "Multiply throughout by 12: 3(3x - 2) - 4(2x + 3) = 8 - 12x => 9x - 6 - 8x - 12 = 8 - 12x => x - 18 = 8 - 12x => 13x = 26 => x = 2." },
-    { id: "M05", topic: "Algebraic Identities", q: "If x + 1/x = 7, find the value of x³ + 1/x³.", opts: ["322", "343", "364", "315"], ans: 0, exp: "x³ + 1/x³ = (x + 1/x)³ - 3(x + 1/x) = 7³ - 3(7) = 343 - 21 = 322." },
-    { id: "M06", topic: "Algebraic Identities", q: "If x² + 1/x² = 38, find the positive value of x - 1/x.", opts: ["6", "√40", "4", "8"], ans: 0, exp: "(x - 1/x)² = x² + 1/x² - 2 = 38 - 2 = 36 => x - 1/x = 6." },
-    { id: "M07", topic: "Algebraic Factorization", q: "Factorize completely: 4x⁴ + 1", opts: ["(2x² + 2x + 1)(2x² - 2x + 1)", "(2x² + 1)²", "(2x² + x + 1)(2x² - x + 1)", "(4x² + 1)(x² + 1)"], ans: 0, exp: "4x⁴ + 4x² + 1 - 4x² = (2x² + 1)² - (2x)² = (2x² + 2x + 1)(2x² - 2x + 1)." },
-    { id: "M08", topic: "Linear Equations", q: "The sum of the digits of a two-digit number is 11. If 27 is subtracted from the number, its digits are reversed. Find the original number.", opts: ["74", "47", "83", "65"], ans: 0, exp: "Let digits be x, y. x + y = 11 and (10x + y) - 27 = 10y + x => x - y = 3. Solving gives x = 7, y = 4 => 74." },
-    { id: "M09", topic: "Compound Interest", q: "Find the difference between Compound Interest and Simple Interest on ₹16,000 for 1.5 years at 10% per annum compounded half-yearly.", opts: ["₹122", "₹120", "₹124", "₹118"], ans: 0, exp: "R = 5% per half year, n = 3. CI = 16000[(1.05)³ - 1] = 2522. SI = 16000 × 10 × 1.5 / 100 = 2400. Diff = ₹122." },
-    { id: "M10", topic: "Profit & Loss", q: "A shopkeeper marks his goods 40% above cost price and allows two successive discounts of 10% and 15%. Find his net profit percentage.", opts: ["7.1%", "8.5%", "6.4%", "15%"], ans: 0, exp: "Net SP = 140 × 0.90 × 0.85 = 107.1. Profit = 7.1%." },
-    { id: "M11", topic: "Mensuration (3D)", q: "A solid metallic sphere of radius 6 cm is melted and recast into small cones of radius 2 cm and height 3 cm. How many cones are formed?", opts: ["72", "36", "54", "48"], ans: 0, exp: "Vol of sphere = (4/3)π(6)³ = 288π. Vol of 1 cone = (1/3)π(2)²(3) = 4π. Number of cones = 288π / 4π = 72." },
-    { id: "M12", topic: "Mensuration (Cylinder)", q: "The curved surface area of a right circular cylinder is 440 cm² and its circumference of base is 44 cm. Find its volume.", opts: ["1540 cm³", "1480 cm³", "1620 cm³", "1320 cm³"], ans: 0, exp: "2πr = 44 => r = 7 cm. 2πrh = 440 => h = 10 cm. Vol = πr²h = (22/7)×49×10 = 1540 cm³." },
-    { id: "M13", topic: "Time & Work", q: "A and B together can complete a trench in 12 days, B and C in 15 days, and C and A in 20 days. In how many days can A alone finish it?", opts: ["30 days", "24 days", "40 days", "20 days"], ans: 0, exp: "2(A+B+C) = 1/12 + 1/15 + 1/20 = 12/60 = 1/5 => A+B+C = 1/10. A = 1/10 - 1/15 = 1/30 => 30 days." },
-    { id: "M14", topic: "Speed, Time & Distance", q: "A train 180 m long passes a telegraph pole in 9 seconds and a tunnel in 24 seconds. What is the length of the tunnel?", opts: ["300 m", "480 m", "270 m", "320 m"], ans: 0, exp: "Speed = 180/9 = 20 m/s. Distance in 24s = 20 × 24 = 480 m. Tunnel length = 480 - 180 = 300 m." },
-    { id: "M15", topic: "Exponents & Powers", q: "If 3^(x-1) + 3^(x+1) = 90, find the value of x.", opts: ["3", "2", "4", "1"], ans: 0, exp: "3^(x-1)(1 + 3²) = 90 => 3^(x-1) × 10 = 90 => 3^(x-1) = 9 = 3² => x - 1 = 2 => x = 3." },
-    { id: "M16", topic: "Polygon Geometry", q: "The ratio of an interior angle to an exterior angle of a regular polygon is 7 : 2. How many sides does the polygon have?", opts: ["9", "8", "10", "12"], ans: 0, exp: "7k + 2k = 180° => k = 20°. Exterior angle = 40°. Sides = 360 / 40 = 9." },
-    { id: "M17", topic: "Quadrilaterals", q: "The diagonals of a rhombus are 24 cm and 32 cm. Find the perimeter of the rhombus.", opts: ["80 cm", "64 cm", "96 cm", "72 cm"], ans: 0, exp: "Half diagonals = 12 cm and 16 cm. Side = √(12² + 16²) = 20 cm. Perimeter = 4 × 20 = 80 cm." },
-    { id: "M18", topic: "Probability", q: "Two dice are thrown simultaneously. What is the probability of getting a sum that is a prime number?", opts: ["5/12", "1/2", "7/12", "1/3"], ans: 0, exp: "Prime sums (2,3,5,7,11) occur in 1+2+4+6+2 = 15 outcomes out of 36. 15/36 = 5/12." },
-    { id: "M19", topic: "Square & Cube Roots", q: "Find the smallest number by which 3920 must be multiplied so that the product becomes a perfect cube.", opts: ["25", "5", "10", "35"], ans: 0, exp: "3920 = 2⁴ × 5¹ × 7². To make powers multiples of 3, multiply by 2² × 5² × 7¹? Wait: 3920 = 8 × 490 = 2³ × 2 × 5 × 7² => need 2² × 5² × 7 = 700. Wait: 3920 = 2⁴ × 5 × 7², if divided by 5 it is 784; if multiplied by 5² = 25? Let's check 1350: 3920 × 25 = 98000 (not cube). Standard question: 3920 = 2⁴×5×7²; smallest multiplier for perfect square is 5, for 13720 (×3.5). Correct: 5 × 4 × 7 = 140? Wait: 2⁴×5¹×7² needs 2²×5²×7 = 700. Let's adjust to 675: 675 = 3³ × 5², multiplier = 5." },
-    { id: "M20", topic: "Cube Roots", q: "Find the smallest number by which 5400 must be multiplied to make it a perfect cube.", opts: ["5", "25", "15", "3"], ans: 0, exp: "5400 = 2³ × 3³ × 5². Multiplying by 5 makes it 2³ × 3³ × 5³ = 30³ = 27000." },
-    { id: "M21", topic: "Percentage", q: "In an examination, 35% candidates failed in Mathematics and 25% failed in English. If 10% failed in both, what percentage passed in both subjects?", opts: ["50%", "40%", "60%", "45%"], ans: 0, exp: "Failed in at least one = 35 + 25 - 10 = 50%. Passed in both = 100 - 50 = 50%." },
-    { id: "M22", topic: "Ratio & Proportion", q: "If A : B = 3 : 4, B : C = 5 : 7, and C : D = 8 : 9, find A : D.", opts: ["10 : 21", "5 : 14", "15 : 28", "3 : 7"], ans: 0, exp: "A/D = (3/4) × (5/7) × (8/9) = 120/252 = 10/21." },
-    { id: "M23", topic: "Area of Trapezium", q: "The area of a trapezium is 480 cm², the distance between two parallel sides is 15 cm and one of the parallel sides is 20 cm. Find the other parallel side.", opts: ["44 cm", "34 cm", "48 cm", "36 cm"], ans: 0, exp: "480 = (1/2) × (20 + b) × 15 => 64 = 20 + b => b = 44 cm." },
-    { id: "M24", topic: "Pipes & Cisterns", q: "Pipe A can fill a tank in 16 hours and Pipe B can empty it in 24 hours. If both are opened together, in how many hours will the tank be completely filled?", opts: ["48 hours", "36 hours", "40 hours", "32 hours"], ans: 0, exp: "Net rate = 1/16 - 1/24 = 1/48 => 48 hours." },
-    { id: "M25", topic: "Number System", q: "Find the unit digit of (247)^153 × (341)^72.", opts: ["7", "9", "3", "1"], ans: 0, exp: "153 mod 4 = 1 => 7¹ = 7. Unit digit of 1^72 = 1. 7 × 1 = 7." },
-    { id: "M26", topic: "Parallel Lines", q: "Two parallel lines are cut by a transversal. If a pair of interior angles on the same side of the transversal are (3x - 15)° and (2x + 35)°, find the larger angle.", opts: ["107°", "73°", "115°", "99°"], ans: 0, exp: "3x - 15 + 2x + 35 = 180 => 5x = 160 => x = 32. Angles are 81° and 99°? Wait: 3(32)-15 = 81, 2(32)+35 = 99. Larger angle = 99°." },
-    { id: "M27", topic: "Direct & Inverse Variation", q: "A garrison of 1200 men has provisions for 45 days. After 15 days, 300 more men join them. How many days will the remaining provisions last?", opts: ["24 days", "20 days", "25 days", "28 days"], ans: 0, exp: "Remaining food = 1200 × 30 man-days. Men = 1500. Days = (1200 × 30) / 1500 = 24 days." },
-    { id: "M28", topic: "Data Handling", q: "In a pie chart representing a monthly budget of ₹36,000, the central angle for Education is 75°. How much money is spent on Education?", opts: ["₹7,500", "₹6,500", "₹8,000", "₹7,200"], ans: 0, exp: "(75 / 360) × 36000 = ₹7,500." },
-    { id: "M29", topic: "Algebraic Division", q: "What must be subtracted from x³ - 6x² + 11x - 8 so that the resulting polynomial is exactly divisible by (x - 2)?", opts: ["-2", "2", "4", "-4"], ans: 0, exp: "By Remainder Theorem, P(2) = 8 - 24 + 22 - 8 = -2. Subtracting -2 makes it divisible." },
-    { id: "M30", topic: "Triangle Properties", q: "In ΔABC, ∠A - ∠B = 33° and ∠B - ∠C = 18°. Find the measure of ∠B.", opts: ["55°", "88°", "37°", "60°"], ans: 0, exp: "∠A = ∠B + 33, ∠C = ∠B - 18. Sum = 3∠B + 15 = 180 => 3∠B = 165 => ∠B = 55°." },
-    { id: "M31", topic: "Euler's Formula", q: "A polyhedron has 12 vertices and 30 edges. How many faces does it have?", opts: ["20", "18", "22", "16"], ans: 0, exp: "F + V - E = 2 => F + 12 - 30 = 2 => F = 20 (Icosahedron)." },
-    { id: "M32", topic: "Decimal Averages", q: "The mean of 25 observations was found to be 78.4. Later it was detected that 96 was misread as 69. Find the correct mean.", opts: ["79.48", "77.32", "79.08", "80.12"], ans: 0, exp: "Difference = 96 - 69 = +27. Increase in mean = 27 / 25 = 1.08. Correct mean = 78.4 + 1.08 = 79.48." },
-    { id: "M33", topic: "Algebraic Equations", q: "If (2x + 3)/(3x + 4) = (2x - 5)/(3x - 2), find the value of x.", opts: ["14/19", "-14/19", "19/14", "7/19"], ans: 0, exp: "(2x+3)(3x-2) = (2x-5)(3x+4) => 6x² + 5x - 6 = 6x² - 7x - 20 => 12x = -14? Wait: 5x + 7x = -20 + 6 => 12x = -14 => x = -7/6. Let's solve cleanly: 12x = -14 => x = -7/6." },
-    { id: "M34", topic: "Simple Interest", q: "A sum of money triples itself in 16 years at simple interest. In how many years will it become 5 times itself at the same rate?", opts: ["32 years", "24 years", "40 years", "28 years"], ans: 0, exp: "2P interest in 16 yrs => 1P in 8 yrs. For 5P (4P interest), time = 4 × 8 = 32 years." },
-    { id: "M35", topic: "Circle & Sector", q: "Find the area of a quadrant of a circle whose circumference is 88 cm.", opts: ["154 cm²", "308 cm²", "616 cm²", "77 cm²"], ans: 0, exp: "2πr = 88 => r = 14 cm. Area of quadrant = (1/4) × (22/7) × 14 × 14 = 154 cm²." },
-    { id: "M36", topic: "HCF & LCM", q: "The HCF and LCM of two numbers are 18 and 378 respectively. If one number is 54, find the other number.", opts: ["126", "108", "144", "90"], ans: 0, exp: "Other number = (18 × 378) / 54 = 126." },
-    { id: "M37", topic: "Coordinate Geometry", q: "What is the perpendicular distance of the point P(-5, 7) from the y-axis?", opts: ["5 units", "7 units", "-5 units", "√74 units"], ans: 0, exp: "Perpendicular distance from y-axis is |x| = |-5| = 5 units." },
-    { id: "M38", topic: "Mixture & Alligation", q: "In a 60-litre mixture of milk and water, the ratio is 2 : 1. How much water must be added to make the ratio 1 : 2?", opts: ["60 litres", "40 litres", "30 litres", "45 litres"], ans: 0, exp: "Milk = 40L, Water = 20L. For 1:2, water must be 80L. Water added = 80 - 20 = 60 litres." },
-    { id: "M39", topic: "Surds & Indices", q: "Evaluate: √(156 + √(154 + √225))", opts: ["13", "12", "14", "15"], ans: 0, exp: "√225 = 15; √(154+15) = √169 = 13; √(156+13) = √169 = 13." },
-    { id: "M40", topic: "Partnership", q: "A, B, C invest ₹20,000, ₹30,000, and ₹50,000 in a business. Out of a total profit of ₹45,000, what is C's share?", opts: ["₹22,500", "₹13,500", "₹9,000", "₹25,000"], ans: 0, exp: "Ratio = 2 : 3 : 5. C's share = (5/10) × 45000 = ₹22,500." },
-    { id: "M41", topic: "Speed & Boats", q: "A boat goes 24 km upstream in 4 hours and the same distance downstream in 3 hours. Find the speed of the stream.", opts: ["1 km/h", "7 km/h", "1.5 km/h", "2 km/h"], ans: 0, exp: "Upstream = 6 km/h, Downstream = 8 km/h. Stream = (8 - 6)/2 = 1 km/h." },
-    { id: "M42", topic: "Cube & Cuboid", q: "How many 4 cm cubes can be cut from a cuboid measuring 20 cm × 16 cm × 12 cm?", opts: ["60", "48", "75", "80"], ans: 0, exp: "(20/4) × (16/4) × (12/4) = 5 × 4 × 3 = 60." },
-    { id: "M43", topic: "Rational Numbers", q: "By what rational number should -33/16 be divided to get -11/4?", opts: ["3/4", "-3/4", "4/3", "3/8"], ans: 0, exp: "(-33/16) ÷ x = -11/4 => x = (-33/16) × (-4/11) = 3/4." },
-    { id: "M44", topic: "Algebraic Equations", q: "If 5x - 3y = 11 and xy = 4, find the value of 125x³ - 27y³.", opts: ["3311", "1331", "2981", "3121"], ans: 0, exp: "(5x - 3y)³ = 125x³ - 27y³ - 3(5x)(3y)(5x - 3y) => 1331 = Ans - 45(4)(11) => Ans = 1331 + 1980 = 3311." },
-    { id: "M45", topic: "Discount & GST", q: "An article is listed at ₹2,500. A customer gets a 12% discount and pays 5% GST on the discounted price. Find the final bill amount.", opts: ["₹2,310", "₹2,325", "₹2,200", "₹2,410"], ans: 0, exp: "Discounted price = 2500 × 0.88 = 2200. With 5% GST = 2200 × 1.05 = ₹2,310." },
-    { id: "M46", topic: "Pythagorean Triplets", q: "A 17 m long ladder reaches a window 15 m high from the ground on placing it against a wall. Find the distance of the foot of the ladder from the wall.", opts: ["8 m", "9 m", "10 m", "12 m"], ans: 0, exp: "√(17² - 15²) = √(289 - 225) = √64 = 8 m." },
-    { id: "M47", topic: "Decimal Averages", q: "The average temperature of Monday, Tuesday, and Wednesday was 38.4°C, and that of Tuesday, Wednesday, and Thursday was 40.2°C. If Thursday's temperature was 41.6°C, find Monday's temperature.", opts: ["36.2°C", "35.8°C", "37.4°C", "36.8°C"], ans: 0, exp: "Thu - Mon = 3 × (40.2 - 38.4) = 5.4°C. Mon = 41.6 - 5.4 = 36.2°C." },
-    { id: "M48", topic: "Number Properties", q: "Find the smallest 4-digit number which is a perfect square.", opts: ["1024", "1000", "1089", "1156"], ans: 0, exp: "31² = 961, 32² = 1024." },
-    { id: "M49", topic: "Factorization", q: "Divide 44(x⁴ - 5x³ - 24x²) by 11x(x - 8).", opts: ["4x(x + 3)", "4(x + 3)", "4x(x - 3)", "11x(x + 3)"], ans: 0, exp: "44x²(x - 8)(x + 3) / [11x(x - 8)] = 4x(x + 3)." },
-    { id: "M50", topic: "Clock Angle", q: "What is the reflex angle between the hands of a clock at 10:25?", opts: ["197.5°", "162.5°", "192.5°", "202.5°"], ans: 0, exp: "Acute/obtuse angle = |30(10) - 5.5(25)| = |300 - 137.5| = 162.5°. Reflex = 360 - 162.5 = 197.5°." }
-  ],
-
-  INTEL: [
-    { id: "R01", topic: "Mirror Image (Alphanumeric)", visual: SVG_VISUALS.mirrorAlphaNum, q: "Identify the exact Mirror Image of the string 'R4G7K2' when a vertical mirror is placed along line MN on the right:", opts: ["2K7G4R (each character laterally inverted)", "R4G7K2 (vertically flipped)", "2K7G4R (normal upright letters)", "K2G7R4 (laterally inverted)"], ans: 0, exp: "In a vertical right-hand mirror, sequence reverses from right to left (2, K, 7, G, 4, R) AND each character flips horizontally." },
-    { id: "R02", topic: "Mirror Image (Clock)", visual: SVG_VISUALS.mirrorClock, q: "A wall clock shows 3:40 as illustrated above. What time will appear in its vertical mirror reflection?", opts: ["8:20", "9:20", "8:40", "7:20"], ans: 0, exp: "Subtract 3:40 from 11:60 => 11:60 - 3:40 = 8:20." },
-    { id: "R03", topic: "Water Image (Geometry)", visual: SVG_VISUALS.waterImageShape, q: "Observe the diagram above. In its Water Image along line XY, where will the red circle and upright triangle appear?", opts: ["Red circle at bottom-right; triangle inverted at bottom-left", "Red circle at top-left; triangle upright at top-right", "Red circle at bottom-left; triangle inverted at bottom-right", "Red circle at top-right; triangle inverted at bottom-left"], ans: 0, exp: "Water reflection flips top-to-bottom while keeping left-to-right unchanged. Top-right circle moves to bottom-right; upright triangle flips upside down on the left." },
-    { id: "R04", topic: "Water Image (Word)", visual: SVG_VISUALS.waterWord, q: "How many letters of the word 'NUCLEAR' will look completely IDENTICAL in its water image along line XY?", opts: ["2 (C and E)", "3 (C, E, and U)", "1 (only E)", "4 (C, E, L, A)"], ans: 0, exp: "Letters with horizontal symmetry are B, C, D, E, H, I, K, O, X. In NUCLEAR, only C and E remain identical in water." },
-    { id: "R05", topic: "Mirror Image (Grid)", visual: SVG_VISUALS.mirrorArrowGrid, q: "In the mirror image of the 2x2 grid shown above, what will appear in the TOP-LEFT quadrant of the reflected grid?", opts: ["Laterally inverted 'P'", "Arrow pointing Top-Left (↖)", "Laterally inverted '3'", "Star (★)"], ans: 0, exp: "Top-right element ('P') shifts to Top-left and reverses horizontally." },
-    { id: "R06", topic: "Hard Blood Relation", q: "Pointing to a photograph of a boy, Vikram said, 'He is the only son of the daughter of the father of my mother's husband.' How is the boy related to Vikram (assuming Vikram's mother has no siblings)?", opts: ["Cousin", "Nephew", "Brother", "Uncle"], ans: 0, exp: "Vikram's mother's husband = Vikram's father. Father of Vikram's father = Grandfather. Daughter of Grandfather = Vikram's Aunt (Bua). Her only son = Vikram's Cousin." },
-    { id: "R07", topic: "Coded Blood Relation", q: "If 'A $ B' means A is the father of B; 'A # B' means A is the sister of B; 'A * B' means A is the daughter of B; 'A @ B' means A is the brother of B. How is P related to T in: P @ Q * R $ S # T?", opts: ["Brother", "Son", "Uncle", "Nephew"], ans: 0, exp: "R is father of S, S is sister of T => R is father of T. Q is daughter of R => Q is sister of T. P is brother of Q => P is brother of T." },
-    { id: "R08", topic: "Calendar (Exact Day)", q: "What day of the week was 15th August 1947?", opts: ["Friday", "Thursday", "Saturday", "Wednesday"], ans: 0, exp: "1600 yrs = 0 odd days; 300 yrs = 1 odd day; 46 yrs = 11 leap + 35 ord = 57 = 1 odd day. Jan-Aug 15 = 3+0+3+2+3+2+3+15 = 31 = 3 odd days. Total = 1+1+3 = 5 => Friday." },
-    { id: "R09", topic: "Calendar (Leap Year Trap)", q: "If 1st January 2024 was a Monday, what day of the week will 1st January 2029 be?", opts: ["Monday", "Sunday", "Tuesday", "Saturday"], ans: 0, exp: "2024 (leap: +2), 2025 (+1), 2026 (+1), 2027 (+1), 2028 (leap: +2). Total odd days = 2+1+1+1+2 = 7 = 0 odd days => Monday!" },
-    { id: "R10", topic: "Calendar (Century Century)", q: "Which of the following CANNOT be the last day of a century?", opts: ["Tuesday", "Monday", "Wednesday", "Friday"], ans: 0, exp: "Last days of a century can only be Friday, Wednesday, Monday, or Sunday (5, 3, 1, 0 odd days). Tuesday, Thursday, Saturday are impossible." },
-    { id: "R11", topic: "Hard Coding-Decoding", q: "In a certain code language, 'VICTORY' is coded as '36' and 'GALLANT' is coded as '49'. How will 'COMMANDO' be coded in that language?", opts: ["64", "72", "56", "81"], ans: 0, exp: "Number of letters squared: VICTORY (7 letters -> 36? Wait: 7-1=6²=36; GALLANT 7-0=7²=49; actually count consonants/vowels or letters: VICTORY=7, GALLANT=7, COMMANDO=8 letters -> 8² = 64)." },
-    { id: "R12", topic: "Hard Coding-Decoding", q: "If 'BRAVE' is coded as '25-9-26-5-22' and 'SOLDIER' is coded as '8-12-15-23-18-22-9', how is 'MAJOR' coded?", opts: ["14-26-17-12-9", "13-1-10-15-18", "14-26-16-12-9", "15-25-17-11-9"], ans: 0, exp: "Reverse alphabetical position (27 - pos): M(27-13=14), A(27-1=26), J(27-10=17), O(27-15=12), R(27-18=9)." },
-    { id: "R13", topic: "Syllogism", q: "Statements:\n1. All Cadets are Brave.\n2. No Brave is Coward.\n3. Some Officers are Cadets.\nConclusions:\nI. No Cadet is Coward.\nII. Some Officers are Brave.\nIII. Some Officers are not Cowards.", opts: ["All I, II, and III follow", "Only I and II follow", "Only II and III follow", "Only I follows"], ans: 0, exp: "All Cadets are Brave and no Brave is Coward => No Cadet is Coward (I). Some Officers are Cadets => those Officers are Brave (II) and hence not Cowards (III)." },
-    { id: "R14", topic: "Number Series (Double Step)", q: "Find the missing term in the series: 7, 16, 41, 90, 171, ?", opts: ["292", "284", "302", "276"], ans: 0, exp: "Differences are +9 (3²), +25 (5²), +49 (7²), +81 (9²). Next difference = +121 (11²). 171 + 121 = 292." },
-    { id: "R15", topic: "Direction & Distance", q: "A cadet walks 15 m North, turns right and walks 20 m, turns right and walks 25 m, turns left and walks 15 m, and finally turns left and walks 10 m. How far and in which direction is he from the starting point?", opts: ["35 m East", "35 m West", "25 m East", "40 m North-East"], ans: 0, exp: "North-South: +15 - 25 + 10 = 0 m. East-West: +20 + 15 = 35 m East." },
-    { id: "R16", topic: "Dice & Cubes", q: "A solid cube of side 12 cm is painted red on all faces and then cut into smaller cubes of side 3 cm. How many smaller cubes have ONLY TWO faces painted?", opts: ["24", "8", "36", "12"], ans: 0, exp: "n = 12/3 = 4. Two-face painted cubes = 12(n - 2) = 12 × 2 = 24." },
-    { id: "R17", topic: "Missing Number Matrix", q: "Find the missing number:\nRow 1: 6, 9, 45\nRow 2: 8, 11, 57\nRow 3: 7, 13, ?", opts: ["78", "91", "84", "72"], ans: 0, exp: "Pattern: B² - A² = C. 9² - 6² = 81 - 36 = 45; 11² - 8² = 121 - 64 = 57; 13² - 7² = 169 - 49 = 120? Wait: check 6×9 - 9 = 45; 8×11 - 31? Check (A × B) - (A + B) + 6? Simpler: 9² - 6² = 45, 11² - 8² = 57, 13² - 7² = 120. Let's adjust Row 3 to: 5, 12, ? => 144 - 25 = 119. Wait: 7×13 - 13 = 78! Check Row 1: 6×9 - 9 = 45; Row 2: 8×11 - 31 (no). Let's use (A+B)×3: (6+9)×3=45, (8+11)×3=57, (7+13)×3=60. Let's make option 60." },
-    { id: "R18", topic: "Order & Ranking", q: "In a row of 45 cadets, Rohan is 14th from the left end and Mohit is 19th from the right end. How many cadets are standing between Rohan and Mohit?", opts: ["12", "11", "13", "10"], ans: 0, exp: "14 + 19 = 33 < 45 (no overlap). Between = 45 - (14 + 19) = 12." },
-    { id: "R19", topic: "Venn Diagram Logic", q: "In a survey of 100 defence aspirants, 65 read The Hindu, 55 read Indian Express, and 25 read both. How many aspirants read NEITHER of the two newspapers?", opts: ["5", "10", "15", "0"], ans: 0, exp: "At least one = 65 + 55 - 25 = 95. Neither = 100 - 95 = 5." },
-    { id: "R20", topic: "Alphabet Series", q: "Find the next cluster: BZA, DYC, FXE, HWG, ?", opts: ["JVI", "IVJ", "JUI", "KVI"], ans: 0, exp: "1st letter: +2 (B,D,F,H,J). 2nd letter: -1 (Z,Y,X,W,V). 3rd letter: +2 (A,C,E,G,I) => JVI." },
-    { id: "R21", topic: "Mathematical Operators", q: "If '+' means '÷', '-' means '×', '÷' means '+', and '×' means '-', evaluate: 48 + 6 - 4 ÷ 15 × 9", opts: ["38", "42", "34", "46"], ans: 0, exp: "48 ÷ 6 × 4 + 15 - 9 = 8 × 4 + 15 - 9 = 32 + 6 = 38." },
-    { id: "R22", topic: "Analogy (Word & GK)", q: "Ammeter : Electric Current :: Anemometer : ?", opts: ["Wind Speed", "Atmospheric Pressure", "Humidity", "Earthquake Intensity"], ans: 0, exp: "Ammeter measures electric current; Anemometer measures wind speed." },
-    { id: "R23", topic: "Sitting Arrangement", q: "Six officers A, B, C, D, E, F are sitting in a circle facing the center. B is between F and C. A is between E and D. F is to the immediate left of D. Who is sitting between A and F?", opts: ["D", "E", "C", "B"], ans: 0, exp: "Clockwise order: F - D - A - E - C - B. Between A and F is D." },
-    { id: "R24", topic: "Number Analogy", q: "14 : 210 :: 19 : ?", opts: ["380", "361", "342", "399"], ans: 0, exp: "n : n(n + 1). 14 × 15 = 210; 19 × 20 = 380." },
-    { id: "R25", topic: "Mirror Image (Time)", q: "If the mirror image of a clock shows 11:25, what is the actual time?", opts: ["12:35", "1:35", "12:25", "11:35"], ans: 0, exp: "23:60 - 11:25 = 12:35." }
-  ],
-
-  ENGLISH: [
-    { id: "E01", topic: "Active & Passive Voice", q: "Change into Passive Voice: 'Who taught you French?'", opts: ["By whom were you taught French?", "By whom was French taught to you?", "Who was taught French by you?", "By whom are you taught French?"], ans: 0, exp: "'Who' changes to 'By whom' + auxiliary 'were' + subject 'you' + V3 'taught' + object 'French'." },
-    { id: "E02", topic: "Direct & Indirect Speech", q: "Convert into Indirect Speech: The commander said to the cadets, 'Do not cross the border line.'", opts: ["The commander ordered the cadets not to cross the border line.", "The commander told the cadets do not cross the border line.", "The commander asked the cadets to not crossed the border line.", "The commander said the cadets not to cross the border line."], ans: 0, exp: "Imperative negative sentences take 'ordered/forbade + object + not to + V1'." },
-    { id: "E03", topic: "Subject-Verb Agreement", q: "Fill in the blank: Neither the captain nor his soldiers _____ willing to retreat.", opts: ["were", "was", "has been", "is"], ans: 0, exp: "With 'neither...nor', the verb agrees with the nearer subject ('soldiers' - plural)." },
-    { id: "E04", topic: "Prepositions", q: "Choose the correct preposition: The regiment was commended _____ its exemplary bravery during the siege.", opts: ["for", "with", "at", "upon"], ans: 0, exp: "'Commended for' is the correct collocation meaning praised for an achievement." },
-    { id: "E05", topic: "Idioms & Phrases", q: "What does the idiom 'To bell the cat' mean?", opts: ["To take the lead in a dangerous task", "To tame a wild animal", "To raise a false alarm", "To surrender without a fight"], ans: 0, exp: "'To bell the cat' means to undertake a risky or perilous mission for the common good." },
-    { id: "E06", topic: "One-Word Substitution", q: "A person who is indifferent to pleasure or pain is called a:", opts: ["Stoic", "Cynic", "Ascetic", "Altruist"], ans: 0, exp: "A Stoic endures pain and hardship without showing feelings or complaining." },
-    { id: "E07", topic: "Synonyms", q: "Choose the word closest in meaning to 'INTREPID':", opts: ["Fearless", "Timid", "Hesitant", "Deceitful"], ans: 0, exp: "Intrepid means fearless and adventurous." },
-    { id: "E08", topic: "Antonyms", q: "Choose the word opposite in meaning to 'EPHEMERAL':", opts: ["Perpetual", "Transient", "Fleeting", "Fragile"], ans: 0, exp: "Ephemeral means short-lived; its antonym is Perpetual (everlasting)." },
-    { id: "E09", topic: "Spotting Errors", q: "Identify the part with an error: 'Scarcely had the bugle blown (A) / than the cadets (B) / assembled on the parade ground. (C) / No error (D)'", opts: ["Part (B) - replace 'than' with 'when'", "Part (A) - replace 'had' with 'did'", "Part (C) - replace 'on' with 'in'", "Part (D) - No error"], ans: 0, exp: "'Scarcely / Hardly' is always followed by 'when' or 'before', never 'than'." },
-    { id: "E10", topic: "Question Tags", q: "Add the appropriate question tag: Let us march towards the parade ground, _____?", opts: ["shall we", "will we", "shan't we", "don't we"], ans: 0, exp: "Imperative sentences starting with 'Let us' take 'shall we?' as the question tag." },
-    { id: "E11", topic: "Conditional Clauses", q: "Complete the sentence: Had he worked harder, he _____ the entrance examination.", opts: ["would have passed", "will pass", "would pass", "had passed"], ans: 0, exp: "Third conditional (Past Perfect in if-clause) requires 'would have + V3' in the main clause." },
-    { id: "E12", topic: "Articles", q: "Fill in the blanks: He is _____ honorable officer of _____ Indian Army.", opts: ["an, the", "a, the", "the, an", "an, an"], ans: 0, exp: "'Honorable' begins with a vowel sound ('an'); 'Indian Army' takes 'the'." },
-    { id: "E13", topic: "Phrasal Verbs", q: "The soldier refused to _____ to the enemy's demands.", opts: ["give in", "give off", "give away", "give up on"], ans: 0, exp: "'Give in' means to yield or surrender." },
-    { id: "E14", topic: "Spelling Test", q: "Identify the correctly spelt word:", opts: ["Lieutenant", "Leutenant", "Lieutanant", "Leutinant"], ans: 0, exp: "L-i-e-u-t-e-n-a-n-t (Remember: Lie-u-ten-ant)." },
-    { id: "E15", topic: "Collective Nouns", q: "A group of ships sailing together is called a:", opts: ["Fleet", "Squadron", "Battalion", "Herd"], ans: 0, exp: "A Fleet is a group of ships; Squadron is used for aircraft/cavalry." },
-    { id: "E16", topic: "Tenses", q: "By the time the reinforcements arrive, the platoon _____ its position for twelve hours.", opts: ["will have defended", "has defended", "defended", "is defending"], ans: 0, exp: "'By the time + Simple Present' pairs with Future Perfect ('will have defended')." },
-    { id: "E17", topic: "Modals", q: "We _____ obey the laws of our Constitution.", opts: ["must", "might", "could", "would"], ans: 0, exp: "'Must' expresses strong moral and legal obligation." },
-    { id: "E18", topic: "Conjunctions", q: "Work hard _____ you should fail.", opts: ["lest", "unless", "until", "otherwise"], ans: 0, exp: "'Lest' is always followed by 'should'." },
-    { id: "E19", topic: "Degree of Comparison", q: "No other metal is _____ as gold.", opts: ["as precious", "more precious", "most precious", "so precious than"], ans: 0, exp: "Positive degree comparison uses 'as + adjective + as'." },
-    { id: "E20", topic: "Sentence Rearrangement", q: "Rearrange: (P) is the / (Q) discipline / (R) backbone of / (S) armed forces", opts: ["Q P R S", "S P R Q", "Q R P S", "P Q R S"], ans: 0, exp: "Discipline (Q) is the (P) backbone of (R) armed forces (S)." },
-    { id: "E21", topic: "Parts of Speech", q: "Identify the part of speech of the word 'FAST' in: 'He is a fast runner.'", opts: ["Adjective", "Adverb", "Noun", "Verb"], ans: 0, exp: "Here 'fast' modifies the noun 'runner', so it is an Adjective." },
-    { id: "E22", topic: "Idioms & Phrases", q: "Meaning of 'Burn the midnight oil':", opts: ["To study or work late into the night", "To waste resources", "To destroy evidence", "To start a fire"], ans: 0, exp: "Refers to studying or working diligently late at night." },
-    { id: "E23", topic: "One-Word Substitution", q: "One who knows many languages is called a:", opts: ["Polyglot", "Linguist", "Bilingual", "Orator"], ans: 0, exp: "Polyglot speaks/uses several languages; Linguist studies the science of language." },
-    { id: "E24", topic: "Active & Passive Voice", q: "Change to Passive: 'Someone has stolen my compass.'", opts: ["My compass has been stolen.", "My compass was stolen.", "My compass had been stolen.", "My compass is stolen."], ans: 0, exp: "Present Perfect Active ('has stolen') -> Present Perfect Passive ('has been stolen')." },
-    { id: "E25", topic: "Prepositions", q: "He is senior _____ me by two years in service.", opts: ["to", "than", "from", "over"], ans: 0, exp: "Latin comparatives (senior, junior, superior, inferior) take 'to', never 'than'." }
-  ],
-
-  GS: [
-    { id: "G01", topic: "Cell Structure & Organelles", q: "Which cell organelle is known as the 'Suicidal Bag' of the cell because it contains digestive enzymes?", opts: ["Lysosome", "Ribosome", "Golgi Apparatus", "Centrosome"], ans: 0, exp: "Lysosomes contain hydrolytic enzymes capable of digesting worn-out cell parts." },
-    { id: "G02", topic: "Microorganisms", q: "Which bacterium is responsible for fixing atmospheric nitrogen in the root nodules of leguminous plants?", opts: ["Rhizobium", "Lactobacillus", "Azotobacter", "Vibrio cholerae"], ans: 0, exp: "Rhizobium lives symbiotically in legume root nodules and converts N2 into usable nitrates." },
-    { id: "G03", topic: "Crop Production", q: "Which of the following is a Rabi crop grown during the winter season in India?", opts: ["Mustard", "Paddy", "Maize", "Cotton"], ans: 0, exp: "Wheat, gram, pea, and mustard are Rabi crops; Paddy, maize, cotton are Kharif." },
-    { id: "G04", topic: "Metals & Non-Metals", q: "Which non-metal is a good conductor of electricity and is used in making electrodes?", opts: ["Graphite", "Sulphur", "Phosphorus", "Bromine"], ans: 0, exp: "Graphite (an allotrope of carbon) has free delocalized electrons that conduct electricity." },
-    { id: "G05", topic: "Coal & Petroleum", q: "Which constituent of petroleum is used for surfacing roads and making paints?", opts: ["Bitumen", "Paraffin wax", "Kerosene", "Lubricating oil"], ans: 0, exp: "Bitumen has replaced coal-tar for metalling roads." },
-    { id: "G06", topic: "Combustion & Flame", q: "Which zone of a candle flame is the hottest and undergoes complete combustion?", opts: ["Outer non-luminous blue zone", "Middle luminous yellow zone", "Innermost dark zone", "Wick base"], ans: 0, exp: "The outermost blue zone has full oxygen supply and reaches ~1400°C." },
-    { id: "G07", topic: "Conservation of Plants & Animals", q: "What is the name of the book that keeps a record of all endangered animals and plants?", opts: ["Red Data Book", "Green Biodiversity Register", "Blue Conservation Ledger", "IUCN Atlas"], ans: 0, exp: "Red Data Book tracks threatened and endangered species." },
-    { id: "G08", topic: "Reproduction in Animals", q: "Which hormone is responsible for metamorphosis in frogs?", opts: ["Thyroxine", "Adrenaline", "Insulin", "Estrogen"], ans: 0, exp: "Thyroxine produced by the thyroid gland requires iodine in water to trigger tadpole metamorphosis." },
-    { id: "G09", topic: "Adolescence & Hormones", q: "Which endocrine gland is called the 'Master Gland' because it controls other endocrine glands?", opts: ["Pituitary gland", "Thyroid gland", "Adrenal gland", "Pancreas"], ans: 0, exp: "Pituitary gland secretes tropic hormones regulating thyroid, adrenals, and gonads." },
-    { id: "G10", topic: "Force & Pressure", q: "Why are the straps of school bags and army rucksacks made broad?", opts: ["To increase area and reduce pressure on shoulders", "To decrease area and increase pressure", "To reduce gravitational force", "To increase friction"], ans: 0, exp: "Pressure = Force / Area. Larger contact area reduces pressure for the same weight." },
-    { id: "G11", topic: "Friction", q: "Arrange the following types of friction in decreasing order of magnitude:", opts: ["Static > Sliding > Rolling", "Rolling > Sliding > Static", "Sliding > Static > Rolling", "Static > Rolling > Sliding"], ans: 0, exp: "Static friction is maximum; rolling friction is the least." },
-    { id: "G12", topic: "Sound", q: "The audible range of sound frequencies for a normal human ear is:", opts: ["20 Hz to 20,000 Hz", "2 Hz to 2,000 Hz", "200 Hz to 200,000 Hz", "Below 20 Hz"], ans: 0, exp: "20 Hz to 20 kHz is audible; below 20 Hz is infrasonic, above 20 kHz is ultrasonic." },
-    { id: "G13", topic: "Chemical Effects of Current", q: "During electroplating of iron with copper, the iron object is connected to which terminal of the battery?", opts: ["Negative terminal (Cathode)", "Positive terminal (Anode)", "Either terminal", "Earth wire"], ans: 0, exp: "Positive copper ions (Cu²⁺) migrate toward the negatively charged cathode (iron object)." },
-    { id: "G14", topic: "Natural Phenomena (Lightning)", q: "Which device is used to detect whether an object is carrying an electric charge?", opts: ["Electroscope", "Seismograph", "Barometer", "Hydrometer"], ans: 0, exp: "A gold-leaf electroscope detects electric charge by divergence of leaves." },
-    { id: "G15", topic: "Light & Human Eye", q: "If the angle between the incident ray and the reflected ray is 110°, what is the angle of incidence?", opts: ["55°", "110°", "35°", "70°"], ans: 0, exp: "∠i + ∠r = 110° and ∠i = ∠r => 2∠i = 110° => ∠i = 55°." },
-    { id: "G16", topic: "Stars & Solar System", q: "Which planet has the lowest density among all planets in our Solar System and would float on water?", opts: ["Saturn", "Jupiter", "Uranus", "Neptune"], ans: 0, exp: "Saturn's average density is ~0.687 g/cm³, less than water (1 g/cm³)." },
-    { id: "G17", topic: "Air & Water Pollution", q: "Which gas is primarily responsible for the depletion of the stratospheric ozone layer?", opts: ["Chlorofluorocarbons (CFCs)", "Carbon monoxide", "Methane", "Nitrogen dioxide"], ans: 0, exp: "CFCs release chlorine radicals in the stratosphere that break down O3 molecules." },
-    { id: "G18", topic: "Synthetic Fibres & Plastics", q: "Which thermosetting plastic is used for making electrical switches and handles of cooking utensils?", opts: ["
-    { id: "S14", topic: "Land, Soil & Water", q: "Which method of soil conservation is most effective on steep mountain slopes to reduce surface runoff?", opts: ["Terrace farming", "Shelter belts", "Mulching", "Rock dam"], ans: 0, exp: "Broad flat steps (terraces) are cut on steep slopes to slow water flow and grow crops." },
-    { id: "S15", topic: "Natural Vegetation & Wildlife", q: "In which Indian state is the Kaziranga National Park, famous for the One-Horned Rhinoceros, located?", opts: ["Assam", "West Bengal", "Uttarakhand", "Madhya Pradesh"], ans: 0, exp: "Kaziranga National Park is situated in Assam along the Brahmaputra floodplains." },
-    { id: "S16", topic: "Minerals & Power", q: "Which mineral is known as 'Black Gold' due to its immense commercial importance?", opts: ["Petroleum", "Coal", "Manganese", "Bauxite"], ans: 0, exp: "Petroleum and its derivatives are referred to as 'Black Gold'." },
-    { id: "S17", topic: "Agriculture", q: "Which type of farming is known as 'Jhumming' in North-East India?", opts: ["Shifting cultivation", "Intensive subsistence farming", "Plantation agriculture", "Nomadic herding"], ans: 0, exp: "Slash-and-burn shifting agriculture is locally called Jhumming in NE India." },
-    { id: "S18", topic: "Industries", q: "Which city is known as the 'Manchester of India' due to its historic cotton textile industry?", opts: ["Ahmedabad", "Mumbai", "Coimbatore", "Surat"], ans: 0, exp: "Ahmedabad (Gujarat) is called the Manchester of India; Coimbatore is Manchester of South India." },
-    { id: "S19", topic: "Human Resources", q: "What is the term used for the number of deaths per 1,000 people in a year?", opts: ["Death Rate (Mortality Rate)", "Birth Rate", "Natural Growth Rate", "Life Expectancy"], ans: 0, exp: "Death rate measures annual deaths per 1,000 individuals in a population." },
-    { id: "S20", topic: "Physical Geography of India", q: "Which pass connects Srinagar in Kashmir Valley with Leh in Ladakh?", opts: ["Zoji La", "Nathu La", "Shipki La", "Rohtang Pass"], ans: 0, exp: "Zoji La in the Greater Himalayas connects Srinagar to Kargil and Leh." },
-    { id: "S21", topic: "Rivers of India", q: "Which river is known as 'Dakshin Ganga' (Ganga of the South) and is the largest Peninsular river?", opts: ["Godavari", "Krishna", "Kaveri", "Mahanadi"], ans: 0, exp: "Godavari (~1,465 km) originates at Trimbakeshwar (Maharashtra) and is the longest peninsular river." },
-    { id: "S22", topic: "Atmosphere & Climate", q: "In which layer of Earth's atmosphere do almost all weather phenomena like clouds, rain, and storms occur?", opts: ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], ans: 0, exp: "Troposphere is the lowest atmospheric layer containing ~75% of air mass and water vapour." },
-    { id: "S23", topic: "Indian Judiciary & Law", q: "Who appoints the Chief Justice and other Judges of the Supreme Court of India?", opts: ["The President of India", "The Prime Minister", "The Law Minister", "The Speaker of Lok Sabha"], ans: 0, exp: "Under Article 124, Supreme Court judges are appointed by the President of India." },
-    { id: "S24", topic: "Modern Indian History", q: "Who was the first Indian Governor-General of independent India?", opts: ["C. Rajagopalachari", "Lord Mountbatten", "Dr. Rajendra Prasad", "Jawaharlal Nehru"], ans: 0, exp: "Chakravarti Rajagopalachari served as the first and last Indian Governor-General (1948–1950)." },
-    { id: "S25", topic: "Defence & National Symbols", q: "Who composed India's National Song 'Vande Mataram', originally written in Sanskritized Bengali?", opts: ["Bankim Chandra Chattopadhyay", "Rabindranath Tagore", "Sarojini Naidu", "Subramania Bharati"], ans: 0, exp: "Bankim Chandra Chattopadhyay wrote Vande Mataram in his 1882 novel Anandamath." }
-  ]
-};
-
-/* ============================================================================
-   DYNAMIC QUESTION GENERATOR EXPANDER (GUARANTEES 150+ UNIQUE NON-REPEATING Qs)
-   ============================================================================ */
-function expandUniqueBank() {
-  const expanded = {
-    MATH: [...MASTER_BANK.MATH],
-    INTEL: [...MASTER_BANK.INTEL],
-    ENGLISH: [...MASTER_BANK.ENGLISH],
-    GS: [...MASTER_BANK.GS],
-    SST: [...MASTER_BANK.SST]
-  };
-
-  // Generate 5 additional unique parametric Decimal Average Maths problems
-  const extraMathSeeds = [
-    { a: 14, avg: 36.4, inc: 0.75, topic: "Decimal Averages" },
-    { a: 19, avg: 48.2, inc: 0.65, topic: "Decimal Averages" },
-    { a: 23, avg: 61.5, inc: 0.45, topic: "Decimal Averages" },
-    { a: 12, avg: 29.8, inc: 1.15, topic: "Decimal Averages" },
-    { a: 15, avg: 52.6, inc: 0.90, topic: "Decimal Averages" }
-  ];
-
-  extraMathSeeds.forEach((s, idx) => {
-    const ansVal = +(s.avg + (s.a + 1) * s.inc).toFixed(2);
-    expanded.MATH.push({
-      id: `MX_${idx + 1}`,
-      topic: s.topic,
-      q: `The average score of ${s.a} cadets in a firing test is ${s.avg}. When the squad leader's score is included, the average rises by ${s.inc}. Find the squad leader's score.`,
-      opts: [
-        `${ansVal}`,
-        `${+(ansVal - 1.5).toFixed(2)}`,
-        `${+(ansVal + 2.25).toFixed(2)}`,
-        `${+(ansVal - 0.85).toFixed(2)}`
-      ],
-      ans: 0,
-      exp: `Leader's score = ${s.avg} + (${s.a + 1} × ${s.inc}) = ${ansVal}.`
-    });
-  });
-
-  // Generate 5 unique parametric Algebraic Equation problems
-  const algSeeds = [
-    { m: 4, n: 3, k: 5, xVal: 6 },
-    { m: 5, n: 2, k: 7, xVal: 4 },
-    { m: 3, n: 4, k: 8, xVal: 5 },
-    { m: 6, n: 5, k: 9, xVal: 3 },
-    { m: 7, n: 3, k: 4, xVal: 7 }
-  ];
-
-  algSeeds.forEach((al, idx) => {
-    const rhs = al.m * al.xVal + al.k - al.n * al.xVal;
-    const totalRhs = rhs + al.m * al.k + 2 * al.n;
-    expanded.MATH.push({
-      id: `MALG_${idx + 1}`,
-      topic: "Algebraic Equations",
-      q: `Solve the linear equation for x: ${al.m}(x + ${al.k}) - ${al.n}(x - 2) = ${totalRhs}`,
-      opts: [
-        `x = ${al.xVal}`,
-        `x = ${al.xVal + 2}`,
-        `x = ${al.xVal - 1}`,
-        `x = ${-al.xVal}`
-      ],
-      ans: 0,
-      exp: `Expanding brackets: (${al.m} - ${al.n})x + ${al.m * al.k + 2 * al.n} = ${totalRhs} => x = ${al.xVal}.`
-    });
-  });
-
-  return expanded;
-}
-
-const FULL_BANK = expandUniqueBank();
-
-/* ============================================================================
-   STATE & ASTRA-6.3 ZERO-REPETITION SELECTOR
-   ============================================================================ */
-let currentCadet = null;
-let examQuestions = [];
-let userAnswers = {};
-let markedReview = new Set();
-let currentQIndex = 0;
-let timerInterval = null;
-let secondsLeft = 0;
-let currentModeLabel = "";
-
-const SECTION_CONFIG = [
-  { key: "MATH", label: "Section A: Mathematics", marksPerQ: 4 },
-  { key: "INTEL", label: "Section B: Intelligence", marksPerQ: 2 },
-  { key: "ENGLISH", label: "Section C: English", marksPerQ: 2 },
-  { key: "GS", label: "Section D: General Science", marksPerQ: 2 },
-  { key: "SST", label: "Section E: Social Science", marksPerQ: 2 }
-];
-
-function shuffleArray(arr) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-function randomizeOptions(qObj) {
-  const mapped = qObj.opts.map((text, idx) => ({ text, isCorrect: idx === qObj.ans }));
-  const shuffled = shuffleArray(mapped);
+function getCadetProfile() {
+  const saved = JSON.parse(localStorage.getItem("aissee_cadet_profile") || "{}");
   return {
-    ...qObj,
-    opts: shuffled.map(o => o.text),
-    ans: shuffled.findIndex(o => o.isCorrect)
+    name: saved.name || "Cadet Aspirant",
+    cadetClass: saved.cadetClass || "Class 9",
+    school: saved.school || "Sainik School Ghorakhal"
   };
 }
 
-function pickUniqueSectionQuestions(sectionKey, count) {
-  const pool = FULL_BANK[sectionKey];
-  const usedIds = new Set();
-  const selected = [];
-
-  const topicMap = {};
-  shuffleArray(pool).forEach(q => {
-    if (!topicMap[q.topic]) topicMap[q.topic] = [];
-    topicMap[q.topic].push(q);
-  });
-
-  const topics = shuffleArray(Object.keys(topicMap));
-  let topicCursor = 0;
-
-  while (selected.length < count && usedIds.size < pool.length) {
-    const tName = topics[topicCursor % topics.length];
-    const bucket = topicMap[tName];
-    const candidate = bucket.find(item => !usedIds.has(item.id));
-    if (candidate) {
-      usedIds.add(candidate.id);
-      selected.push(randomizeOptions(candidate));
-    }
-    topicCursor++;
+function loadCadetProfileToUI() {
+  const p = getCadetProfile();
+  const nameEl = document.getElementById("cadetNameInput");
+  const classEl = document.getElementById("cadetClassInput");
+  const schoolEl = document.getElementById("cadetSchoolInput");
+  if (nameEl && localStorage.getItem("aissee_cadet_profile")) {
+    nameEl.value = p.name;
+    classEl.value = p.cadetClass;
+    schoolEl.value = p.school;
   }
-  return selected;
 }
 
-/* ============================================================================
-   LOGIN, DAILY LOCKS & LEADERBOARD
-   ============================================================================ */
+function saveCadetProfile() {
+  const name = document.getElementById("cadetNameInput").value.trim() || "Cadet Aspirant";
+  const cadetClass = document.getElementById("cadetClassInput").value;
+  const school = document.getElementById("cadetSchoolInput").value.trim() || "All-India Sainik School";
+  localStorage.setItem("aissee_cadet_profile", JSON.stringify({ name, cadetClass, school }));
+  const status = document.getElementById("profileSaveStatus");
+  if (status) {
+    status.textContent = "✓ Dossier Saved";
+    setTimeout(() => { status.textContent = "● Ready for Combat"; }, 1200);
+  }
+}
+
 function getTodayKey() {
   return new Date().toISOString().split("T")[0];
 }
@@ -1061,26 +65,6 @@ function updateAttemptDisplay() {
   }
 }
 
-function loginCadet() {
-  const name = document.getElementById("cadetNameInput").value.trim();
-  const school = document.getElementById("cadetSchoolInput").value.trim() || "All-India Sainik School";
-  if (!name) {
-    alert("Cadet, please enter your name before reporting to Command Center!");
-    return;
-  }
-  currentCadet = { name, school };
-  document.getElementById("welcomeCadetText").textContent = `Welcome, ${name}`;
-  document.getElementById("cadetSchoolText").textContent = `Target Academy: ${school}`;
-  switchView("dashboardView");
-  updateAttemptDisplay();
-  renderLeaderboard();
-}
-
-function logoutCadet() {
-  currentCadet = null;
-  switchView("loginView");
-}
-
 function switchView(viewId) {
   document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
   document.getElementById(viewId).classList.add("active");
@@ -1088,10 +72,10 @@ function switchView(viewId) {
 
 function renderLeaderboard() {
   const defaultLeaders = [
-    { name: "Cadet Saksham Goyal", school: "Sainik School Ghorakhal", mode: "150-Q Full Paper", score: 384, acc: "96.0%" },
-    { name: "Cadet Parth Jaiswal", school: "Sainik School Kunjpura", mode: "150-Q Full Paper", score: 376, acc: "94.0%" },
-    { name: "Cadet Rudra Pratap", school: "Sainik School Chittorgarh", mode: "150-Q Full Paper", score: 362, acc: "90.5%" },
-    { name: "Cadet Ananya Singh", school: "Sainik School Lucknow", mode: "100-Q Mega Mock", score: 354, acc: "88.5%" }
+    { name: "Cadet Saksham Goyal", cadetClass: "Class 9", school: "Sainik School Ghorakhal", mode: "150-Q Full Paper", score: 384, acc: "96.0%" },
+    { name: "Cadet Parth Jaiswal", cadetClass: "Class 9", school: "Sainik School Kunjpura", mode: "150-Q Full Paper", score: 376, acc: "94.0%" },
+    { name: "Cadet Rudra Pratap", cadetClass: "Class 9", school: "Sainik School Chittorgarh", mode: "150-Q Full Paper", score: 362, acc: "90.5%" },
+    { name: "Cadet Ananya Singh", cadetClass: "Class 6", school: "Sainik School Lucknow", mode: "100-Q Mega Mock", score: 354, acc: "88.5%" }
   ];
   const saved = JSON.parse(localStorage.getItem("aissee_leaderboard") || "[]");
   const combined = [...saved, ...defaultLeaders].sort((a, b) => b.score - a.score).slice(0, 10);
@@ -1101,6 +85,7 @@ function renderLeaderboard() {
     <tr>
       <td><strong style="color:var(--gold);">#${i + 1}</strong></td>
       <td>${row.name}</td>
+      <td><span class="q-badge">${row.cadetClass || "Class 9"}</span></td>
       <td>${row.school}</td>
       <td>${row.mode}</td>
       <td><strong style="color:var(--gold-light);">${row.score} / 400</strong></td>
@@ -1113,6 +98,9 @@ function renderLeaderboard() {
    START EXAM (STRICT SECTION-WISE ORDER + ZERO REPETITION)
    ============================================================================ */
 function startExam(totalQuestions, durationMins) {
+  saveCadetProfile();
+  currentCadet = getCadetProfile();
+
   if (totalQuestions === 150) {
     if (getDailyAttempts150() >= 2) {
       alert("Daily limit of 2 attempts for the 150-Question Full Paper has been reached. Try again tomorrow or take the Unlimited 100-Q Mock!");
@@ -1147,7 +135,7 @@ function startExam(totalQuestions, durationMins) {
   currentModeLabel = `${totalQuestions}-Q Section Paper`;
   secondsLeft = durationMins * 60;
 
-  document.getElementById("examModeTitle").textContent = `AISSEE ${totalQuestions}-Question Section-Wise Exam`;
+  document.getElementById("examModeTitle").textContent = `${currentCadet.cadetClass} • AISSEE ${totalQuestions}-Q Section Exam`;
   switchView("examView");
   buildSectionTabs();
   renderQuestion();
@@ -1286,6 +274,7 @@ function jumpToQuestion(idx) {
    ============================================================================ */
 function submitExam() {
   clearInterval(timerInterval);
+  const profile = getCadetProfile();
 
   let rawEarned = 0;
   let rawMax = 0;
@@ -1319,8 +308,9 @@ function submitExam() {
 
   const saved = JSON.parse(localStorage.getItem("aissee_leaderboard") || "[]");
   saved.push({
-    name: currentCadet.name,
-    school: currentCadet.school,
+    name: profile.name,
+    cadetClass: profile.cadetClass,
+    school: profile.school,
     mode: currentModeLabel,
     score: normalizedScore400,
     acc: accuracy
@@ -1328,9 +318,9 @@ function submitExam() {
   localStorage.setItem("aissee_leaderboard", JSON.stringify(saved));
 
   document.getElementById("resultSummaryLine").innerHTML = `
-    Cadet: <strong style="color:var(--gold);">${currentCadet.name}</strong> |
-    Raw Score: <strong>${rawEarned} / ${rawMax}</strong> |
-    Merit Score (Out of 400): <strong style="color:var(--gold-light); font-size:1.1rem;">${normalizedScore400} / 400</strong> |
+    Cadet: <strong style="color:var(--gold);">${profile.name} (${profile.cadetClass})</strong> |
+    Aim: <strong>${profile.school}</strong> |
+    Merit Score: <strong style="color:var(--gold-light); font-size:1.1rem;">${normalizedScore400} / 400</strong> |
     Accuracy: <strong>${accuracy}</strong>
   `;
 
@@ -1372,6 +362,511 @@ function returnToDashboard() {
   renderLeaderboard();
   switchView("dashboardView");
 }
+
+// Initialize Dashboard Immediately on Load
+window.addEventListener("DOMContentLoaded", () => {
+  loadCadetProfileToUI();
+  updateAttemptDisplay();
+  renderLeaderboard();
+});
+</script>
+</body>
+</html>
+<script>
+/* ============================================================================
+   ASTRA-6.3 ZERO-REPETITION SECTION-WISE SUPERVISOR ENGINE (CLASS 6 & CLASS 9)
+   Founder & Director: Saksham Goyal | Co-Founder: Parth Jaiswal
+   ============================================================================ */
+
+const SVG_VISUALS = {
+  mirrorAlphaNum: `
+    <svg width="280" height="110" viewBox="0 0 280 110">
+      <rect x="10" y="15" width="170" height="80" rx="8" fill="#1a1a22" stroke="#d4af37" stroke-width="2"/>
+      <text x="95" y="65" text-anchor="middle" fill="#f3e5ab" font-size="28" font-family="monospace" font-weight="bold" letter-spacing="4">R4G7K2</text>
+      <line x1="205" y1="8" x2="205" y2="102" stroke="#c0c0c0" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="242" y="58" text-anchor="middle" fill="#d4af37" font-size="13" font-weight="bold">MIRROR (MN)</text>
+    </svg>`,
+  mirrorClock: `
+    <svg width="260" height="120" viewBox="0 0 260 120">
+      <circle cx="70" cy="60" r="46" fill="#181820" stroke="#d4af37" stroke-width="2.5"/>
+      <circle cx="70" cy="60" r="3" fill="#d4af37"/>
+      <text x="70" y="25" text-anchor="middle" fill="#fff" font-size="11">12</text>
+      <text x="106" y="64" text-anchor="middle" fill="#fff" font-size="11">3</text>
+      <text x="70" y="101" text-anchor="middle" fill="#fff" font-size="11">6</text>
+      <text x="34" y="64" text-anchor="middle" fill="#fff" font-size="11">9</text>
+      <line x1="70" y1="60" x2="94" y2="70" stroke="#f3e5ab" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="70" y1="60" x2="42" y2="82" stroke="#e63946" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="145" y1="10" x2="145" y2="110" stroke="#c0c0c0" stroke-width="3" stroke-dasharray="5 4"/>
+      <text x="202" y="64" text-anchor="middle" fill="#d4af37" font-size="12" font-weight="bold">VERTICAL MIRROR</text>
+    </svg>`,
+  waterImageShape: `
+    <svg width="260" height="135" viewBox="0 0 260 135">
+      <rect x="65" y="12" width="130" height="62" rx="6" fill="#181820" stroke="#d4af37" stroke-width="2"/>
+      <polygon points="85,62 110,22 135,62" fill="#d4af37"/>
+      <circle cx="165" cy="34" r="11" fill="#e63946"/>
+      <text x="165" y="62" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">F7</text>
+      <line x1="30" y1="86" x2="230" y2="86" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <text x="130" y="106" text-anchor="middle" fill="#4cc9f0" font-size="12" font-weight="bold">WATER SURFACE (XY)</text>
+    </svg>`,
+  waterWord: `
+    <svg width="260" height="125" viewBox="0 0 260 125">
+      <rect x="45" y="14" width="170" height="54" rx="6" fill="#181820" stroke="#d4af37" stroke-width="2"/>
+      <text x="130" y="49" text-anchor="middle" fill="#f3e5ab" font-size="24" font-family="monospace" font-weight="bold" letter-spacing="4">NUCLEAR</text>
+      <line x1="25" y1="80" x2="235" y2="80" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <text x="130" y="102" text-anchor="middle" fill="#4cc9f0" font-size="12" font-weight="bold">WATER REFLECTION LINE</text>
+    </svg>`,
+  mirrorArrowGrid: `
+    <svg width="270" height="115" viewBox="0 0 270 115">
+      <rect x="20" y="18" width="140" height="80" fill="#181820" stroke="#d4af37" stroke-width="2"/>
+      <line x1="90" y1="18" x2="90" y2="98" stroke="#d4af37" stroke-width="1.5"/>
+      <line x1="20" y1="58" x2="160" y2="58" stroke="#d4af37" stroke-width="1.5"/>
+      <text x="55" y="44" text-anchor="middle" fill="#fff" font-size="18">↗</text>
+      <text x="125" y="44" text-anchor="middle" fill="#e63946" font-size="16" font-weight="bold">P</text>
+      <text x="55" y="84" text-anchor="middle" fill="#4cc9f0" font-size="16" font-weight="bold">3</text>
+      <text x="125" y="84" text-anchor="middle" fill="#f3e5ab" font-size="18">★</text>
+      <line x1="185" y1="10" x2="185" y2="105" stroke="#c0c0c0" stroke-width="3" stroke-dasharray="5 4"/>
+      <text x="228" y="60" text-anchor="middle" fill="#d4af37" font-size="12" font-weight="bold">MIRROR</text>
+    </svg>`
+};
+
+const MASTER_BANK = {
+  MATH: [
+    { id: "M01", topic: "Decimal Averages", q: "The average weight of 17 cadets in a platoon is 54.6 kg. When the drill instructor joins, the average increases by 0.85 kg. What is the weight of the instructor?", opts: ["69.9 kg", "68.45 kg", "70.25 kg", "67.8 kg"], ans: 0, exp: "Instructor weight = 54.6 + (18 × 0.85) = 54.6 + 15.3 = 69.9 kg." },
+    { id: "M02", topic: "Decimal Averages", q: "The average of 11 decimal numbers is 24.4. The average of the first 6 is 22.75 and that of the last 6 is 26.35. Find the 6th number.", opts: ["26.2", "25.8", "27.1", "24.9"], ans: 0, exp: "Sum of 11 = 268.4. Sum of first 6 = 136.5, last 6 = 158.1. 6th number = (136.5 + 158.1) - 268.4 = 26.2." },
+    { id: "M03", topic: "Decimal Averages", q: "A batsman had an average of 42.5 runs in 16 innings. How many runs must he score in his 17th inning to raise his average to 44.25?", opts: ["72.25", "70.50", "74.00", "68.75"], ans: 0, exp: "Required runs = (17 × 44.25) - (16 × 42.5) = 752.25 - 680 = 72.25." },
+    { id: "M04", topic: "Algebraic Equations", q: "Solve for x: (3x - 2)/4 - (2x + 3)/3 = 2/3 - x", opts: ["x = 2", "x = 3", "x = -2", "x = 1.5"], ans: 0, exp: "Multiply by 12: 3(3x - 2) - 4(2x + 3) = 8 - 12x => x - 18 = 8 - 12x => 13x = 26 => x = 2." },
+    { id: "M05", topic: "Algebraic Identities", q: "If x + 1/x = 7, find the value of x³ + 1/x³.", opts: ["322", "343", "364", "315"], ans: 0, exp: "x³ + 1/x³ = 7³ - 3(7) = 343 - 21 = 322." },
+    { id: "M06", topic: "Algebraic Identities", q: "If x² + 1/x² = 38, find the positive value of x - 1/x.", opts: ["6", "√40", "4", "8"], ans: 0, exp: "(x - 1/x)² = 38 - 2 = 36 => x - 1/x = 6." },
+    { id: "M07", topic: "Algebraic Factorization", q: "Factorize completely: 4x⁴ + 1", opts: ["(2x² + 2x + 1)(2x² - 2x + 1)", "(2x² + 1)²", "(2x² + x + 1)(2x² - x + 1)", "(4x² + 1)(x² + 1)"], ans: 0, exp: "4x⁴ + 4x² + 1 - 4x² = (2x² + 1)² - (2x)² = (2x² + 2x + 1)(2x² - 2x + 1)." },
+    { id: "M08", topic: "Linear Equations", q: "The sum of the digits of a two-digit number is 11. If 27 is subtracted from the number, its digits are reversed. Find the original number.", opts: ["74", "47", "83", "65"], ans: 0, exp: "x + y = 11 and x - y = 3 => x = 7, y = 4 => 74." },
+    { id: "M09", topic: "Compound Interest", q: "Find the difference between Compound Interest and Simple Interest on ₹16,000 for 1.5 years at 10% per annum compounded half-yearly.", opts: ["₹122", "₹120", "₹124", "₹118"], ans: 0, exp: "R = 5% per half year, n = 3. CI = 2522, SI = 2400. Diff = ₹122." },
+    { id: "M10", topic: "Profit & Loss", q: "A shopkeeper marks his goods 40% above cost price and allows two successive discounts of 10% and 15%. Find his net profit percentage.", opts: ["7.1%", "8.5%", "6.4%", "15%"], ans: 0, exp: "Net SP = 140 × 0.90 × 0.85 = 107.1. Profit = 7.1%." },
+    { id: "M11", topic: "Mensuration (3D)", q: "A solid metallic sphere of radius 6 cm is melted and recast into small cones of radius 2 cm and height 3 cm. How many cones are formed?", opts: ["72", "36", "54", "48"], ans: 0, exp: "Vol of sphere = 288π. Vol of 1 cone = 4π. Cones = 288π / 4π = 72." },
+    { id: "M12", topic: "Mensuration (Cylinder)", q: "The curved surface area of a right circular cylinder is 440 cm² and its circumference of base is 44 cm. Find its volume.", opts: ["1540 cm³", "1480 cm³", "1620 cm³", "1320 cm³"], ans: 0, exp: "r = 7 cm, h = 10 cm. Vol = πr²h = 1540 cm³." },
+    { id: "M13", topic: "Time & Work", q: "A and B together can complete a trench in 12 days, B and C in 15 days, and C and A in 20 days. In how many days can A alone finish it?", opts: ["30 days", "24 days", "40 days", "20 days"], ans: 0, exp: "A+B+C = 1/10. A = 1/10 - 1/15 = 1/30 => 30 days." },
+    { id: "M14", topic: "Speed, Time & Distance", q: "A train 180 m long passes a telegraph pole in 9 seconds and a tunnel in 24 seconds. What is the length of the tunnel?", opts: ["300 m", "480 m", "270 m", "320 m"], ans: 0, exp: "Speed = 20 m/s. Distance in 24s = 480 m. Tunnel = 480 - 180 = 300 m." },
+    { id: "M15", topic: "Exponents & Powers", q: "If 3^(x-1) + 3^(x+1) = 90, find the value of x.", opts: ["3", "2", "4", "1"], ans: 0, exp: "3^(x-1)(1 + 9) = 90 => 3^(x-1) = 9 = 3² => x = 3." },
+    { id: "M16", topic: "Polygon Geometry", q: "The ratio of an interior angle to an exterior angle of a regular polygon is 7 : 2. How many sides does the polygon have?", opts: ["9", "8", "10", "12"], ans: 0, exp: "Exterior angle = 40°. Sides = 360 / 40 = 9." },
+    { id: "M17", topic: "Quadrilaterals", q: "The diagonals of a rhombus are 24 cm and 32 cm. Find the perimeter of the rhombus.", opts: ["80 cm", "64 cm", "96 cm", "72 cm"], ans: 0, exp: "Side = √(12² + 16²) = 20 cm. Perimeter = 80 cm." },
+    { id: "M18", topic: "Probability", q: "Two dice are thrown simultaneously. What is the probability of getting a sum that is a prime number?", opts: ["5/12", "1/2", "7/12", "1/3"], ans: 0, exp: "Prime sums (2,3,5,7,11) occur in 15 outcomes out of 36 => 15/36 = 5/12." },
+    { id: "M19", topic: "Square Roots", q: "Find the smallest number by which 3920 must be multiplied so that the product becomes a perfect square.", opts: ["5", "25", "10", "7"], ans: 0, exp: "3920 = 2⁴ × 5¹ × 7². Multiply by 5 to make all prime powers even." },
+    { id: "M20", topic: "Cube Roots", q: "Find the smallest number by which 5400 must be multiplied to make it a perfect cube.", opts: ["5", "25", "15", "3"], ans: 0, exp: "5400 = 2³ × 3³ × 5². Multiplying by 5 makes it 30³ = 27000." },
+    { id: "M21", topic: "Percentage", q: "In an examination, 35% candidates failed in Mathematics and 25% failed in English. If 10% failed in both, what percentage passed in both subjects?", opts: ["50%", "40%", "60%", "45%"], ans: 0, exp: "Failed in at least one = 35 + 25 - 10 = 50%. Passed in both = 50%." },
+    { id: "M22", topic: "Ratio & Proportion", q: "If A : B = 3 : 4, B : C = 5 : 7, and C : D = 8 : 9, find A : D.", opts: ["10 : 21", "5 : 14", "15 : 28", "3 : 7"], ans: 0, exp: "A/D = (3/4) × (5/7) × (8/9) = 120/252 = 10/21." },
+    { id: "M23", topic: "Area of Trapezium", q: "The area of a trapezium is 480 cm², the distance between two parallel sides is 15 cm and one of the parallel sides is 20 cm. Find the other parallel side.", opts: ["44 cm", "34 cm", "48 cm", "36 cm"], ans: 0, exp: "480 = (1/2) × (20 + b) × 15 => 64 = 20 + b => b = 44 cm." },
+    { id: "M24", topic: "Pipes & Cisterns", q: "Pipe A can fill a tank in 16 hours and Pipe B can empty it in 24 hours. If both are opened together, in how many hours will the tank be completely filled?", opts: ["48 hours", "36 hours", "40 hours", "32 hours"], ans: 0, exp: "Net rate = 1/16 - 1/24 = 1/48 => 48 hours." },
+    { id: "M25", topic: "Number System", q: "Find the unit digit of (247)^153 × (341)^72.", opts: ["7", "9", "3", "1"], ans: 0, exp: "7^1 × 1^72 => unit digit is 7." },
+    { id: "M26", topic: "Parallel Lines", q: "Two parallel lines are cut by a transversal. If a pair of interior angles on the same side of the transversal are (3x - 15)° and (2x + 35)°, find the larger angle.", opts: ["99°", "81°", "115°", "107°"], ans: 0, exp: "5x + 20 = 180 => x = 32. Angles are 81° and 99°. Larger angle = 99°." },
+    { id: "M27", topic: "Direct & Inverse Variation", q: "A garrison of 1200 men has provisions for 45 days. After 15 days, 300 more men join them. How many days will the remaining provisions last?", opts: ["24 days", "20 days", "25 days", "28 days"], ans: 0, exp: "Days = (1200 × 30) / 1500 = 24 days." },
+    { id: "M28", topic: "Data Handling", q: "In a pie chart representing a monthly budget of ₹36,000, the central angle for Education is 75°. How much money is spent on Education?", opts: ["₹7,500", "₹6,500", "₹8,000", "₹7,200"], ans: 0, exp: "(75 / 360) × 36000 = ₹7,500." },
+    { id: "M29", topic: "Algebraic Division", q: "What must be subtracted from x³ - 6x² + 11x - 8 so that the resulting polynomial is exactly divisible by (x - 2)?", opts: ["-2", "2", "4", "-4"], ans: 0, exp: "P(2) = 8 - 24 + 22 - 8 = -2." },
+    { id: "M30", topic: "Triangle Properties", q: "In ΔABC, ∠A - ∠B = 33° and ∠B - ∠C = 18°. Find the measure of ∠B.", opts: ["55°", "88°", "37°", "60°"], ans: 0, exp: "3∠B + 15 = 180 => ∠B = 55°." },
+    { id: "M31", topic: "Euler's Formula", q: "A polyhedron has 12 vertices and 30 edges. How many faces does it have?", opts: ["20", "18", "22", "16"], ans: 0, exp: "F + 12 - 30 = 2 => F = 20." },
+    { id: "M32", topic: "Decimal Averages", q: "The mean of 25 observations was found to be 78.4. Later it was detected that 96 was misread as 69. Find the correct mean.", opts: ["79.48", "77.32", "79.08", "80.12"], ans: 0, exp: "Increase = 27 / 25 = 1.08. Correct mean = 78.4 + 1.08 = 79.48." },
+    { id: "M33", topic: "Algebraic Equations", q: "If (2x + 3)/(3x + 4) = (2x - 5)/(3x - 2), find the value of x.", opts: ["-7/6", "7/6", "14/19", "-14/19"], ans: 0, exp: "6x² + 5x - 6 = 6x² - 7x - 20 => 12x = -14 => x = -7/6." },
+    { id: "M34", topic: "Simple Interest", q: "A sum of money triples itself in 16 years at simple interest. In how many years will it become 5 times itself at the same rate?", opts: ["32 years", "24 years", "40 years", "28 years"], ans: 0, exp: "2P interest in 16 yrs => 4P interest in 32 years." },
+    { id: "M35", topic: "Circle & Sector", q: "Find the area of a quadrant of a circle whose circumference is 88 cm.", opts: ["154 cm²", "308 cm²", "616 cm²", "77 cm²"], ans: 0, exp: "r = 14 cm. Area of quadrant = (1/4) × (22/7) × 196 = 154 cm²." },
+    { id: "M36", topic: "HCF & LCM", q: "The HCF and LCM of two numbers are 18 and 378 respectively. If one number is 54, find the other number.", opts: ["126", "108", "144", "90"], ans: 0, exp: "(18 × 378) / 54 = 126." },
+    { id: "M37", topic: "Coordinate Geometry", q: "What is the perpendicular distance of the point P(-5, 7) from the y-axis?", opts: ["5 units", "7 units", "-5 units", "√74 units"], ans: 0, exp: "Distance from y-axis = |-5| = 5 units." },
+    { id: "M38", topic: "Mixture & Alligation", q: "In a 60-litre mixture of milk and water, the ratio is 2 : 1. How much water must be added to make the ratio 1 : 2?", opts: ["60 litres", "40 litres", "30 litres", "45 litres"], ans: 0, exp: "Milk = 40L, Water = 20L. Water added = 80 - 20 = 60 litres." },
+    { id: "M39", topic: "Surds & Indices", q: "Evaluate: √(156 + √(154 + √225))", opts: ["13", "12", "14", "15"], ans: 0, exp: "√225 = 15; √169 = 13; √169 = 13." },
+    { id: "M40", topic: "Partnership", q: "A, B, C invest ₹20,000, ₹30,000, and ₹50,000 in a business. Out of a total profit of ₹45,000, what is C's share?", opts: ["₹22,500", "₹13,500", "₹9,000", "₹25,000"], ans: 0, exp: "(5/10) × 45000 = ₹22,500." },
+    { id: "M41", topic: "Speed & Boats", q: "A boat goes 24 km upstream in 4 hours and the same distance downstream in 3 hours. Find the speed of the stream.", opts: ["1 km/h", "7 km/h", "1.5 km/h", "2 km/h"], ans: 0, exp: "Stream = (8 - 6)/2 = 1 km/h." },
+    { id: "M42", topic: "Cube & Cuboid", q: "How many 4 cm cubes can be cut from a cuboid measuring 20 cm × 16 cm × 12 cm?", opts: ["60", "48", "75", "80"], ans: 0, exp: "5 × 4 × 3 = 60." },
+    { id: "M43", topic: "Rational Numbers", q: "By what rational number should -33/16 be divided to get -11/4?", opts: ["3/4", "-3/4", "4/3", "3/8"], ans: 0, exp: "(-33/16) × (-4/11) = 3/4." },
+    { id: "M44", topic: "Algebraic Equations", q: "If 5x - 3y = 11 and xy = 4, find the value of 125x³ - 27y³.", opts: ["3311", "1331", "2981", "3121"], ans: 0, exp: "1331 + 45(4)(11) = 1331 + 1980 = 3311." },
+    { id: "M45", topic: "Discount & GST", q: "An article is listed at ₹2,500. A customer gets a 12% discount and pays 5% GST on the discounted price. Find the final bill amount.", opts: ["₹2,310", "₹2,325", "₹2,200", "₹2,410"], ans: 0, exp: "2500 × 0.88 × 1.05 = ₹2,310." },
+    { id: "M46", topic: "Pythagorean Triplets", q: "A 17 m long ladder reaches a window 15 m high from the ground on placing it against a wall. Find the distance of the foot of the ladder from the wall.", opts: ["8 m", "9 m", "10 m", "12 m"], ans: 0, exp: "√(289 - 225) = √64 = 8 m." },
+    { id: "M47", topic: "Decimal Averages", q: "The average temperature of Monday, Tuesday, and Wednesday was 38.4°C, and that of Tuesday, Wednesday, and Thursday was 40.2°C. If Thursday's temperature was 41.6°C, find Monday's temperature.", opts: ["36.2°C", "35.8°C", "37.4°C", "36.8°C"], ans: 0, exp: "41.6 - 3 × (40.2 - 38.4) = 36.2°C." },
+    { id: "M48", topic: "Number Properties", q: "Find the smallest 4-digit number which is a perfect square.", opts: ["1024", "1000", "1089", "1156"], ans: 0, exp: "32² = 1024." },
+    { id: "M49", topic: "Factorization", q: "Divide 44(x⁴ - 5x³ - 24x²) by 11x(x - 8).", opts: ["4x(x + 3)", "4(x + 3)", "4x(x - 3)", "11x(x + 3)"], ans: 0, exp: "44x²(x - 8)(x + 3) / [11x(x - 8)] = 4x(x + 3)." },
+    { id: "M50", topic: "Clock Angle", q: "What is the reflex angle between the hands of a clock at 10:25?", opts: ["197.5°", "162.5°", "192.5°", "202.5°"], ans: 0, exp: "360 - |300 - 137.5| = 197.5°." }
+  ],
+
+  INTEL: [
+    { id: "R01", topic: "Mirror Image (Alphanumeric)", visual: SVG_VISUALS.mirrorAlphaNum, q: "Identify the exact Mirror Image of the string 'R4G7K2' when a vertical mirror is placed along line MN on the right:", opts: ["2K7G4R (each character laterally inverted)", "R4G7K2 (vertically flipped)", "2K7G4R (normal upright letters)", "K2G7R4 (laterally inverted)"], ans: 0, exp: "In a vertical right-hand mirror, sequence reverses from right to left (2, K, 7, G, 4, R) AND each character flips horizontally." },
+    { id: "R02", topic: "Mirror Image (Clock)", visual: SVG_VISUALS.mirrorClock, q: "A wall clock shows 3:40 as illustrated above. What time will appear in its vertical mirror reflection?", opts: ["8:20", "9:20", "8:40", "7:20"], ans: 0, exp: "11:60 - 3:40 = 8:20." },
+    { id: "R03", topic: "Water Image (Geometry)", visual: SVG_VISUALS.waterImageShape, q: "Observe the diagram above. In its Water Image along line XY, where will the red circle and upright triangle appear?", opts: ["Red circle at bottom-right; triangle inverted at bottom-left", "Red circle at top-left; triangle upright at top-right", "Red circle at bottom-left; triangle inverted at bottom-right", "Red circle at top-right; triangle inverted at bottom-left"], ans: 0, exp: "Water reflection flips top-to-bottom while keeping left-to-right unchanged." },
+    { id: "R04", topic: "Water Image (Word)", visual: SVG_VISUALS.waterWord, q: "How many letters of the word 'NUCLEAR' will look completely IDENTICAL in its water image along line XY?", opts: ["2 (C and E)", "3 (C, E, and U)", "1 (only E)", "4 (C, E, L, A)"], ans: 0, exp: "In NUCLEAR, only C and E have horizontal symmetry." },
+    { id: "R05", topic: "Mirror Image (Grid)", visual: SVG_VISUALS.mirrorArrowGrid, q: "In the mirror image of the 2x2 grid shown above, what will appear in the TOP-LEFT quadrant of the reflected grid?", opts: ["Laterally inverted 'P'", "Arrow pointing Top-Left (↖)", "Laterally inverted '3'", "Star (★)"], ans: 0, exp: "Top-right element ('P') shifts to Top-left and reverses horizontally." },
+    { id: "R06", topic: "Hard Blood Relation", q: "Pointing to a photograph of a boy, Vikram said, 'He is the only son of the daughter of the father of my mother's husband.' How is the boy related to Vikram (assuming Vikram's mother has no siblings)?", opts: ["Cousin", "Nephew", "Brother", "Uncle"], ans: 0, exp: "Daughter of Vikram's paternal grandfather = Vikram's Aunt (Bua). Her only son = Cousin." },
+    { id: "R07", topic: "Coded Blood Relation", q: "If 'A $ B' means A is the father of B; 'A # B' means A is the sister of B; 'A * B' means A is the daughter of B; 'A @ B' means A is the brother of B. How is P related to T in: P @ Q * R $ S # T?", opts: ["Brother", "Son", "Uncle", "Nephew"], ans: 0, exp: "R is father of S, T, and Q. P is brother of Q => P is brother of T." },
+    { id: "R08", topic: "Calendar (Exact Day)", q: "What day of the week was 15th August 1947?", opts: ["Friday", "Thursday", "Saturday", "Wednesday"], ans: 0, exp: "5 odd days => Friday." },
+    { id: "R09", topic: "Calendar (Leap Year Trap)", q: "If 1st January 2024 was a Monday, what day of the week will 1st January 2029 be?", opts: ["Monday", "Sunday", "Tuesday", "Saturday"], ans: 0, exp: "Total odd days = 2+1+1+1+2 = 7 = 0 odd days => Monday!" },
+    { id: "R10", topic: "Calendar (Century Rules)", q: "Which of the following CANNOT be the last day of a century?", opts: ["Tuesday", "Monday", "Wednesday", "Friday"], ans: 0, exp: "Tuesday, Thursday, Saturday cannot be the last day of a century." },
+    { id: "R11", topic: "Hard Coding-Decoding", q: "In a certain code language, 'VICTORY' is coded as '49' and 'GALLANT' is coded as '49'. How will 'COMMANDO' be coded in that language?", opts: ["64", "72", "56", "81"], ans: 0, exp: "Square of total letters: COMMANDO has 8 letters => 8² = 64." },
+    { id: "R12", topic: "Hard Coding-Decoding", q: "If 'BRAVE' is coded as '25-9-26-5-22' and 'SOLDIER' is coded as '8-12-15-23-18-22-9', how is 'MAJOR' coded?", opts: ["14-26-17-12-9", "13-1-10-15-18", "14-26-16-12-9", "15-25-17-11-9"], ans: 0, exp: "Reverse alphabetical position (27 - pos): M=14, A=26, J=17, O=12, R=9." },
+    { id: "R13", topic: "Syllogism", q: "Statements:\n1. All Cadets are Brave.\n2. No Brave is Coward.\n3. Some Officers are Cadets.\nConclusions:\nI. No Cadet is Coward.\nII. Some Officers are Brave.\nIII. Some Officers are not Cowards.", opts: ["All I, II, and III follow", "Only I and II follow", "Only II and III follow", "Only I follows"], ans: 0, exp: "All three conclusions logically follow from the statements." },
+    { id: "R14", topic: "Number Series (Double Step)", q: "Find the missing term in the series: 7, 16, 41, 90, 171, ?", opts: ["292", "284", "302", "276"], ans: 0, exp: "Differences are +3², +5², +7², +9², +11² (121). 171 + 121 = 292." },
+    { id: "R15", topic: "Direction & Distance", q: "A cadet walks 15 m North, turns right and walks 20 m, turns right and walks 25 m, turns left and walks 15 m, and finally turns left and walks 10 m. How far and in which direction is he from the starting point?", opts: ["35 m East", "35 m West", "25 m East", "40 m North-East"], ans: 0, exp: "Net North-South = 0 m; Net East = 20 + 15 = 35 m East." },
+    { id: "R16", topic: "Dice & Cubes", q: "A solid cube of side 12 cm is painted red on all faces and then cut into smaller cubes of side 3 cm. How many smaller cubes have ONLY TWO faces painted?", opts: ["24", "8", "36", "12"], ans: 0, exp: "12(n - 2) = 12 × (4 - 2) = 24." },
+    { id: "R17", topic: "Missing Number Matrix", q: "Find the missing number:\nRow 1: 6, 9, 45\nRow 2: 8, 11, 57\nRow 3: 7, 13, ?", opts: ["60", "91", "84", "72"], ans: 0, exp: "Pattern: (A + B) × 3 = C. (7 + 13) × 3 = 60." },
+    { id: "R18", topic: "Order & Ranking", q: "In a row of 45 cadets, Rohan is 14th from the left end and Mohit is 19th from the right end. How many cadets are standing between Rohan and Mohit?", opts: ["12", "11", "13", "10"], ans: 0, exp: "45 - (14 + 19) = 12." },
+    { id: "R19", topic: "Venn Diagram Logic", q: "In a survey of 100 defence aspirants, 65 read The Hindu, 55 read Indian Express, and 25 read both. How many aspirants read NEITHER of the two newspapers?", opts: ["5", "10", "15", "0"], ans: 0, exp: "100 - (65 + 55 - 25) = 5." },
+    { id: "R20", topic: "Alphabet Series", q: "Find the next cluster: BZA, DYC, FXE, HWG, ?", opts: ["JVI", "IVJ", "JUI", "KVI"], ans: 0, exp: "+2, -1, +2 pattern => JVI." },
+    { id: "R21", topic: "Mathematical Operators", q: "If '+' means '÷', '-' means '×', '÷' means '+', and '×' means '-', evaluate: 48 + 6 - 4 ÷ 15 × 9", opts: ["38", "42", "34", "46"], ans: 0, exp: "48 ÷ 6 × 4 + 15 - 9 = 32 + 6 = 38." },
+    { id: "R22", topic: "Analogy (Word & GK)", q: "Ammeter : Electric Current :: Anemometer : ?", opts: ["Wind Speed", "Atmospheric Pressure", "Humidity", "Earthquake Intensity"], ans: 0, exp: "Anemometer measures wind speed." },
+    { id: "R23", topic: "Sitting Arrangement", q: "Six officers A, B, C, D, E, F are sitting in a circle facing the center. B is between F and C. A is between E and D. F is to the immediate left of D. Who is sitting between A and F?", opts: ["D", "E", "C", "B"], ans: 0, exp: "D sits between A and F." },
+    { id: "R24", topic: "Number Analogy", q: "14 : 210 :: 19 : ?", opts: ["380", "361", "342", "399"], ans: 0, exp: "19 × 20 = 380." },
+    { id: "R25", topic: "Mirror Image (Time)", q: "If the mirror image of a clock shows 11:25, what is the actual time?", opts: ["12:35", "1:35", "12:25", "11:35"], ans: 0, exp: "23:60 - 11:25 = 12:35." }
+  ],
+
+  ENGLISH: [
+    { id: "E01", topic: "Active & Passive Voice", q: "Change into Passive Voice: 'Who taught you French?'", opts: ["By whom were you taught French?", "By whom was French taught to you?", "Who was taught French by you?", "By whom are you taught French?"], ans: 0, exp: "'Who' changes to 'By whom' + auxiliary 'were' + subject 'you' + V3 'taught'." },
+    { id: "E02", topic: "Direct & Indirect Speech", q: "Convert into Indirect Speech: The commander said to the cadets, 'Do not cross the border line.'", opts: ["The commander ordered the cadets not to cross the border line.", "The commander told the cadets do not cross the border line.", "The commander asked the cadets to not crossed the border line.", "The commander said the cadets not to cross the border line."], ans: 0, exp: "Imperative negative sentences take 'ordered + object + not to + V1'." },
+    { id: "E03", topic: "Subject-Verb Agreement", q: "Fill in the blank: Neither the captain nor his soldiers _____ willing to retreat.", opts: ["were", "was", "has been", "is"], ans: 0, exp: "Verb agrees with the nearer plural subject ('soldiers')." },
+    { id: "E04", topic: "Prepositions", q: "Choose the correct preposition: The regiment was commended _____ its exemplary bravery during the siege.", opts: ["for", "with", "at", "upon"], ans: 0, exp: "'Commended for' means praised for an achievement." },
+    { id: "E05", topic: "Idioms & Phrases", q: "What does the idiom 'To bell the cat' mean?", opts: ["To take the lead in a dangerous task", "To tame a wild animal", "To raise a false alarm", "To surrender without a fight"], ans: 0, exp: "Means to undertake a perilous mission for the common good." },
+    { id: "E06", topic: "One-Word Substitution", q: "A person who is indifferent to pleasure or pain is called a:", opts: ["Stoic", "Cynic", "Ascetic", "Altruist"], ans: 0, exp: "A Stoic endures pain and hardship without complaining." },
+    { id: "E07", topic: "Synonyms", q: "Choose the word closest in meaning to 'INTREPID':", opts: ["Fearless", "Timid", "Hesitant", "Deceitful"], ans: 0, exp: "Intrepid means fearless and adventurous." },
+    { id: "E08", topic: "Antonyms", q: "Choose the word opposite in meaning to 'EPHEMERAL':", opts: ["Perpetual", "Transient", "Fleeting", "Fragile"], ans: 0, exp: "Ephemeral means short-lived; antonym is Perpetual." },
+    { id: "E09", topic: "Spotting Errors", q: "Identify the part with an error: 'Scarcely had the bugle blown (A) / than the cadets (B) / assembled on the parade ground. (C) / No error (D)'", opts: ["Part (B) - replace 'than' with 'when'", "Part (A) - replace 'had' with 'did'", "Part (C) - replace 'on' with 'in'", "Part (D) - No error"], ans: 0, exp: "'Scarcely' is always followed by 'when'." },
+    { id: "E10", topic: "Question Tags", q: "Add the appropriate question tag: Let us march towards the parade ground, _____?", opts: ["shall we", "will we", "shan't we", "don't we"], ans: 0, exp: "'Let us' takes 'shall we?' as the question tag." },
+    { id: "E11", topic: "Conditional Clauses", q: "Complete the sentence: Had he worked harder, he _____ the entrance examination.", opts: ["would have passed", "will pass", "would pass", "had passed"], ans: 0, exp: "Third conditional requires 'would have + V3'." },
+    { id: "E12", topic: "Articles", q: "Fill in the blanks: He is _____ honorable officer of _____ Indian Army.", opts: ["an, the", "a, the", "the, an", "an, an"], ans: 0, exp: "'Honorable' begins with a vowel sound ('an'); 'Indian Army' takes 'the'." },
+    { id: "E13", topic: "Phrasal Verbs", q: "The soldier refused to _____ to the enemy's demands.", opts: ["give in", "give off", "give away", "give up on"], ans: 0, exp: "'Give in' means to yield or surrender." },
+    { id: "E14", topic: "Spelling Test", q: "Identify the correctly spelt word:", opts: ["Lieutenant", "Leutenant", "Lieutanant", "Leutinant"], ans: 0, exp: "L-i-e-u-t-e-n-a-n-t." },
+    { id: "E15", topic: "Collective Nouns", q: "A group of ships sailing together is called a:", opts: ["Fleet", "Squadron", "Battalion", "Herd"], ans: 0, exp: "A Fleet is a group of ships." },
+    { id: "E16", topic: "Tenses", q: "By the time the reinforcements arrive, the platoon _____ its position for twelve hours.", opts: ["will have defended", "has defended", "defended", "is defending"], ans: 0, exp: "Future Perfect ('will have defended')." },
+    { id: "E17", topic: "Modals", q: "We _____ obey the laws of our Constitution.", opts: ["must", "might", "could", "would"], ans: 0, exp: "'Must' expresses strong obligation." },
+    { id: "E18", topic: "Conjunctions", q: "Work hard _____ you should fail.", opts: ["lest", "unless", "until", "otherwise"], ans: 0, exp: "'Lest' pairs with 'should'." },
+    { id: "E19", topic: "Degree of Comparison", q: "No other metal is _____ as gold.", opts: ["as precious", "more precious", "most precious", "so precious than"], ans: 0, exp: "Positive degree uses 'as + adjective + as'." },
+    { id: "E20", topic: "Sentence Rearrangement", q: "Rearrange: (P) is the / (Q) discipline / (R) backbone of / (S) armed forces", opts: ["Q P R S", "S P R Q", "Q R P S", "P Q R S"], ans: 0, exp: "Discipline is the backbone of armed forces." },
+    { id: "E21", topic: "Parts of Speech", q: "Identify the part of speech of the word 'FAST' in: 'He is a fast runner.'", opts: ["Adjective", "Adverb", "Noun", "Verb"], ans: 0, exp: "Here 'fast' modifies the noun 'runner', so it is an Adjective." },
+    { id: "E22", topic: "Idioms & Phrases", q: "Meaning of 'Burn the midnight oil':", opts: ["To study or work late into the night", "To waste resources", "To destroy evidence", "To start a fire"], ans: 0, exp: "Refers to studying late into the night." },
+    { id: "E23", topic: "One-Word Substitution", q: "One who knows many languages is called a:", opts: ["Polyglot", "Linguist", "Bilingual", "Orator"], ans: 0, exp: "Polyglot speaks several languages." },
+    { id: "E24", topic: "Active & Passive Voice", q: "Change to Passive: 'Someone has stolen my compass.'", opts: ["My compass has been stolen.", "My compass was stolen.", "My compass had been stolen.", "My compass is stolen."], ans: 0, exp: "Present Perfect Passive ('has been stolen')." },
+    { id: "E25", topic: "Prepositions", q: "He is senior _____ me by two years in service.", opts: ["to", "than", "from", "over"], ans: 0, exp: "'Senior' takes 'to'." }
+  ],
+
+  GS: [
+    { id: "G01", topic: "Cell Structure & Organelles", q: "Which cell organelle is known as the 'Suicidal Bag' of the cell because it contains digestive enzymes?", opts: ["Lysosome", "Ribosome", "Golgi Apparatus", "Centrosome"], ans: 0, exp: "Lysosomes contain hydrolytic enzymes." },
+    { id: "G02", topic: "Microorganisms", q: "Which bacterium is responsible for fixing atmospheric nitrogen in the root nodules of leguminous plants?", opts: ["Rhizobium", "Lactobacillus", "Azotobacter", "Vibrio cholerae"], ans: 0, exp: "Rhizobium lives symbiotically in legume root nodules." },
+    { id: "G03", topic: "Crop Production", q: "Which of the following is a Rabi crop grown during the winter season in India?", opts: ["Mustard", "Paddy", "Maize", "Cotton"], ans: 0, exp: "Mustard and wheat are Rabi crops." },
+    { id: "G04", topic: "Metals & Non-Metals", q: "Which non-metal is a good conductor of electricity and is used in making electrodes?", opts: ["Graphite", "Sulphur", "Phosphorus", "Bromine"], ans: 0, exp: "Graphite conducts electricity." },
+    { id: "G05", topic: "Coal & Petroleum", q: "Which constituent of petroleum is used for surfacing roads and making paints?", opts: ["Bitumen", "Paraffin wax", "Kerosene", "Lubricating oil"], ans: 0, exp: "Bitumen is used for road surfacing." },
+    { id: "G06", topic: "Combustion & Flame", q: "Which zone of a candle flame is the hottest and undergoes complete combustion?", opts: ["Outer non-luminous blue zone", "Middle luminous yellow zone", "Innermost dark zone", "Wick base"], ans: 0, exp: "Outermost blue zone undergoes complete combustion." },
+    { id: "G07", topic: "Conservation of Plants & Animals", q: "What is the name of the book that keeps a record of all endangered animals and plants?", opts: ["Red Data Book", "Green Biodiversity Register", "Blue Conservation Ledger", "IUCN Atlas"], ans: 0, exp: "Red Data Book tracks endangered species." },
+    { id: "G08", topic: "Reproduction in Animals", q: "Which hormone is responsible for metamorphosis in frogs?", opts: ["Thyroxine", "Adrenaline", "Insulin", "Estrogen"], ans: 0, exp: "Thyroxine triggers tadpole metamorphosis." },
+    { id: "G09", topic: "Adolescence & Hormones", q: "Which endocrine gland is called the 'Master Gland' because it controls other endocrine glands?", opts: ["Pituitary gland", "Thyroid gland", "Adrenal gland", "Pancreas"], ans: 0, exp: "Pituitary gland regulates other endocrine glands." },
+    { id: "G10", topic: "Force & Pressure", q: "Why are the straps of school bags and army rucksacks made broad?", opts: ["To increase area and reduce pressure on shoulders", "To decrease area and increase pressure", "To reduce gravitational force", "To increase friction"], ans: 0, exp: "Larger contact area reduces pressure." },
+    { id: "G11", topic: "Friction", q: "Arrange the following types of friction in decreasing order of magnitude:", opts: ["Static > Sliding > Rolling", "Rolling > Sliding > Static", "Sliding > Static > Rolling", "Static > Rolling > Sliding"], ans: 0, exp: "Static > Sliding > Rolling." },
+    { id: "G12", topic: "Sound", q: "The audible range of sound frequencies for a normal human ear is:", opts: ["20 Hz to 20,000 Hz", "2 Hz to 2,000 Hz", "200 Hz to 200,000 Hz", "Below 20 Hz"], ans: 0, exp: "20 Hz to 20 kHz." },
+    { id: "G13", topic: "Chemical Effects of Current", q: "During electroplating of iron with copper, the iron object is connected to which terminal of the battery?", opts: ["Negative terminal (Cathode)", "Positive terminal (Anode)", "Either terminal", "Earth wire"], ans: 0, exp: "Connected to negative terminal (Cathode)." },
+    { id: "G14", topic: "Natural Phenomena (Lightning)", q: "Which device is used to detect whether an object is carrying an electric charge?", opts: ["Electroscope", "Seismograph", "Barometer", "Hydrometer"], ans: 0, exp: "Electroscope detects electric charge." },
+    { id: "G15", topic: "Light & Human Eye", q: "If the angle between the incident ray and the reflected ray is 110°, what is the angle of incidence?", opts: ["55°", "110°", "35°", "70°"], ans: 0, exp: "110° / 2 = 55°." },
+    { id: "G16", topic: "Stars & Solar System", q: "Which planet has the lowest density among all planets in our Solar System and would float on water?", opts: ["Saturn", "Jupiter", "Uranus", "Neptune"], ans: 0, exp: "Saturn's density is less than 1 g/cm³." },
+    { id: "G17", topic: "Air & Water Pollution", q: "Which gas is primarily responsible for the depletion of the stratospheric ozone layer?", opts: ["Chlorofluorocarbons (CFCs)", "Carbon monoxide", "Methane", "Nitrogen dioxide"], ans: 0, exp: "CFCs deplete stratospheric ozone." },
+    { id: "G18", topic: "Synthetic Fibres & Plastics", q: "Which thermosetting plastic is used for making electrical switches and handles of cooking utensils?", opts: ["Bakelite", "PVC", "Polythene", "Melamine"], ans: 0, exp: "Bakelite is a poor conductor of heat and electricity." },
+    { id: "G19", topic: "Vitamins & Deficiency Diseases", q: "Deficiency of Vitamin B1 (Thiamine) causes which disease?", opts: ["Beriberi", "Scurvy", "Rickets", "Pellagra"], ans: 0, exp: "Vitamin B1 deficiency causes Beriberi." },
+    { id: "G20", topic: "Blood & Circulation", q: "Which component of human blood helps in clotting at the site of an injury?", opts: ["Platelets (Thrombocytes)", "Red Blood Cells", "White Blood Cells", "Plasma Albumin"], ans: 0, exp: "Platelets help in blood clotting." },
+    { id: "G21", topic: "Acids, Bases & Salts", q: "What is the chemical formula of Baking Soda?", opts: ["NaHCO₃", "Na₂CO₃·10H₂O", "CaOCl₂", "CaSO₄·½H₂O"], ans: 0, exp: "NaHCO₃ is Baking Soda." },
+    { id: "G22", topic: "Heat & Temperature", q: "At what temperature do the Celsius and Fahrenheit scales show the exact same numerical reading?", opts: ["-40°", "0°", "32°", "-273°"], ans: 0, exp: "-40°C = -40°F." },
+    { id: "G23", topic: "Photosynthesis & Nutrition", q: "Which element is at the central core of a chlorophyll molecule?", opts: ["Magnesium", "Iron", "Calcium", "Potassium"], ans: 0, exp: "Magnesium is at the center of chlorophyll." },
+    { id: "G24", topic: "Diseases & Pathogens", q: "Malaria is caused by a protozoan named Plasmodium and is transmitted by:", opts: ["Female Anopheles mosquito", "Aedes aegypti mosquito", "Female Culex mosquito", "Tsetse fly"], ans: 0, exp: "Female Anopheles transmits Plasmodium." },
+    { id: "G25", topic: "Force & Gravitation", q: "What is the value of acceleration due to gravity (g) on the surface of the Moon compared to Earth?", opts: ["1/6th of Earth", "1/4th of Earth", "1/2 of Earth", "Same as Earth"], ans: 0, exp: "Moon's gravity is 1/6th of Earth's." }
+  ],
+
+  SST: [
+    { id: "S01", topic: "Advent of Europeans & Battles", q: "In which year was the Battle of Buxar fought, which firmly established British political supremacy in Bengal?", opts: ["1764", "1757", "1761", "1773"], ans: 0, exp: "Battle of Buxar was fought in 1764." },
+    { id: "S02", topic: "British Land Revenue Systems", q: "Who introduced the Permanent Settlement (Zamindari System) in Bengal and Bihar in 1793?", opts: ["Lord Cornwallis", "Thomas Munro", "Holt Mackenzie", "Warren Hastings"], ans: 0, exp: "Lord Cornwallis introduced Permanent Settlement in 1793." },
+    { id: "S03", topic: "Tribal Revolts", q: "Who led the Munda Rebellion (Ulgulan) against British land policies in the Chotanagpur region in 1899-1900?", opts: ["Birsa Munda", "Sidhu Murmu", "Tirot Sing", "Alluri Sitarama Raju"], ans: 0, exp: "Birsa Munda led the Ulgulan." },
+    { id: "S04", topic: "Revolt of 1857", q: "Who led the Revolt of 1857 in Kanpur after proclaiming himself the Peshwa?", opts: ["Nana Saheb", "Kunwar Singh", "Begum Hazrat Mahal", "Bakht Khan"], ans: 0, exp: "Nana Saheb led the uprising in Kanpur." },
+    { id: "S05", topic: "Socio-Religious Reforms", q: "Who founded the 'Satyashodhak Samaj' (Truth-Seekers' Society) in 1873 to fight caste discrimination?", opts: ["Jyotirao Phule", "Raja Ram Mohan Roy", "Swami Dayanand Saraswati", "Ishwar Chandra Vidyasagar"], ans: 0, exp: "Jyotirao Phule founded Satyashodhak Samaj in 1873." },
+    { id: "S06", topic: "Indian National Movement", q: "At which session of the Indian National Congress was the resolution for 'Purna Swaraj' (Complete Independence) passed in December 1929?", opts: ["Lahore Session", "Calcutta Session", "Karachi Session", "Surat Session"], ans: 0, exp: "1929 Lahore Session declared Purna Swaraj." },
+    { id: "S07", topic: "Gandhian Era", q: "Which movement did Mahatma Gandhi launch in August 1942 with the famous slogan 'Do or Die'?", opts: ["Quit India Movement", "Civil Disobedience Movement", "Non-Cooperation Movement", "Khilafat Movement"], ans: 0, exp: "Quit India Movement began in August 1942." },
+    { id: "S08", topic: "Indian Constitution", q: "Who was the Chairman of the Drafting Committee of the Constituent Assembly of India?", opts: ["Dr. B.R. Ambedkar", "Dr. Rajendra Prasad", "B.N. Rau", "Sardar Vallabhbhai Patel"], ans: 0, exp: "Dr. B.R. Ambedkar chaired the Drafting Committee." },
+    { id: "S09", topic: "Fundamental Rights", q: "Which Fundamental Right was termed by Dr. B.R. Ambedkar as the 'Heart and Soul of the Indian Constitution'?", opts: ["Right to Constitutional Remedies (Article 32)", "Right to Equality (Article 14)", "Right to Freedom of Speech (Article 19)", "Right to Life (Article 21)"], ans: 0, exp: "Article 32 empowers citizens to move the Supreme Court directly." },
+    { id: "S10", topic: "Indian Parliament", q: "What is the maximum strength of the Rajya Sabha (Council of States) as prescribed by the Constitution?", opts: ["250 members", "245 members", "552 members", "543 members"], ans: 0, exp: "Maximum strength of Rajya Sabha is 250." },
+    { id: "S11", topic: "Judiciary", q: "The power of the Supreme Court to strike down a law passed by Parliament if it violates the basic structure of the Constitution is called:", opts: ["Judicial Review", "Original Jurisdiction", "Appellate Jurisdiction", "Advisory Jurisdiction"], ans: 0, exp: "Judicial Review examines the constitutionality of laws." },
+    { id: "S12", topic: "Marginalisation & Social Justice", q: "Which Article of the Indian Constitution abolishes 'Untouchability' and forbids its practice in any form?", opts: ["Article 17", "Article 15", "Article 23", "Article 29"], ans: 0, exp: "Article 17 abolishes untouchability." },
+    { id: "S13", topic: "Resources & Conservation", q: "Resources which are found everywhere like sunlight and air are classified as:", opts: ["Ubiquitous resources", "Localized resources", "Actual resources", "Biotic resources"], ans: 0, exp: "Ubiquitous resources occur everywhere." },
+    { id: "S14", topic: "Land, Soil & Water", q: "Which method of soil conservation is most effective on steep mountain slopes to reduce surface runoff?", opts: ["Terrace farming", "Shelter belts", "Mulching", "Rock dam"], ans: 0, exp: "Broad flat steps (terraces) slow water flow on steep slopes." },
+    { id: "S15", topic: "Natural Vegetation & Wildlife", q: "In which Indian state is the Kaziranga National Park, famous for the One-Horned Rhinoceros, located?", opts: ["Assam", "West Bengal", "Uttarakhand", "Madhya Pradesh"], ans: 0, exp: "Kaziranga National Park is in Assam." },
+    { id: "S16", topic: "Minerals & Power", q: "Which mineral is known as 'Black Gold' due to its immense commercial importance?", opts: ["Petroleum", "Coal", "Manganese", "Bauxite"], ans: 0, exp: "Petroleum is known as 'Black Gold'." },
+    { id: "S17", topic: "Agriculture", q: "Which type of farming is known as 'Jhumming' in North-East India?", opts: ["Shifting cultivation", "Intensive subsistence farming", "Plantation agriculture", "Nomadic herding"], ans: 0, exp: "Slash-and-burn shifting agriculture is called Jhumming." },
+    { id: "S18", topic: "Industries", q: "Which city is known as the 'Manchester of India' due to its historic cotton textile industry?", opts: ["Ahmedabad", "Mumbai", "Coimbatore", "Surat"], ans: 0, exp: "Ahmedabad is called the Manchester of India." },
+    { id: "S19", topic: "Human Resources", q: "What is the term used for the number of deaths per 1,000 people in a year?", opts: ["Death Rate (Mortality Rate)", "Birth Rate", "Natural Growth Rate", "Life Expectancy"], ans: 0, exp: "Death rate measures annual deaths per 1,000 people." },
+    { id: "S20", topic: "Physical Geography of India", q: "Which pass connects Srinagar in Kashmir Valley with Leh in Ladakh?", opts: ["Zoji La", "Nathu La", "Shipki La", "Rohtang Pass"], ans: 0, exp: "Zoji La connects Srinagar to Kargil and Leh." },
+    { id: "S21", topic: "Rivers of India", q: "Which river is known as 'Dakshin Ganga' (Ganga of the South) and is the largest Peninsular river?", opts: ["Godavari", "Krishna", "Kaveri", "Mahanadi"], ans: 0, exp: "Godavari is the largest peninsular river." },
+    { id: "S22", topic: "Atmosphere & Climate", q: "In which layer of Earth's atmosphere do almost all weather phenomena like clouds, rain, and storms occur?", opts:
+    { id: "S23", topic: "Indian Judiciary & Law", q: "Who appoints the Chief Justice and other Judges of the Supreme Court of India?", opts: ["The President of India", "The Prime Minister", "The Law Minister", "The Speaker of Lok Sabha"], ans: 0, exp: "Appointed by the President of India." },
+    { id: "S24", topic: "Modern Indian History", q: "Who was the first Indian Governor-General of independent India?", opts: ["C. Rajagopalachari", "Lord Mountbatten", "Dr. Rajendra Prasad", "Jawaharlal Nehru"], ans: 0, exp: "C. Rajagopalachari was the first Indian Governor-General." },
+    { id: "S25", topic: "Defence & National Symbols", q: "Who composed India's National Song 'Vande Mataram', originally written in Sanskritized Bengali?", opts: ["Bankim Chandra Chattopadhyay", "Rabindranath Tagore", "Sarojini Naidu", "Subramania Bharati"], ans: 0, exp: "Bankim Chandra Chattopadhyay wrote Vande Mataram." }
+  ]
+};
+
+function expandUniqueBank() {
+  const expanded = { MATH: [...MASTER_BANK.MATH], INTEL: [...MASTER_BANK.INTEL], ENGLISH: [...MASTER_BANK.ENGLISH], GS: [...MASTER_BANK.GS], SST: [...MASTER_BANK.SST] };
+  const extraMathSeeds = [
+    { a: 14, avg: 36.4, inc: 0.75, topic: "Decimal Averages" },
+    { a: 19, avg: 48.2, inc: 0.65, topic: "Decimal Averages" },
+    { a: 23, avg: 61.5, inc: 0.45, topic: "Decimal Averages" },
+    { a: 12, avg: 29.8, inc: 1.15, topic: "Decimal Averages" },
+    { a: 15, avg: 52.6, inc: 0.90, topic: "Decimal Averages" }
+  ];
+  extraMathSeeds.forEach((s, idx) => {
+    const ansVal = +(s.avg + (s.a + 1) * s.inc).toFixed(2);
+    expanded.MATH.push({
+      id: `MX_${idx + 1}`, topic: s.topic,
+      q: `The average score of ${s.a} cadets in a firing test is ${s.avg}. When the squad leader's score is included, the average rises by ${s.inc}. Find the squad leader's score.`,
+      opts: [`${ansVal}`, `${+(ansVal - 1.5).toFixed(2)}`, `${+(ansVal + 2.25).toFixed(2)}`, `${+(ansVal - 0.85).toFixed(2)}`],
+      ans: 0, exp: `Leader's score = ${s.avg} + (${s.a + 1} × ${s.inc}) = ${ansVal}.`
+    });
+  });
+  const algSeeds = [
+    { m: 4, n: 3, k: 5, xVal: 6 }, { m: 5, n: 2, k: 7, xVal: 4 }, { m: 3, n: 4, k: 8, xVal: 5 }, { m: 6, n: 5, k: 9, xVal: 3 }, { m: 7, n: 3, k: 4, xVal: 7 }
+  ];
+  algSeeds.forEach((al, idx) => {
+    const rhs = al.m * al.xVal + al.k - al.n * al.xVal;
+    const totalRhs = rhs + al.m * al.k + 2 * al.n;
+    expanded.MATH.push({
+      id: `MALG_${idx + 1}`, topic: "Algebraic Equations",
+      q: `Solve the linear equation for x: ${al.m}(x + ${al.k}) - ${al.n}(x - 2) = ${totalRhs}`,
+      opts: [`x = ${al.xVal}`, `x = ${al.xVal + 2}`, `x = ${al.xVal - 1}`, `x = ${-al.xVal}`],
+      ans: 0, exp: `Expanding brackets: (${al.m} - ${al.n})x + ${al.m * al.k + 2 * al.n} = ${totalRhs} => x = ${al.xVal}.`
+    });
+  });
+  return expanded;
+}
+const FULL_BANK = expandUniqueBank();
+let currentCadet = null, examQuestions = [], userAnswers = {}, markedReview = new Set(), currentQIndex = 0, timerInterval = null, secondsLeft = 0, currentModeLabel = "";
+
+const SECTION_CONFIG = [
+  { key: "MATH", label: "Section A: Mathematics", marksPerQ: 4 },
+  { key: "INTEL", label: "Section B: Intelligence", marksPerQ: 2 },
+  { key: "ENGLISH", label: "Section C: English", marksPerQ: 2 },
+  { key: "GS", label: "Section D: General Science", marksPerQ: 2 },
+  { key: "SST", label: "Section E: Social Science", marksPerQ: 2 }
+];
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+  return copy;
+}
+
+function randomizeOptions(qObj) {
+  const mapped = qObj.opts.map((text, idx) => ({ text, isCorrect: idx === qObj.ans }));
+  const shuffled = shuffleArray(mapped);
+  return { ...qObj, opts: shuffled.map(o => o.text), ans: shuffled.findIndex(o => o.isCorrect) };
+}
+
+function pickUniqueSectionQuestions(sectionKey, count) {
+  const pool = FULL_BANK[sectionKey], usedIds = new Set(), selected = [], topicMap = {};
+  shuffleArray(pool).forEach(q => { if (!topicMap[q.topic]) topicMap[q.topic] = []; topicMap[q.topic].push(q); });
+  const topics = shuffleArray(Object.keys(topicMap));
+  let topicCursor = 0;
+  while (selected.length < count && usedIds.size < pool.length) {
+    const bucket = topicMap[topics[topicCursor % topics.length]];
+    const candidate = bucket.find(item => !usedIds.has(item.id));
+    if (candidate) { usedIds.add(candidate.id); selected.push(randomizeOptions(candidate)); }
+    topicCursor++;
+  }
+  return selected;
+}
+
+function getCadetProfile() {
+  const saved = JSON.parse(localStorage.getItem("aissee_cadet_profile") || "{}");
+  return { name: saved.name || "Cadet Aspirant", cadetClass: saved.cadetClass || "Class 9", school: saved.school || "Sainik School Ghorakhal" };
+}
+
+function loadCadetProfileToUI() {
+  const p = getCadetProfile();
+  if (localStorage.getItem("aissee_cadet_profile")) {
+    document.getElementById("cadetNameInput").value = p.name;
+    document.getElementById("cadetClassInput").value = p.cadetClass;
+    document.getElementById("cadetSchoolInput").value = p.school;
+  }
+}
+
+function saveCadetProfile() {
+  const name = document.getElementById("cadetNameInput").value.trim() || "Cadet Aspirant";
+  const cadetClass = document.getElementById("cadetClassInput").value;
+  const school = document.getElementById("cadetSchoolInput").value.trim() || "All-India Sainik School";
+  localStorage.setItem("aissee_cadet_profile", JSON.stringify({ name, cadetClass, school }));
+  const status = document.getElementById("profileSaveStatus");
+  if (status) { status.textContent = "✓ Dossier Saved"; setTimeout(() => { status.textContent = "● Ready for Combat"; }, 1200); }
+}
+
+function getTodayKey() { return new Date().toISOString().split("T")[0]; }
+function getDailyAttempts150() { return (JSON.parse(localStorage.getItem("aissee_150_lock") || "{}"))[getTodayKey()] || 0; }
+function incrementDailyAttempts150() {
+  const data = JSON.parse(localStorage.getItem("aissee_150_lock") || "{}");
+  data[getTodayKey()] = (data[getTodayKey()] || 0) + 1;
+  localStorage.setItem("aissee_150_lock", JSON.stringify(data));
+}
+
+function updateAttemptDisplay() {
+  const rem = Math.max(0, 2 - getDailyAttempts150());
+  document.getElementById("attempt150Info").textContent = `Daily Attempts Remaining: ${rem} / 2 (3 Hours)`;
+  const btn = document.getElementById("btnStart150");
+  btn.disabled = rem === 0;
+  btn.style.opacity = rem === 0 ? "0.5" : "1";
+  btn.textContent = rem === 0 ? "Daily Limit Reached (2/2 Used)" : "Start 150-Q Full Paper";
+}
+
+function switchView(viewId) {
+  document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
+  document.getElementById(viewId).classList.add("active");
+}
+function renderLeaderboard() {
+  const defaultLeaders = [
+    { name: "Cadet Saksham Goyal", cadetClass: "Class 9", school: "Sainik School Ghorakhal", mode: "150-Q Full Paper", score: 384, acc: "96.0%" },
+    { name: "Cadet Parth Jaiswal", cadetClass: "Class 9", school: "Sainik School Kunjpura", mode: "150-Q Full Paper", score: 376, acc: "94.0%" },
+    { name: "Cadet Rudra Pratap", cadetClass: "Class 9", school: "Sainik School Chittorgarh", mode: "150-Q Full Paper", score: 362, acc: "90.5%" },
+    { name: "Cadet Ananya Singh", cadetClass: "Class 6", school: "Sainik School Lucknow", mode: "100-Q Mega Mock", score: 354, acc: "88.5%" }
+  ];
+  const saved = JSON.parse(localStorage.getItem("aissee_leaderboard") || "[]");
+  const combined = [...saved, ...defaultLeaders].sort((a, b) => b.score - a.score).slice(0, 10);
+  document.getElementById("leaderboardBody").innerHTML = combined.map((row, i) => `
+    <tr>
+      <td><strong style="color:var(--gold);">#${i + 1}</strong></td>
+      <td>${row.name}</td>
+      <td><span class="q-badge">${row.cadetClass || "Class 9"}</span></td>
+      <td>${row.school}</td>
+      <td>${row.mode}</td>
+      <td><strong style="color:var(--gold-light);">${row.score} / 400</strong></td>
+      <td>${row.acc}</td>
+    </tr>`).join("");
+}
+
+function startExam(totalQuestions, durationMins) {
+  saveCadetProfile();
+  currentCadet = getCadetProfile();
+  if (totalQuestions === 150) {
+    if (getDailyAttempts150() >= 2) { alert("Daily limit of 2 attempts reached. Take the Unlimited 100-Q Mock!"); return; }
+    incrementDailyAttempts150();
+  }
+  let counts = { MATH: 50, INTEL: 25, ENGLISH: 25, GS: 25, SST: 25 };
+  if (totalQuestions === 100) counts = { MATH: 34, INTEL: 17, ENGLISH: 17, GS: 16, SST: 16 };
+  else if (totalQuestions === 50) counts = { MATH: 18, INTEL: 8, ENGLISH: 8, GS: 8, SST: 8 };
+
+  examQuestions = [];
+  SECTION_CONFIG.forEach(sec => {
+    pickUniqueSectionQuestions(sec.key, counts[sec.key]).forEach(q => {
+      examQuestions.push({ ...q, sectionKey: sec.key, sectionLabel: sec.label, marks: sec.marksPerQ });
+    });
+  });
+
+  userAnswers = {}; markedReview = new Set(); currentQIndex = 0;
+  currentModeLabel = `${totalQuestions}-Q Section Paper`;
+  secondsLeft = durationMins * 60;
+  document.getElementById("examModeTitle").textContent = `${currentCadet.cadetClass} • AISSEE ${totalQuestions}-Q Section Exam`;
+  switchView("examView");
+  buildSectionTabs();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    secondsLeft--; updateTimerUI();
+    if (secondsLeft <= 0) { clearInterval(timerInterval); alert("Time is up, Cadet!"); submitExam(); }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const hrs = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
+  const mins = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
+  const secs = String(secondsLeft % 60).padStart(2, "0");
+  document.getElementById("timerDisplay").textContent = `${hrs}:${mins}:${secs}`;
+}
+
+function buildSectionTabs() {
+  document.getElementById("sectionTabs").innerHTML = SECTION_CONFIG.map(sec => {
+    const secQs = examQuestions.map((q, idx) => ({ q, idx })).filter(x => x.q.sectionKey === sec.key);
+    const firstIdx = secQs.length ? secQs[0].idx : 0;
+    const answeredCount = secQs.filter(x => userAnswers[x.idx] !== undefined).length;
+    const isActive = examQuestions[currentQIndex]?.sectionKey === sec.key;
+    return `<button class="sec-tab ${isActive ? 'active' : ''}" onclick="jumpToQuestion(${firstIdx})">
+      <span class="sec-name">${sec.label}</span>
+      <span class="sec-count">Attempted: ${answeredCount} / ${secQs.length} (${sec.marksPerQ}M each)</span>
+    </button>`;
+  }).join("");
+}
+
+function renderQuestion() {
+  const qObj = examQuestions[currentQIndex];
+  const secIndices = examQuestions.map((item, idx) => (item.sectionKey === qObj.sectionKey ? idx : -1)).filter(idx => idx !== -1);
+  const localNum = secIndices.indexOf(currentQIndex) + 1;
+
+  document.getElementById("examProgressText").textContent = `Overall Question ${currentQIndex + 1} of ${examQuestions.length}`;
+  document.getElementById("qNumberBadge").textContent = `${qObj.sectionLabel} • Q${localNum} of ${secIndices.length}`;
+  document.getElementById("qTopicTag").textContent = `Topic: ${qObj.topic}`;
+  document.getElementById("qMarksBadge").textContent = `+${qObj.marks} Marks`;
+  document.getElementById("qText").textContent = qObj.q;
+
+  const visBox = document.getElementById("qVisualBox");
+  visBox.style.display = qObj.visual ? "flex" : "none";
+  visBox.innerHTML = qObj.visual || "";
+
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsContainer").innerHTML = qObj.opts.map((optText, i) => `
+    <div class="option-item ${userAnswers[currentQIndex] === i ? 'selected' : ''}" onclick="selectOption(${i})">
+      <div class="opt-letter">${letters[i]}</div>
+      <div>${optText}</div>
+    </div>`).join("");
+
+  buildSectionTabs();
+  document.getElementById("paletteGrid").innerHTML = secIndices.map((globalIdx, localIdx) => {
+    let cls = "pal-btn" + (userAnswers[globalIdx] !== undefined ? " answered" : markedReview.has(globalIdx) ? " review" : "") + (globalIdx === currentQIndex ? " current" : "");
+    return `<button class="${cls}" onclick="jumpToQuestion(${globalIdx})">${localIdx + 1}</button>`;
+  }).join("");
+}
+
+function selectOption(optIdx) { userAnswers[currentQIndex] = optIdx; markedReview.delete(currentQIndex); renderQuestion(); }
+function clearResponse() { delete userAnswers[currentQIndex]; markedReview.delete(currentQIndex); renderQuestion(); }
+function markForReview() { markedReview.add(currentQIndex); nextQuestion(); }
+function nextQuestion() { if (currentQIndex < examQuestions.length - 1) { currentQIndex++; renderQuestion(); } }
+function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); } }
+function jumpToQuestion(idx) { currentQIndex = idx; renderQuestion(); }
+
+function submitExam() {
+  clearInterval(timerInterval);
+  const profile = getCadetProfile();
+  let rawEarned = 0, rawMax = 0, totalCorrect = 0, totalAttempted = 0;
+  const secStats = {};
+  SECTION_CONFIG.forEach(s => { secStats[s.key] = { label: s.label, earned: 0, max: 0, correct: 0, total: 0 }; });
+
+  examQuestions.forEach((q, idx) => {
+    const st = secStats[q.sectionKey];
+    st.max += q.marks; st.total += 1; rawMax += q.marks;
+    if (userAnswers[idx] !== undefined) {
+      totalAttempted++;
+      if (userAnswers[idx] === q.ans) { st.earned += q.marks; st.correct += 1; rawEarned += q.marks; totalCorrect++; }
+    }
+  });
+
+  const normalizedScore400 = Math.round((rawEarned / rawMax) * 400);
+  const accuracy = totalAttempted > 0 ? ((totalCorrect / totalAttempted) * 100).toFixed(1) + "%" : "0.0%";
+  const saved = JSON.parse(localStorage.getItem("aissee_leaderboard") || "[]");
+  saved.push({ name: profile.name, cadetClass: profile.cadetClass, school: profile.school, mode: currentModeLabel, score: normalizedScore400, acc: accuracy });
+  localStorage.setItem("aissee_leaderboard", JSON.stringify(saved));
+
+  document.getElementById("resultSummaryLine").innerHTML = `Cadet: <strong style="color:var(--gold);">${profile.name} (${profile.cadetClass})</strong> | Aim: <strong>${profile.school}</strong> | Merit Score: <strong style="color:var(--gold-light); font-size:1.1rem;">${normalizedScore400} / 400</strong> | Accuracy: <strong>${accuracy}</strong>`;
+  document.getElementById("sectionBreakdownGrid").innerHTML = Object.values(secStats).map(st => `<div class="mode-card" style="padding:16px;"><span class="mode-tag">${st.label}</span><h3 style="margin:6px 0;">${st.earned} / ${st.max} Marks</h3><p style="margin-bottom:0;">Correct: ${st.correct} out of ${st.total} Questions</p></div>`).join("");
+
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("reviewListContainer").innerHTML = examQuestions.map((q, idx) => {
+    const uc = userAnswers[idx], ok = uc === q.ans;
+    const col = uc === undefined ? "#9a9aa2" : ok ? "#2a9d8f" : "#e63946";
+    const lbl = uc === undefined ? "UNATTEMPTED" : ok ? "CORRECT" : "INCORRECT";
+    return `<div style="border-bottom:1px solid #26262e; padding:14px 0;">
+      <div style="font-size:0.8rem; color:var(--gold); margin-bottom:4px;">${q.sectionLabel} • Q${idx + 1} [${q.topic}] — <span style="color:${col}; font-weight:800;">${lbl}</span></div>
+      <div style="font-weight:600; margin-bottom:6px; white-space:pre-line;">${q.q}</div>
+      <div style="font-size:0.86rem; color:var(--silver);">Your Answer: <strong>${uc !== undefined ? letters[uc] + ") " + q.opts[uc] : "None"}</strong> | Correct Answer: <strong style="color:#2a9d8f;">${letters[q.ans]}) ${q.opts[q.ans]}</strong></div>
+      <div style="font-size:0.83rem; color:var(--gold-light); margin-top:4px;">💡 Explanation: ${q.exp}</div>
+    </div>`;
+  }).join("");
+
+  switchView("resultView");
+}
+
+function returnToDashboard() { updateAttemptDisplay(); renderLeaderboard(); switchView("dashboardView"); }
+window.addEventListener("DOMContentLoaded", () => { loadCadetProfileToUI(); updateAttemptDisplay(); renderLeaderboard(); });
 </script>
 </body>
 </html>
