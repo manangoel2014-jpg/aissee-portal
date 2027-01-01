@@ -813,17 +813,17 @@
     <div class="fs-ai-header">
       <div>
         <h2>ASK AI • DEDICATED CADET TUTOR</h2>
-        <div style="font-size:0.7rem; color:var(--success); font-weight:700;">CALM STEP-BY-STEP &amp; SHORTCUT TRICKS ENGINE</div>
+        <div style="font-size:0.7rem; color:var(--success); font-weight:700;">UNIVERSAL STUDY &amp; GENERAL DOUBT SOLVER</div>
       </div>
       <button type="button" class="btn btn-silver" onclick="closeModal('dedicatedAiModal')">Homepage</button>
     </div>
 
     <div class="fs-ai-messages" id="aiChatMessages">
-      <div class="msg msg-ai">Jai Hind Cadet! Take a deep breath and stay calm. I am your Dedicated Study AI Tutor. Ask me any Maths, Reasoning, English, Science, or SST question — I will explain it in the easiest step-by-step way with real exam shortcut tricks so you can solve it in seconds!</div>
+      <div class="msg msg-ai">Jai Hind Cadet! Take a deep breath and stay calm. Ask me any question — Maths calculations, Reasoning tricks, Science, History, English, or general knowledge — I will explain it in the easiest way!</div>
     </div>
 
     <div class="fs-ai-inputbar">
-      <input type="text" id="aiUserInput" class="input-dark" style="flex:1;" placeholder="Ask your study doubt or shortcut trick here..." onkeydown="if(event.key==='Enter') sendDedicatedAiMessage()" />
+      <input type="text" id="aiUserInput" class="input-dark" style="flex:1;" placeholder="Ask any question here..." onkeydown="if(event.key==='Enter') sendDedicatedAiMessage()" />
       <button type="button" class="btn btn-gold" onclick="sendDedicatedAiMessage()">Ask</button>
     </div>
   </div>
@@ -1105,24 +1105,17 @@
         (promptSvg ? '<div style="margin-bottom:10px;">' + promptSvg + '</div>' : '') +
         '<div class="diagram-options-grid">' + cardsHtml + '</div>';
     }
+
     /* =========================================================================
        5. HIGH-DIFFICULTY QUESTION BANK + GUARANTEED 4K VISUALS
        ========================================================================= */
     const STATIC_QUESTION_BANK = [
-      // --- INTELLIGENCE (4K VENN, MIRROR, WATER + HARD LOGIC) ---
       {
         id: 'INT_VENN_01', section: 'Intelligence', topic: 'Venn Diagrams', difficulty: 'Challenger', isVisual: true,
         text: 'Identify the diagram that best represents the exact logical relationship among:\n"Women, Mothers, Teachers"',
-        visualHtml: renderDiagramPrompt(
-          '4K Logical Venn Analysis — Inspect Each Labeled Diagram Below',
-          '',
-          [
-            buildVennSvg('three_intersect'),
-            buildVennSvg('inside_intersect'),
-            buildVennSvg('concentric'),
-            buildVennSvg('chain_intersect')
-          ]
-        ),
+        visualHtml: renderDiagramPrompt('4K Logical Venn Analysis — Inspect Each Labeled Diagram Below', '', [
+          buildVennSvg('three_intersect'), buildVennSvg('inside_intersect'), buildVennSvg('concentric'), buildVennSvg('chain_intersect')
+        ]),
         options: ['Diagram 1', 'Diagram 2', 'Diagram 3', 'Diagram 4'],
         answer: 1,
         explanation: 'All Mothers are strictly Women (inner circle completely inside Women), while some Women and some Mothers can be Teachers (third circle intersects both). Hence Diagram 2 is correct.'
@@ -1130,16 +1123,9 @@
       {
         id: 'INT_VENN_02', section: 'Intelligence', topic: 'Venn Diagrams', difficulty: 'Challenger', isVisual: true,
         text: 'Select the diagram that accurately depicts the relationship between:\n"Earth, Asia, New Delhi"',
-        visualHtml: renderDiagramPrompt(
-          '4K Spatial Set Representation',
-          '',
-          [
-            buildVennSvg('concentric'),
-            buildVennSvg('inside_intersect'),
-            buildVennSvg('disjoint'),
-            buildVennSvg('three_intersect')
-          ]
-        ),
+        visualHtml: renderDiagramPrompt('4K Spatial Set Representation', '', [
+          buildVennSvg('concentric'), buildVennSvg('inside_intersect'), buildVennSvg('disjoint'), buildVennSvg('three_intersect')
+        ]),
         options: ['Diagram 1', 'Diagram 2', 'Diagram 3', 'Diagram 4'],
         answer: 0,
         explanation: 'New Delhi lies completely inside Asia, and Asia lies completely inside Earth. Three concentric circles in Diagram 1 represent this.'
@@ -1147,16 +1133,9 @@
       {
         id: 'INT_VENN_03', section: 'Intelligence', topic: 'Venn Diagrams', difficulty: 'Hard', isVisual: true,
         text: 'Choose the diagram that best illustrates the relationship among:\n"Doctors, Athletes, Musicians"',
-        visualHtml: renderDiagramPrompt(
-          '4K Multi-Set Overlap Diagram',
-          '',
-          [
-            buildVennSvg('disjoint'),
-            buildVennSvg('concentric'),
-            buildVennSvg('three_intersect'),
-            buildVennSvg('inside_intersect')
-          ]
-        ),
+        visualHtml: renderDiagramPrompt('4K Multi-Set Overlap Diagram', '', [
+          buildVennSvg('disjoint'), buildVennSvg('concentric'), buildVennSvg('three_intersect'), buildVennSvg('inside_intersect')
+        ]),
         options: ['Diagram 1', 'Diagram 2', 'Diagram 3', 'Diagram 4'],
         answer: 2,
         explanation: 'A Doctor can also be an Athlete and a Musician simultaneously. Three mutually intersecting circles in Diagram 3 represent this.'
@@ -1164,16 +1143,9 @@
       {
         id: 'INT_MIRROR_01', section: 'Intelligence', topic: 'Mirror and Water Images', difficulty: 'Challenger', isVisual: true,
         text: 'A vertical mirror is placed to the right of the given 4K figure containing code "SAINIK9". Choose the exact Mirror Image.',
-        visualHtml: renderDiagramPrompt(
-          'Reference Figure (Vertical Mirror on Right)',
-          buildMirrorWaterSvg('SAINIK9', 'normal'),
-          [
-            buildMirrorWaterSvg('SAINIK9', 'water_correct'),
-            buildMirrorWaterSvg('SAINIK9', 'mirror_correct'),
-            buildMirrorWaterSvg('SAINIK9', 'both_flip'),
-            buildMirrorWaterSvg('SAINIK9', 'tilt')
-          ]
-        ),
+        visualHtml: renderDiagramPrompt('Reference Figure (Vertical Mirror on Right)', buildMirrorWaterSvg('SAINIK9', 'normal'), [
+          buildMirrorWaterSvg('SAINIK9', 'water_correct'), buildMirrorWaterSvg('SAINIK9', 'mirror_correct'), buildMirrorWaterSvg('SAINIK9', 'both_flip'), buildMirrorWaterSvg('SAINIK9', 'tilt')
+        ]),
         options: ['Diagram 1', 'Diagram 2', 'Diagram 3', 'Diagram 4'],
         answer: 1,
         explanation: 'In a vertical mirror image, left and right flip laterally while top and bottom remain unchanged. Diagram 2 shows the exact lateral inversion.'
@@ -1181,16 +1153,9 @@
       {
         id: 'INT_WATER_01', section: 'Intelligence', topic: 'Mirror and Water Images', difficulty: 'Challenger', isVisual: true,
         text: 'Find the exact Water Image (horizontal reflection at the bottom) of the given 4K figure "CADET7".',
-        visualHtml: renderDiagramPrompt(
-          'Reference Figure (Horizontal Water Surface Below)',
-          buildMirrorWaterSvg('CADET7', 'normal'),
-          [
-            buildMirrorWaterSvg('CADET7', 'mirror_correct'),
-            buildMirrorWaterSvg('CADET7', 'both_flip'),
-            buildMirrorWaterSvg('CADET7', 'water_correct'),
-            buildMirrorWaterSvg('CADET7', 'tilt')
-          ]
-        ),
+        visualHtml: renderDiagramPrompt('Reference Figure (Horizontal Water Surface Below)', buildMirrorWaterSvg('CADET7', 'normal'), [
+          buildMirrorWaterSvg('CADET7', 'mirror_correct'), buildMirrorWaterSvg('CADET7', 'both_flip'), buildMirrorWaterSvg('CADET7', 'water_correct'), buildMirrorWaterSvg('CADET7', 'tilt')
+        ]),
         options: ['Diagram 1', 'Diagram 2', 'Diagram 3', 'Diagram 4'],
         answer: 2,
         explanation: 'In a water image, top and bottom invert vertically while left and right stay in the same horizontal position. Diagram 3 is the exact water reflection.'
@@ -1198,12 +1163,7 @@
       {
         id: 'INT_CODE_01', section: 'Intelligence', topic: 'Coding-Decoding', difficulty: 'Challenger',
         text: 'In a military cipher, "SAINIK" is coded as "19-26-9-13-9-16" using alternating forward and reverse alphabetical positions. How will "OFFICER" be coded in the same cipher?',
-        options: [
-          '15-21-6-18-3-22-18',
-          '15-6-6-9-3-5-18',
-          '12-21-21-18-24-22-9',
-          '15-21-6-9-3-22-18'
-        ],
+        options: ['15-21-6-18-3-22-18', '15-6-6-9-3-5-18', '12-21-21-18-24-22-9', '15-21-6-9-3-22-18'],
         answer: 0,
         explanation: 'Odd positions use forward rank (O=15, F=6, C=3, R=18) and even positions use reverse rank 27-pos (F=21, I=18, E=22). Thus 15-21-6-18-3-22-18.'
       },
@@ -1235,8 +1195,6 @@
         answer: 1,
         explanation: 'Facing centre, counter-clockwise order is U -> S -> R -> T -> P -> Q. Immediate left of R (clockwise) is S.'
       },
-
-      // --- MATHEMATICS ---
       {
         id: 'MATH_AVG_01', section: 'Mathematics', topic: 'Average, Median, Mode', difficulty: 'Challenger',
         text: 'The average weight of 16 cadets in a squad is 54.75 kg. When two new cadets join, the average increases by 0.65 kg. If one of the new cadets weighs 58.4 kg, find the exact weight of the second new cadet.',
@@ -1279,29 +1237,17 @@
         answer: 0,
         explanation: '2(A+B+C) 1-day work = 1/12 + 1/15 + 1/20 = 1/5 => A+B+C = 1/10. A alone = 1/10 - 1/15 = 1/30 => 30 days.'
       },
-
-      // --- ENGLISH ---
       {
         id: 'ENG_VOICE_01', section: 'English', topic: 'Active and Passive Voice', difficulty: 'Hard',
         text: 'Choose the correct Passive Voice transformation:\n"Who taught the cadets tactical navigation?"',
-        options: [
-          'By whom were the cadets taught tactical navigation?',
-          'By whom was the cadets taught tactical navigation?',
-          'Who was taught tactical navigation by the cadets?',
-          'By whom the cadets were taught tactical navigation?'
-        ],
+        options: ['By whom were the cadets taught tactical navigation?', 'By whom was the cadets taught tactical navigation?', 'Who was taught tactical navigation by the cadets?', 'By whom the cadets were taught tactical navigation?'],
         answer: 0,
         explanation: '"Who" changes to "By whom", followed by auxiliary "were" (for plural subject "cadets") and V3 "taught".'
       },
       {
         id: 'ENG_NAR_01', section: 'English', topic: 'Direct and Indirect Speech', difficulty: 'Challenger',
         text: 'Convert into Indirect Speech:\nThe Colonel said to the cadets, "Do not abandon your post until the signal is given."',
-        options: [
-          'The Colonel ordered the cadets not to abandon their post until the signal was given.',
-          'The Colonel said the cadets to not abandon your post until the signal is given.',
-          'The Colonel requested the cadets do not abandon their post until the signal was given.',
-          'The Colonel ordered the cadets not to abandon our post until the signal had given.'
-        ],
+        options: ['The Colonel ordered the cadets not to abandon their post until the signal was given.', 'The Colonel said the cadets to not abandon your post until the signal is given.', 'The Colonel requested the cadets do not abandon their post until the signal was given.', 'The Colonel ordered the cadets not to abandon our post until the signal had given.'],
         answer: 0,
         explanation: 'Imperative negative command uses "ordered + object + not to + V1", pronoun "your" becomes "their", and "is" shifts to "was".'
       },
@@ -1315,29 +1261,17 @@
       {
         id: 'ENG_IDIOM_01', section: 'English', topic: 'Idioms and Phrases', difficulty: 'Normal',
         text: 'Select the exact meaning of the idiom: "To cross the Rubicon"',
-        options: [
-          'To take a decisive step from which there is no turning back',
-          'To retreat strategically from a difficult battlefield',
-          'To negotiate peace between two rival nations',
-          'To hesitate before making an important decision'
-        ],
+        options: ['To take a decisive step from which there is no turning back', 'To retreat strategically from a difficult battlefield', 'To negotiate peace between two rival nations', 'To hesitate before making an important decision'],
         answer: 0,
         explanation: '"Cross the Rubicon" means committing irrevocably to a bold course of action.'
       },
       {
         id: 'ENG_SVA_01', section: 'English', topic: 'Subject-Verb Agreement', difficulty: 'Hard',
         text: 'Identify the error-free sentence:',
-        options: [
-          'Neither the commander nor his platoon members were aware of the sudden terrain shift.',
-          'Neither the commander nor his platoon members was aware of the sudden terrain shift.',
-          'Neither the commander or his platoon members were aware of the sudden terrain shift.',
-          'Neither the commander nor his platoon members has been aware of the sudden terrain shift.'
-        ],
+        options: ['Neither the commander nor his platoon members were aware of the sudden terrain shift.', 'Neither the commander nor his platoon members was aware of the sudden terrain shift.', 'Neither the commander or his platoon members were aware of the sudden terrain shift.', 'Neither the commander nor his platoon members has been aware of the sudden terrain shift.'],
         answer: 0,
         explanation: 'With "Neither...nor", the verb agrees with the nearer subject ("platoon members" - plural), requiring "were".'
       },
-
-      // --- GENERAL SCIENCE ---
       {
         id: 'GS_CAL_01', section: 'General Science', topic: 'How to Find Calorific Value of Fuel', difficulty: 'Hard',
         text: 'In a laboratory test, complete combustion of 4.5 kg of an experimental aviation fuel produces 198,000 kJ of heat. Calculate its calorific value.',
@@ -1348,24 +1282,14 @@
       {
         id: 'GS_ELEC_01', section: 'General Science', topic: 'Electroplating and Artificial Jewellery', difficulty: 'Hard',
         text: 'During electroplating of a steel spoon with pure silver, which configuration must be maintained in the electrolytic cell?',
-        options: [
-          'Steel spoon as Cathode, pure silver plate as Anode, silver nitrate solution as Electrolyte',
-          'Steel spoon as Anode, pure silver plate as Cathode, copper sulphate as Electrolyte',
-          'Both electrodes of steel dipped in distilled water',
-          'Pure silver plate as Cathode and steel spoon as Anode in dilute acid'
-        ],
+        options: ['Steel spoon as Cathode, pure silver plate as Anode, silver nitrate solution as Electrolyte', 'Steel spoon as Anode, pure silver plate as Cathode, copper sulphate as Electrolyte', 'Both electrodes of steel dipped in distilled water', 'Pure silver plate as Cathode and steel spoon as Anode in dilute acid'],
         answer: 0,
         explanation: 'The object to be coated (steel spoon) is connected to the negative terminal (Cathode), and the coating metal (pure silver) is connected to the positive terminal (Anode).'
       },
       {
         id: 'GS_ENDO_01', section: 'General Science', topic: 'Endocrine Glands and Target Sites', difficulty: 'Hard',
         text: 'Which endocrine gland secretes the hormone that regulates blood sugar levels, and what is its primary target action?',
-        options: [
-          'Pancreas secretes Insulin, signaling liver and muscle cells to absorb glucose',
-          'Thyroid secretes Adrenaline, increasing heart rate during emergency',
-          'Pituitary secretes Thyroxine, controlling metamorphosis in amphibians',
-          'Adrenal gland secretes Estrogen, regulating secondary sexual characters'
-        ],
+        options: ['Pancreas secretes Insulin, signaling liver and muscle cells to absorb glucose', 'Thyroid secretes Adrenaline, increasing heart rate during emergency', 'Pituitary secretes Thyroxine, controlling metamorphosis in amphibians', 'Adrenal gland secretes Estrogen, regulating secondary sexual characters'],
         answer: 0,
         explanation: 'The Pancreas secretes Insulin directly into the bloodstream to lower and regulate blood glucose levels.'
       },
@@ -1383,70 +1307,42 @@
         answer: 0,
         explanation: 'n = 360° / 45° = 8 (an even integer). Number of images = n - 1 = 8 - 1 = 7.'
       },
-
-      // --- SOCIAL SCIENCE ---
       {
         id: 'SST_1857_01', section: 'Social Science', topic: 'Revolts of 1857', difficulty: 'Hard',
         text: 'Match the 1857 Revolt leaders with their centres: (1) Kunwar Singh, (2) Begum Hazrat Mahal, (3) Nana Saheb, (4) Rani Lakshmibai.',
-        options: [
-          '1-Arrah (Bihar), 2-Lucknow, 3-Kanpur, 4-Jhansi',
-          '1-Kanpur, 2-Jhansi, 3-Lucknow, 4-Arrah (Bihar)',
-          '1-Lucknow, 2-Arrah (Bihar), 3-Jhansi, 4-Kanpur',
-          '1-Jhansi, 2-Kanpur, 3-Arrah (Bihar), 4-Lucknow'
-        ],
+        options: ['1-Arrah (Bihar), 2-Lucknow, 3-Kanpur, 4-Jhansi', '1-Kanpur, 2-Jhansi, 3-Lucknow, 4-Arrah (Bihar)', '1-Lucknow, 2-Arrah (Bihar), 3-Jhansi, 4-Kanpur', '1-Jhansi, 2-Kanpur, 3-Arrah (Bihar), 4-Lucknow'],
         answer: 0,
         explanation: 'Kunwar Singh led in Arrah (Bihar), Begum Hazrat Mahal in Lucknow, Nana Saheb in Kanpur, and Rani Lakshmibai in Jhansi.'
       },
       {
         id: 'SST_JUD_01', section: 'Social Science', topic: 'The Judiciary', difficulty: 'Hard',
         text: 'Under the Indian Constitution, Public Interest Litigation (PIL) was introduced in the early 1980s primarily to:',
-        options: [
-          'Allow any individual or organization to file a case in High Court or Supreme Court on behalf of those whose rights are violated',
-          'Restrict common citizens from approaching the Supreme Court directly',
-          'Transfer all criminal trials to military tribunals',
-          'Allow Parliament to overrule Fundamental Rights without judicial review'
-        ],
+        options: ['Allow any individual or organization to file a case in High Court or Supreme Court on behalf of those whose rights are violated', 'Restrict common citizens from approaching the Supreme Court directly', 'Transfer all criminal trials to military tribunals', 'Allow Parliament to overrule Fundamental Rights without judicial review'],
         answer: 0,
         explanation: 'PIL dramatically increased access to justice by letting public-spirited citizens approach the higher judiciary for marginalized groups.'
       },
       {
         id: 'SST_WIND_01', section: 'Social Science', topic: 'Pressure and Wind System', difficulty: 'Hard',
         text: 'Why do winds deflect towards the right in the Northern Hemisphere and towards the left in the Southern Hemisphere?',
-        options: [
-          'Due to the Coriolis force caused by the rotation of the Earth on its axis',
-          'Due to gravitational pull of the Moon on ocean currents',
-          'Due to revolution of the Earth around the Sun in an elliptical orbit',
-          'Due to high salinity differences between polar and tropical seas'
-        ],
+        options: ['Due to the Coriolis force caused by the rotation of the Earth on its axis', 'Due to gravitational pull of the Moon on ocean currents', 'Due to revolution of the Earth around the Sun in an elliptical orbit', 'Due to high salinity differences between polar and tropical seas'],
         answer: 0,
         explanation: 'Earth’s rotation creates the Coriolis effect, deflecting moving air to the right in the Northern Hemisphere and left in the Southern Hemisphere.'
       },
       {
         id: 'SST_CONST_01', section: 'Social Science', topic: 'Indian Constitution', difficulty: 'Normal',
         text: 'Which Fundamental Right in the Indian Constitution empowers a citizen to move the Supreme Court directly if any of their Fundamental Rights are violated?',
-        options: [
-          'Right to Constitutional Remedies (Article 32)',
-          'Right to Freedom of Religion (Article 25)',
-          'Right against Exploitation (Article 23)',
-          'Cultural and Educational Rights (Article 29)'
-        ],
+        options: ['Right to Constitutional Remedies (Article 32)', 'Right to Freedom of Religion (Article 25)', 'Right against Exploitation (Article 23)', 'Cultural and Educational Rights (Article 29)'],
         answer: 0,
         explanation: 'Dr. B.R. Ambedkar called Article 32 (Right to Constitutional Remedies) the "Heart and Soul" of the Indian Constitution.'
       },
       {
         id: 'SST_EARTH_01', section: 'Social Science', topic: 'Inside Our Earth', difficulty: 'Hard',
         text: 'Which discontinuity separates the Earth’s Crust from the Mantle, and what are the primary minerals of the continental crust?',
-        options: [
-          'Mohorovicic Discontinuity; Silica and Alumina (SiAl)',
-          'Gutenberg Discontinuity; Nickel and Iron (NiFe)',
-          'Lehmann Discontinuity; Silica and Magnesium (SiMa)',
-          'Conrad Discontinuity; Basalt and Granite'
-        ],
+        options: ['Mohorovicic Discontinuity; Silica and Alumina (SiAl)', 'Gutenberg Discontinuity; Nickel and Iron (NiFe)', 'Lehmann Discontinuity; Silica and Magnesium (SiMa)', 'Conrad Discontinuity; Basalt and Granite'],
         answer: 0,
         explanation: 'The Moho (Mohorovicic) discontinuity separates Crust and Mantle; continental crust is rich in Silica and Alumina (SiAl).'
       }
     ];
-
     /* =========================================================================
        6. PROCEDURAL TRICKY QUESTION FACTORY (175+ UNIQUE QUESTIONS)
        ========================================================================= */
@@ -1724,6 +1620,7 @@
       startExamTimer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
     function startExamTimer() {
       clearInterval(timerInterval);
       const display = document.getElementById('examTimerDisplay');
@@ -2068,7 +1965,7 @@
     }
 
     /* =========================================================================
-       10. DEDICATED CALM TRICK-MASTER AI ENGINE (MOBILE SCROLL + TYPING BAR FIXED)
+       10. UNIVERSAL + ANTI-VULGAR DEDICATED AI TUTOR ENGINE
        ========================================================================= */
     function openDedicatedAiModal() {
       document.getElementById('dedicatedAiModal').classList.remove('hidden');
@@ -2105,6 +2002,25 @@
       input.value = '';
 
       const lower = query.toLowerCase();
+      const lang = detectCadetLanguage(lower);
+
+      const vulgarWords = [
+        'fuck', 'fucking', 'shit', 'bitch', 'asshole', 'bastard', 'dick', 'pussy',
+        'porn', 'sex', 'nude', 'xxx', 'madarchod', 'bhenchod', 'bhosdike', 'chutiya',
+        'gandu', 'randi', 'harami', 'kamina', 'kutte', 'saale', 'bsdk', 'mc', 'bc'
+      ];
+      const hasVulgar = vulgarWords.some(function(w) {
+        const regex = new RegExp('\\b' + w + '\\b', 'i');
+        return regex.test(lower);
+      });
+
+      if (hasVulgar) {
+        appendChatMsg(
+          'ai',
+          '⚠️ DISCIPLINE ALERT: Vulgar or abusive language is strictly prohibited in this Cadet Portal. Maintain officer-like dignity and ask a respectful question!'
+        );
+        return;
+      }
 
       if (/\b(founder|co-founder|cofounder|director|owner|kisne banaya|who made|creator)\b/.test(lower)) {
         appendChatMsg(
@@ -2114,70 +2030,113 @@
         return;
       }
 
-      const personalOrOffTopic = [
-        'movie', 'song', 'game', 'pubg', 'free fire', 'cricket', 'ipl', 'joke',
-        'story', 'girlfriend', 'boyfriend', 'love', 'youtube', 'instagram', 'reel',
-        'actor', 'hero', 'heroine', 'weather', 'food', 'recipe', 'meme', 'age',
-        'phone', 'number', 'address', 'salary', 'personal', 'friend', 'marry', 'chat'
-      ];
-      const studyWords = [
-        'math', 'reasoning', 'intelligence', 'english', 'science', 'sst', 'history',
-        'geography', 'civics', 'solve', 'trick', 'formula', 'explain', 'question',
-        'doubt', 'average', 'algebra', 'percentage', 'profit', 'loss', 'interest',
-        'ratio', 'triangle', 'circle', 'venn', 'mirror', 'water', 'series', 'coding',
-        'blood', 'clock', 'calendar', 'direction', 'tense', 'voice', 'speech', 'noun',
-        'verb', 'friction', 'force', 'light', 'cell', '1857', 'constitution', 'exam',
-        'aissee', 'sainik', 'kaise', 'samjhao', 'kyu', 'uttar', 'kasa', 'kem', 'dass'
-      ];
-
-      const isOffTopic = personalOrOffTopic.some(function(w) { return lower.includes(w); });
-      const hasStudyIntent = studyWords.some(function(w) { return lower.includes(w); }) || /[0-9+\-*/=?]/.test(lower);
-
-      if (isOffTopic || !hasStudyIntent) {
+      if (/^(hi|hello|hey|jai hind|namaste|namaskar|who are you|what is your name|tum kaun ho|tera naam)\b/.test(lower)) {
         appendChatMsg(
           'ai',
-          'This chat does not allow me to discuss any personal or non-academic topics rather than studies. Please stay focused, Cadet, and ask a study-related question!'
+          'Jai Hind Cadet! I am your Dedicated Cadet AI Assistant (Chat GPT v6.3 Astra Core). Ask me any question — Maths calculations, Reasoning tricks, Science, History, English, or general knowledge — I am ready to help you calmly!'
         );
         return;
       }
 
-      const lang = detectCadetLanguage(lower);
+      const mathClean = lower.replace(/[^0-9+\-*/().%]/g, '');
+      if (mathClean.length >= 3 && /[0-9]/.test(mathClean) && /[+\-*/%]/.test(mathClean)) {
+        try {
+          const safeExpr = mathClean.replace(/%/g, '/100');
+          const result = Function('"use strict"; return (' + safeExpr + ')')();
+          if (typeof result === 'number' && isFinite(result)) {
+            appendChatMsg(
+              'ai',
+              'Calm Step-by-Step Calculation:\n' +
+              '• Expression: ' + mathClean + '\n' +
+              '• Exact Answer: ' + Number(result.toFixed(4)) + '\n\n' +
+              'Exam Tip: Always double-check BODMAS order (Brackets -> Division -> Multiplication -> Addition -> Subtraction) in seconds!'
+            );
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const knowledgeMap = [
+        {
+          keys: ['average', 'ausat'],
+          ans: 'Average Shortcut Trick:\n• Basic Formula: Average = Sum of Observations / Total Number of Observations.\n• Seconds Exam Trick: Assume a middle number as base average, find + or - difference of each value from that base, divide net difference by N, and add to base. Saves 30 seconds!'
+        },
+        {
+          keys: ['compound interest', 'simple interest', 'ci', 'si', 'byaj'],
+          ans: 'SI & CI Seconds Trick:\n• SI = (P × R × T) / 100.\n• Difference between CI and SI for 2 Years = P × (R / 100)².\n• Difference for 3 Years = P × (R / 100)² × ((300 + R) / 100). Use this direct formula in AISSEE to solve in 10 seconds!'
+        },
+        {
+          keys: ['percentage', 'percent', 'pratishat'],
+          ans: 'Percentage Fast Fraction Trick:\n• Memorize key fractions: 12.5% = 1/8, 16.66% = 1/6, 20% = 1/5, 25% = 1/4, 33.33% = 1/3, 37.5% = 3/8, 62.5% = 5/8.\n• Multiplying directly by the fraction gives the answer in 5 seconds!'
+        },
+        {
+          keys: ['venn', 'venn diagram'],
+          ans: 'Venn Diagram 3-Second Rule:\n1. Check "All" relation -> One circle completely inside another (e.g., Mothers inside Women).\n2. Check "Some" relation -> Overlapping circles (e.g., Teachers overlapping Women).\n3. Check "No" relation -> Separate circles.'
+        },
+        {
+          keys: ['mirror', 'water image'],
+          ans: 'Mirror & Water Image Trick:\n• Mirror Image (Vertical): Left ↔ Right flips, Top & Bottom stay SAME.\n• Water Image (Horizontal): Top ↕ Bottom flips, Left & Right stay SAME. Check the first and last letter first to eliminate 3 options immediately!'
+        },
+        {
+          keys: ['clock', 'angle', 'ghadi'],
+          ans: 'Clock Angle 10-Second Formula:\n• Angle = |30 × Hour - (11/2) × Minutes|.\n• If asked for Reflex Angle, simply subtract the result from 360°!'
+        },
+        {
+          keys: ['1857', 'revolt', 'kranti'],
+          ans: 'Revolt of 1857 Key Facts:\n• Started: 10 May 1857 at Meerut (Mangal Pandey sparked it at Barrackpore on 29 March 1857).\n• Leaders: Delhi (Bahadur Shah Zafar / Bakht Khan), Kanpur (Nana Saheb & Tatya Tope), Lucknow (Begum Hazrat Mahal), Jhansi (Rani Lakshmibai), Bihar (Kunwar Singh).'
+        },
+        {
+          keys: ['constitution', 'article', 'fundamental right', 'samvidhan'],
+          ans: 'Indian Constitution Key Points:\n• Adopted: 26 November 1949 | Enforced: 26 January 1950.\n• Chairman of Drafting Committee: Dr. B.R. Ambedkar.\n• Article 32 (Right to Constitutional Remedies) is called the "Heart and Soul" of the Constitution.'
+        },
+        {
+          keys: ['friction', 'gharshan'],
+          ans: 'Types of Friction Rule:\n• Static Friction (Fs) > Sliding Friction (Fk) > Rolling Friction (Fr).\n• Rolling friction is always the least, which is why ball bearings and wheels are used in heavy military vehicles.'
+        },
+        {
+          keys: ['sainik school', 'aissee', 'nda', 'army'],
+          ans: 'AISSEE & Officer Path:\n• Class 9 AISSEE Total Marks: 400 (Maths 200, Intelligence 50, English 50, General Science 50, Social Science 50) with ZERO negative marking!\n• Target 380+ to secure top All-India merit rank.'
+        }
+      ];
+
+      for (let i = 0; i < knowledgeMap.length; i++) {
+        const item = knowledgeMap[i];
+        if (item.keys.some(function(k) { return lower.includes(k); })) {
+          appendChatMsg('ai', item.ans);
+          return;
+        }
+      }
 
       if (lang === 'marathi') {
         appendChatMsg(
           'ai',
-          'Shant raha Cadet, ha prashna khup sopaa aahe! Me tula sarvat sopya step-by-step paddhatine ani exam trick ne samjavto:\n\n' +
-          'Step 1 (Shantpane Vacha): Prashnat dilelya sankhya ani units (km, kg, %, years) veglya lihun ghya.\n' +
-          'Step 2 (Seconds Shortcut Trick): Purn calculation karnyapeksha 4 options madhun chukiche options (elimination method) kaddha ani shevtacha ank (unit digit) check kara — 10 secondat uttar milel!\n' +
-          'Step 3 (Final Check): Formula madhe value thevun khatri kara.\n\n' +
-          'Jar tumhala ekhada specific ganit kinva reasoning prashna sodvun hava asel tar to prashna ithe paste kara!'
+          'Shant raha Cadet! Tumcha prashna: "' + query + '"\n\n' +
+          '1. Prashnatil mukhya mudda kinva sankhya veglya kara.\n' +
+          '2. Jar ha ganit kinva reasoning cha prashna asel tar direct ank (jaise "25 * 14" kinva topic che naav jaise "Average", "Clock", "1857", "Venn") liha — me lagech exact uttar ani shortcut trick sangen!\n' +
+          '3. Konatyahi vishayacha prashna asel tar thoda detail madhe liha, me nakki madat karen!'
         );
       } else if (lang === 'gujarati') {
         appendChatMsg(
           'ai',
-          'Shant raho Cadet, aa prashna bilkul saral chhe! Hu tane sauthi saral step-by-step rit ane exam shortcut trick thi samjavu chhu:\n\n' +
-          'Step 1 (Values Laho): Prashna ma aapela numbers ane units ne dhyan thi jovo.\n' +
-          'Step 2 (Seconds Shortcut Trick): Lambi ganatari karva badle option elimination ane unit-digit trick vapro — exam ma 10-15 second ma sacho javab mali jashe!\n' +
-          'Step 3 (Verify): Sidho formula lagadi ne final answer check karo.\n\n' +
-          'Koi pan specific question hoy to ahi paste karo, hu turant solve kari aapis!'
+          'Shant raho Cadet! Tamaro prashna: "' + query + '"\n\n' +
+          '1. Prashna no mukhya muddo ane numbers dhyan thi jovo.\n' +
+          '2. Jo aa ganit ke reasoning no prashna hoy to sidha numbers (jem ke "45 * 12") athva topic nu naam (jem ke "Average", "CI", "Clock", "1857") lakho — hu turant exact jawab ane trick aapis!'
         );
       } else if (lang === 'hindi') {
         appendChatMsg(
           'ai',
-          'Bilkul relax ho jao Cadet, yeh concept bohot aasan hai! Main tumhe sabse easy step-by-step tarike aur exam mein seconds mein solve karne wali real trick se samjhata hoon:\n\n' +
-          'Step 1 (Calm Read): Question mein jo numbers aur units diye hain unhe seedha note karo — aadha sawal wahin solve ho jata hai.\n' +
-          'Step 2 (Seconds Wali Shortcut Trick): Poora lamba method lagane ke bajay pehle 2 galat options ko eliminate karo aur unit-digit / ratio shortcut lagao. Isse 15 second ke andar exact answer lock ho jayega!\n' +
-          'Step 3 (Quick Formula Check): Standard formula se final value confirm karo.\n\n' +
-          'Agar tumhare paas koi specific Maths, Reasoning, English, Science ya SST ka question hai toh yahan likh do — main uska direct shortcut solution de dunga!'
+          'Bilkul relax raho Cadet! Tumhara sawal: "' + query + '"\n\n' +
+          '1. Agar yeh Maths calculation hai toh seedha numbers likho (jaise "125 * 16" ya "(45 + 55) / 2") — main turant exact answer nikal kar dunga!\n' +
+          '2. Agar kisi topic ki trick chahiye toh topic ka naam likho (jaise Average, Compound Interest, Percentage, Clock, Venn Diagram, Mirror Image, 1857 Revolt, Constitution, Friction) — main seconds wali trick samjha dunga.\n' +
+          '3. Kisi bhi general topic par aur detail chahiye toh sawal ko thoda clear likho, main poori help karunga!'
         );
       } else {
         appendChatMsg(
           'ai',
-          'Take a deep breath and relax, Cadet — you have got this! Let me break this down in the easiest possible way along with a real exam shortcut trick so you can crack it in seconds:\n\n' +
-          'Step 1 (Calm Breakdown): Isolate the exact numbers, keywords, and units given in the question without rushing.\n' +
-          'Step 2 (Seconds Shortcut Trick): Instead of lengthy textbook steps, immediately eliminate 2 impossible options and apply unit-digit matching or ratio scaling — this locks the right answer in under 15 seconds!\n' +
-          'Step 3 (Final Verification): Cross-check with the core rule so zero silly mistakes happen.\n\n' +
-          'Paste your exact question or topic here, and I will give you the fastest step-by-step trick for it!'
+          'Stay calm Cadet! Regarding your query: "' + query + '"\n\n' +
+          '• For Instant Calculations: Type any math expression directly (e.g., "48 * 25 + 120") and I will compute the exact result immediately.\n' +
+          '• For Exam Shortcut Tricks: Mention any topic (Average, CI/SI, Percentage, Clock, Venn Diagram, Mirror/Water Image, 1857 Revolt, Constitution, Friction) for seconds-fast tricks.\n' +
+          '• Feel free to ask any non-vulgar question in detail — I am here to assist you!'
         );
       }
     }
