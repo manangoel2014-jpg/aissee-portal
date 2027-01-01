@@ -1967,10 +1967,10 @@
     /* =========================================================================
        10. UNIVERSAL + ANTI-VULGAR DEDICATED AI TUTOR ENGINE
        ========================================================================= */
-    function openDedicatedAiModal() {
+     openDedicatedAiModal() {
       document.getElementById('dedicatedAiModal').classList.remove('hidden');
       const box = document.getElementById('aiChatMessages');
-      if (box) box.scrollTop = box.scrollHeight;
+      if (box) boxfunction.scrollTop = box.scrollHeight;
     }
 
     function detectCadetLanguage(text) {
@@ -2111,35 +2111,123 @@
         appendChatMsg(
           'ai',
           'Shant raha Cadet! Tumcha prashna: "' + query + '"\n\n' +
-          '1. Prashnatil mukhya mudda kinva sankhya veglya kara.\n' +
-          '2. Jar ha ganit kinva reasoning cha prashna asel tar direct ank (jaise "25 * 14" kinva topic che naav jaise "Average", "Clock", "1857", "Venn") liha — me lagech exact uttar ani shortcut trick sangen!\n' +
-          '3. Konatyahi vishayacha prashna asel tar thoda detail madhe liha, me nakki madat karen!'
-        );
-      } else if (lang === 'gujarati') {
+    async function sendDedicatedAiMessage() {
+      const input = document.getElementById('aiUserInput');
+      const query = input.value.trim();
+      if (!query) return;
+      appendChatMsg('user', query);
+      input.value = '';
+
+      const lower = query.toLowerCase();
+      const lang = detectCadetLanguage(lower);
+
+      // 1. Strict Anti-Vulgar & Abusive Filter
+      const vulgarWords = [
+        'fuck', 'fucking', 'shit', 'bitch', 'asshole', 'bastard', 'dick', 'pussy',
+        'porn', 'sex', 'nude', 'xxx', 'madarchod', 'bhenchod', 'bhosdike', 'chutiya',
+        'gandu', 'randi', 'harami', 'kamina', 'kutte', 'saale', 'bsdk', 'mc', 'bc'
+      ];
+      const hasVulgar = vulgarWords.some(function(w) {
+        const regex = new RegExp('\\b' + w + '\\b', 'i');
+        return regex.test(lower);
+      });
+
+      if (hasVulgar) {
         appendChatMsg(
           'ai',
-          'Shant raho Cadet! Tamaro prashna: "' + query + '"\n\n' +
-          '1. Prashna no mukhya muddo ane numbers dhyan thi jovo.\n' +
-          '2. Jo aa ganit ke reasoning no prashna hoy to sidha numbers (jem ke "45 * 12") athva topic nu naam (jem ke "Average", "CI", "Clock", "1857") lakho — hu turant exact jawab ane trick aapis!'
+          '⚠️ DISCIPLINE ALERT: Vulgar or abusive language is strictly prohibited in this Cadet Portal. Maintain officer-like dignity and ask a respectful question!'
         );
-      } else if (lang === 'hindi') {
-        appendChatMsg(
-          'ai',
-          'Bilkul relax raho Cadet! Tumhara sawal: "' + query + '"\n\n' +
-          '1. Agar yeh Maths calculation hai toh seedha numbers likho (jaise "125 * 16" ya "(45 + 55) / 2") — main turant exact answer nikal kar dunga!\n' +
-          '2. Agar kisi topic ki trick chahiye toh topic ka naam likho (jaise Average, Compound Interest, Percentage, Clock, Venn Diagram, Mirror Image, 1857 Revolt, Constitution, Friction) — main seconds wali trick samjha dunga.\n' +
-          '3. Kisi bhi general topic par aur detail chahiye toh sawal ko thoda clear likho, main poori help karunga!'
-        );
-      } else {
-        appendChatMsg(
-          'ai',
-          'Stay calm Cadet! Regarding your query: "' + query + '"\n\n' +
-          '• For Instant Calculations: Type any math expression directly (e.g., "48 * 25 + 120") and I will compute the exact result immediately.\n' +
-          '• For Exam Shortcut Tricks: Mention any topic (Average, CI/SI, Percentage, Clock, Venn Diagram, Mirror/Water Image, 1857 Revolt, Constitution, Friction) for seconds-fast tricks.\n' +
-          '• Feel free to ask any non-vulgar question in detail — I am here to assist you!'
-        );
+        return;
       }
+
+      // 2. Founder / Director / Co-Founder Query (Strictly Only Names)
+      if (/\b(founder|co-founder|cofounder|director|owner|kisne banaya|who made|creator)\b/.test(lower)) {
+        appendChatMsg(
+          'ai',
+          'Founder & Director: Saksham Goyal\nCo-Founder: Parth Jaiswal'
+        );
+        return;
+      }
+
+      // Show "Thinking..." bubble while Real AI generates exact answer
+      const box = document.getElementById('aiChatMessages');
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'msg msg-ai';
+      loadingDiv.textContent = 'Astra Core AI is thinking calmly...';
+      box.appendChild(loadingDiv);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const systemPrompt =
+          'You are Chat GPT v6.3 Astra Core, a calm, friendly, and super-smart AI tutor for AISSEE Sainik School cadets. ' +
+          'Answer ANY non-vulgar question directly, accurately, and clearly (whether it is a riddle/word problem like toffees, a request to generate practice questions, math, science, history, or general knowledge). ' +
+          'Keep the cadet calm, explain in the easiest step-by-step way with fast exam tricks where helpful. ' +
+          'Always reply in the same language the user used, written strictly in English/Roman alphabet.';
+
+        const url = 'https://pollinations.ai' + encodeURIComponent(query) + '?system=' + encodeURIComponent(systemPrompt);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(function() { controller.abort(); }, 12000);
+
+        const response = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          const aiReply = (await response.text()).trim();
+          if (aiReply) {
+            loadingDiv.remove();
+            appendChatMsg('ai', aiReply);
+            return;
+          }
+        }
+      } catch (err) {
+        // Fallback to smart local solver if offline or network is slow
+      }
+
+      loadingDiv.remove();
+
+      // 3. Smart Offline Fallback: Practice Question Generator ("give me questions")
+      if (/\b(question|questions|sawal|practice|quiz|mcq|test)\b/.test(lower)) {
+        const sample = MASTER_QUESTION_BANK.slice().sort(function() { return Math.random() - 0.5; }).slice(0, 3);
+        const formatted = sample.map(function(q, i) {
+          return 'Q' + (i + 1) + ' [' + q.section + ']: ' + q.text + '\nOptions: (A) ' + q.options[0] + ' | (B) ' + q.options[1] + ' | (C) ' + q.options[2] + ' | (D) ' + q.options[3] + '\nAnswer: ' + q.options[q.answer] + ' (' + q.explanation + ')';
+        }).join('\n\n');
+        appendChatMsg('ai', 'Here are 3 fresh AISSEE practice questions for you, Cadet:\n\n' + formatted);
+        return;
+      }
+
+      // 4. Smart Offline Word-Problem Number Solver (e.g., "2 toffees ... gave 1")
+      const nums = lower.match(/\b\d+(\.\d+)?\b/g);
+      if (nums && nums.length >= 2) {
+        const a = parseFloat(nums[0]);
+        const b = parseFloat(nums[1]);
+        if (/\b(gave|give|left|minus|subtract|eat|ate|lost|spent|nikal|de diye|bache)\b/.test(lower)) {
+          appendChatMsg('ai', 'Easy Step-by-Step Solution:\n• Initial quantity: ' + a + '\n• Given away / used: ' + b + '\n• Remaining left with you: ' + a + ' - ' + b + ' = ' + (a - b) + '!');
+          return;
+        }
+        if (/\b(total|sum|add|plus|more|bought|got|mil|jod)\b/.test(lower)) {
+          appendChatMsg('ai', 'Easy Step-by-Step Solution:\n• First value: ' + a + '\n• Added value: ' + b + '\n• Total: ' + a + ' + ' + b + ' = ' + (a + b) + '!');
+          return;
+        }
+      }
+
+      // 5. Direct Math Expression Evaluator
+      const mathClean = lower.replace(/[^0-9+\-*/().%]/g, '');
+      if (mathClean.length >= 3 && /[0-9]/.test(mathClean) && /[+\-*/%]/.test(mathClean)) {
+        try {
+          const result = Function('"use strict"; return (' + mathClean.replace(/%/g, '/100') + ')')();
+          if (typeof result === 'number' && isFinite(result)) {
+            appendChatMsg('ai', 'Exact Calculation:\n' + mathClean + ' = ' + Number(result.toFixed(4)));
+            return;
+          }
+        } catch (e) {}
+      }
+
+      appendChatMsg(
+        'ai',
+        'Stay calm Cadet! Check your internet connection for full live AI answers, or try asking for practice questions ("give me 3 questions") or math calculations!'
+      );
     }
+
 
     /* =========================================================================
        11. MY PERFORMANCE (PERFORMANCE GRAPH: YESTERDAY VS TODAY)
