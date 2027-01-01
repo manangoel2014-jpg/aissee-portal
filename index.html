@@ -10,7 +10,7 @@
     :root {
       --bg-void: #050505;
       --bg-matte: #0b0b0c;
-      --bg-card: rgba(17, 17, 20, 0.92);
+      --bg-card: rgba(16, 16, 19, 0.92);
       --bg-elevated: #17171b;
       --gold-primary: #d4af37;
       --gold-bright: #f5d061;
@@ -18,26 +18,15 @@
       --silver-primary: #c0c5ce;
       --silver-muted: #8b929e;
       --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
       --danger: #ef4444;
       --success: #10b981;
-      --border-gold: rgba(212, 175, 55, 0.35);
+      --border-gold: rgba(212, 175, 55, 0.36);
       --border-silver: rgba(192, 197, 206, 0.18);
       --shadow-gold: 0 0 28px rgba(212, 175, 55, 0.15);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    input, textarea, select {
-      user-select: text;
-      -webkit-user-select: text;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    input, textarea, select { user-select: text; -webkit-user-select: text; }
 
     body {
       background-color: var(--bg-void);
@@ -48,7 +37,7 @@
       position: relative;
     }
 
-    /* 100% Opacity Background Logo */
+    /* 100% Opacity Background Custom Army Officers Logo + Constitution Preamble */
     .watermark-layer {
       position: fixed;
       inset: 0;
@@ -60,20 +49,29 @@
       overflow: hidden;
     }
 
+    .preamble-bg {
+      position: absolute;
+      inset: -8%;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      line-height: 1.95;
+      letter-spacing: 2px;
+      color: rgba(212, 175, 55, 0.065);
+      text-align: justify;
+      padding: 36px;
+      transform: rotate(-3deg);
+      white-space: pre-wrap;
+      z-index: 1;
+    }
+
     .bg-crest-watermark {
-      width: 440px;
-      height: 440px;
+      width: 430px;
+      height: 430px;
       opacity: 1;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .bg-crest-watermark img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      opacity: 1;
     }
 
     .container {
@@ -81,10 +79,12 @@
       margin: 0 auto;
       padding: 16px 16px 60px;
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
 
-    /* Top Header Card (Exact Screenshot Match) */
+    .hidden { display: none !important; }
+
+    /* Header Card */
     .header-box {
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
@@ -102,23 +102,18 @@
     }
 
     .header-logo-circle {
-      width: 78px;
-      height: 78px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       border: 2px solid var(--gold-primary);
-      background: #080809;
+      background: radial-gradient(circle, #18150d 0%, #060608 85%);
       overflow: hidden;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
-    }
-
-    .header-logo-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.3);
+      padding: 4px;
     }
 
     .header-title-area h1 {
@@ -134,7 +129,6 @@
       font-size: 0.86rem;
       color: #e5e7eb;
       margin-top: 4px;
-      line-height: 1.4;
     }
 
     .core-pill-full {
@@ -168,7 +162,6 @@
       50% { opacity: 0.4; transform: scale(1.3); }
     }
 
-    /* Green AI Engine Supervisor Banner */
     .supervisor-green-banner {
       background: rgba(12, 28, 22, 0.92);
       border: 1px solid rgba(16, 185, 129, 0.48);
@@ -180,7 +173,6 @@
       color: #a7f3d0;
     }
 
-    /* Standard Luxury Card */
     .panel {
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
@@ -232,35 +224,12 @@
       border-top: 1px solid var(--border-silver);
     }
 
-    .sig-role {
-      font-size: 0.7rem;
-      letter-spacing: 1px;
-      color: var(--silver-muted);
-      text-transform: uppercase;
-    }
-
-    .sig-name {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-top: 3px;
-    }
-
-    .sig-cursive {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.65rem;
-      color: #f3f4f6;
-      margin-top: 3px;
-    }
+    .sig-role { font-size: 0.7rem; letter-spacing: 1px; color: var(--silver-muted); text-transform: uppercase; }
+    .sig-name { font-size: 0.92rem; font-weight: 700; color: var(--gold-bright); margin-top: 3px; }
+    .sig-cursive { font-family: 'Great Vibes', cursive; font-size: 1.65rem; color: #f3f4f6; margin-top: 3px; }
 
     /* Streak & 60-Milestone Hoodie Bar */
-    .streak-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
+    .streak-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .stat-chip {
       background: rgba(5, 5, 5, 0.88);
       border: 1px solid var(--border-silver);
@@ -271,11 +240,7 @@
       min-width: 130px;
       text-align: center;
     }
-
-    .stat-chip strong {
-      color: var(--gold-bright);
-      font-family: 'JetBrains Mono', monospace;
-    }
+    .stat-chip strong { color: var(--gold-bright); font-family: 'JetBrains Mono', monospace; }
 
     .hoodie-bar-box {
       background: rgba(212, 175, 55, 0.1);
@@ -283,7 +248,6 @@
       border-radius: 12px;
       padding: 12px 14px;
     }
-
     .hoodie-text {
       font-size: 0.82rem;
       font-weight: 700;
@@ -294,39 +258,37 @@
       gap: 8px;
       margin-bottom: 8px;
     }
+    .progress-track { width: 100%; height: 9px; background: #050505; border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright)); transition: width 0.5s ease; }
 
-    .progress-track {
+    /* Stacked Action Cards */
+    .stacked-actions { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .mistakes-big-card {
       width: 100%;
-      height: 9px;
-      background: #050505;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright));
-      transition: width 0.5s ease;
-    }
-
-    /* Stacked Action Bars (Matching Screenshot 7) */
-    .stacked-actions {
+      background: linear-gradient(145deg, rgba(28, 22, 10, 0.95), rgba(14, 14, 17, 0.95));
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 20px;
+      color: var(--gold-bright);
+      text-align: left;
+      cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.2);
+      transition: 0.2s;
     }
+    .mistakes-big-card:hover { background: rgba(212, 175, 55, 0.14); }
 
     .action-bar-btn {
       width: 100%;
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       border-radius: 14px;
-      padding: 14px 18px;
+      padding: 15px 18px;
       color: var(--gold-bright);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
@@ -336,10 +298,7 @@
       transition: 0.2s;
       box-shadow: var(--shadow-gold);
     }
-
-    .action-bar-btn:hover {
-      background: rgba(212, 175, 55, 0.12);
-    }
+    .action-bar-btn:hover { background: rgba(212, 175, 55, 0.12); }
 
     /* Buttons & Inputs */
     .btn {
@@ -355,54 +314,19 @@
       justify-content: center;
       gap: 8px;
     }
-
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
       color: #080808;
       box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
     }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-outline { background: transparent; border-color: var(--border-gold); color: var(--gold-bright); }
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.14); }
+    .btn-silver { background: var(--bg-elevated); border-color: var(--border-silver); color: var(--silver-primary); }
 
-    .btn-gold:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border-color: var(--border-gold);
-      color: var(--gold-bright);
-    }
-
-    .btn-outline:hover {
-      background: rgba(212, 175, 55, 0.14);
-    }
-
-    .btn-silver {
-      background: var(--bg-elevated);
-      border-color: var(--border-silver);
-      color: var(--silver-primary);
-    }
-
-    .section-heading {
-      font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      letter-spacing: 1px;
-      margin-bottom: 16px;
-    }
-
-    .field-group {
-      margin-bottom: 14px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.84rem;
-      color: #e5e7eb;
-      margin-bottom: 7px;
-      font-weight: 600;
-    }
-
+    .section-heading { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; color: var(--gold-bright); letter-spacing: 1px; margin-bottom: 16px; }
+    .field-group { margin-bottom: 14px; }
+    .field-group label { display: block; font-size: 0.84rem; color: #e5e7eb; margin-bottom: 7px; font-weight: 600; }
     .input-dark, .select-dark {
       width: 100%;
       background: rgba(5, 5, 5, 0.92);
@@ -413,84 +337,32 @@
       font-size: 0.92rem;
       outline: none;
     }
-
-    .input-dark:focus, .select-dark:focus {
-      border-color: var(--gold-primary);
-    }
-
-    .login-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .input-dark:focus, .select-dark:focus { border-color: var(--gold-primary); }
+    .login-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
     /* Honor Code & Quotes */
-    .honor-card {
-      background: var(--bg-card);
+    .honor-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 16px; }
+    .honor-heading { font-family: 'Cinzel', serif; font-size: 1.12rem; font-weight: 700; letter-spacing: 1.2px; color: var(--gold-bright); margin-bottom: 10px; }
+    .honor-body { font-size: 0.87rem; line-height: 1.65; color: #e5e7eb; font-style: italic; }
+
+    .motivation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .quote-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 16px; padding: 16px 18px; }
+    .quote-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-primary); margin-bottom: 6px; display: block; }
+    .quote-text { font-family: 'Cinzel', serif; font-size: 0.88rem; color: #fff; line-height: 1.45; font-weight: 600; }
+    .quote-author { margin-top: 6px; font-size: 0.74rem; color: var(--gold-bright); font-weight: 700; }
+
+    /* DISTRACTION-FREE EXAM ARENA (Only Capt. Vikram Batra Quote + Paper) */
+    .exam-vikram-banner {
+      background: linear-gradient(145deg, #14110a, #0a0a0c);
       border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 14px 18px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-gold);
     }
-
-    .honor-heading {
-      font-family: 'Cinzel', serif;
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: var(--gold-bright);
-      margin-bottom: 10px;
-    }
-
-    .honor-body {
-      font-size: 0.87rem;
-      line-height: 1.65;
-      color: #e5e7eb;
-      font-style: italic;
-    }
-
-    .motivation-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .quote-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 16px 18px;
-    }
-
-    .quote-tag {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--gold-primary);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .quote-text {
-      font-family: 'Cinzel', serif;
-      font-size: 0.88rem;
-      color: #fff;
-      line-height: 1.45;
-      font-weight: 600;
-    }
-
-    .quote-author {
-      margin-top: 6px;
-      font-size: 0.74rem;
-      color: var(--gold-bright);
-      font-weight: 700;
-    }
-
-    /* Exam Arena */
-    .hidden { display: none !important; }
+    .exam-vikram-quote { font-family: 'Cinzel', serif; font-size: 0.92rem; font-weight: 700; color: #fff; line-height: 1.45; }
+    .exam-vikram-author { font-size: 0.75rem; color: var(--gold-bright); font-weight: 700; margin-top: 5px; }
 
     .exam-topbar {
       background: var(--bg-card);
@@ -508,346 +380,123 @@
       z-index: 20;
     }
 
-    .section-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .section-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sec-tab { padding: 7px 12px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-silver); color: var(--silver-primary); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .sec-tab.active { background: rgba(212, 175, 55, 0.16); border-color: var(--gold-primary); color: var(--gold-bright); }
 
-    .sec-tab {
-      padding: 7px 12px;
-      border-radius: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-silver);
-      color: var(--silver-primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .timer-box { font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--gold-bright); background: var(--bg-void); padding: 6px 13px; border-radius: 8px; border: 1px solid var(--border-gold); }
+    .q-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-silver); }
+    .q-badge { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: rgba(212, 175, 55, 0.14); color: var(--gold-bright); border: 1px solid var(--border-gold); }
+    .q-text { font-size: 1.02rem; line-height: 1.6; color: #fff; margin-bottom: 16px; white-space: pre-line; }
 
-    .sec-tab.active {
-      background: rgba(212, 175, 55, 0.16);
-      border-color: var(--gold-primary);
-      color: var(--gold-bright);
-    }
+    .visual-stage { background: #070709; border: 1px solid var(--border-gold); border-radius: 12px; padding: 14px; margin-bottom: 18px; text-align: center; }
+    .diagram-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+    .diagram-card { background: #0d0d10; border: 1px solid var(--border-silver); border-radius: 10px; padding: 8px; text-align: center; }
+    .diagram-label { margin-top: 6px; font-size: 0.78rem; font-weight: 800; color: var(--gold-bright); }
 
-    .timer-box {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      background: var(--bg-void);
-      padding: 6px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border-gold);
-    }
+    .options-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .option-btn { background: var(--bg-void); border: 1px solid var(--border-silver); border-radius: 12px; padding: 13px 15px; text-align: left; color: var(--text-main); font-size: 0.9rem; cursor: pointer; transition: 0.18s; display: flex; align-items: center; gap: 10px; }
+    .option-btn:hover { border-color: var(--gold-primary); background: #141418; }
+    .option-btn.selected { background: rgba(212, 175, 55, 0.18); border-color: var(--gold-bright); color: var(--gold-bright); font-weight: 700; }
 
-    .q-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-silver);
-    }
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; max-height: 180px; overflow-y: auto; }
+    .pal-btn { height: 34px; border-radius: 7px; border: 1px solid var(--border-silver); background: var(--bg-void); color: var(--silver-primary); font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .pal-btn.answered { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: #6ee7b7; }
+    .pal-btn.current { border-color: var(--gold-bright); box-shadow: 0 0 8px rgba(212, 175, 55, 0.5); }
 
-    .q-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(212, 175, 55, 0.14);
-      color: var(--gold-bright);
-      border: 1px solid var(--border-gold);
-    }
+    /* Modals & Full-Screen Dedicated AI Chat */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(6px); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-box { background: var(--bg-matte); border: 1px solid var(--border-gold); border-radius: 16px; width: 100%; max-width: 940px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 0 40px rgba(0,0,0,0.95); }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border-silver); padding-bottom: 12px; margin-bottom: 16px; gap: 10px; }
+    .modal-header h2 { font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.15rem; line-height: 1.3; }
 
-    .q-text {
-      font-size: 1.02rem;
-      line-height: 1.6;
-      color: #fff;
-      margin-bottom: 16px;
-      white-space: pre-line;
-    }
+    .fullscreen-ai-overlay { position: fixed; inset: 0; width: 100vw; height: 100vh; background: #060608; z-index: 90; display: flex; flex-direction: column; }
+    .fs-ai-header { background: #101014; border-bottom: 1px solid var(--border-gold); padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .fs-ai-header h2 { font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--gold-bright); }
+    .fs-ai-messages { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .msg { padding: 13px 16px; border-radius: 14px; font-size: 0.94rem; line-height: 1.55; max-width: 88%; }
+    .msg-ai { background: #141419; border: 1px solid var(--border-gold); color: #f3f4f6; align-self: flex-start; }
+    .msg-user { background: rgba(212, 175, 55, 0.18); border: 1px solid var(--gold-primary); color: var(--gold-bright); align-self: flex-end; }
+    .fs-ai-inputbar { background: #101014; border-top: 1px solid var(--border-gold); padding: 12px 16px; display: flex; gap: 10px; flex-shrink: 0; }
 
-    .visual-stage {
-      background: #070709;
-      border: 1px solid var(--border-gold);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 18px;
-      text-align: center;
-    }
+    .chart-canvas-wrap { background: var(--bg-void); border: 1px solid var(--border-silver); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .graph-badge-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .week-tag-pill { background: rgba(212, 175, 55, 0.14); border: 1px solid var(--border-gold); color: var(--gold-bright); padding: 3px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
 
-    .diagram-options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .weak-tag { display: inline-block; padding: 5px 11px; margin: 4px; border-radius: 8px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; font-size: 0.78rem; font-weight: 600; }
 
-    .diagram-card {
-      background: #0d0d10;
-      border: 1px solid var(--border-silver);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-    }
-
-    .diagram-label {
-      margin-top: 6px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--gold-bright);
-    }
-
-    .options-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .option-btn {
-      background: var(--bg-void);
-      border: 1px solid var(--border-silver);
-      border-radius: 12px;
-      padding: 13px 15px;
-      text-align: left;
-      color: var(--text-main);
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.18s;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .option-btn:hover {
-      border-color: var(--gold-primary);
-      background: #141418;
-    }
-
-    .option-btn.selected {
-      background: rgba(212, 175, 55, 0.18);
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-      font-weight: 700;
-    }
-
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
-      gap: 6px;
-      max-height: 180px;
-      overflow-y: auto;
-    }
-
-    .pal-btn {
-      height: 34px;
-      border-radius: 7px;
-      border: 1px solid var(--border-silver);
-      background: var(--bg-void);
-      color: var(--silver-primary);
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .pal-btn.answered {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: var(--success);
-      color: #6ee7b7;
-    }
-
-    .pal-btn.current {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
-    }
-
-    /* Modals & Exact Leaderboard Table (Matching Screenshot 6) */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.9);
-      backdrop-filter: blur(6px);
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-
-    .modal-box {
-      background: var(--bg-matte);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 940px;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: 0 0 40px rgba(0,0,0,0.95);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 1px solid var(--border-silver);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      gap: 10px;
-    }
-
-    .modal-header h2 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold-bright);
-      font-size: 1.15rem;
-      line-height: 1.3;
-    }
-
-    .lb-table-header {
-      display: grid;
-      grid-template-columns: 52px 1.5fr 72px 1fr;
-      gap: 8px;
-      padding: 10px 12px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      color: var(--gold-bright);
-      border-bottom: 1px solid var(--border-gold);
-      text-transform: uppercase;
-    }
-
-    .lb-row {
-      display: grid;
-      grid-template-columns: 52px 1.5fr 72px 1fr;
-      gap: 8px;
-      padding: 14px 12px;
-      align-items: center;
-      border-bottom: 1px solid var(--border-silver);
-      font-size: 0.86rem;
-    }
-
-    .lb-row.top-bench {
-      background: rgba(212, 175, 55, 0.06);
-    }
-
-    .lb-row.you-row {
-      background: rgba(16, 185, 129, 0.09);
-      border-left: 4px solid var(--success);
-    }
-
-    .bench-pill {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-    }
-
-    .ai-chat-box {
-      background: var(--bg-void);
-      border: 1px solid var(--border-gold);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .chat-messages {
-      max-height: 230px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .msg {
-      padding: 10px 13px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      line-height: 1.5;
-      max-width: 90%;
-    }
-
-    .msg-ai {
-      background: #15151a;
-      border: 1px solid var(--border-gold);
-      color: var(--text-main);
-      align-self: flex-start;
-    }
-
-    .msg-user {
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid var(--gold-primary);
-      color: var(--gold-bright);
-      align-self: flex-end;
-    }
-
-    .chart-canvas-wrap {
-      background: var(--bg-void);
-      border: 1px solid var(--border-silver);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .weak-tag {
-      display: inline-block;
-      padding: 5px 11px;
-      margin: 4px;
-      border-radius: 8px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .improve-tag {
-      display: inline-block;
-      padding: 5px 11px;
-      margin: 4px;
-      border-radius: 8px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
+    .lb-table-header { display: grid; grid-template-columns: 52px 1.5fr 72px 1fr; gap: 8px; padding: 10px 12px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px; color: var(--gold-bright); border-bottom: 1px solid var(--border-gold); text-transform: uppercase; }
+    .lb-row { display: grid; grid-template-columns: 52px 1.5fr 72px 1fr; gap: 8px; padding: 14px 12px; align-items: center; border-bottom: 1px solid var(--border-silver); font-size: 0.86rem; }
+    .lb-row.top-bench { background: rgba(212, 175, 55, 0.06); }
+    .lb-row.you-row { background: rgba(16, 185, 129, 0.09); border-left: 4px solid var(--success); }
+    .bench-pill { display: inline-block; margin-top: 4px; padding: 3px 8px; border-radius: 6px; background: rgba(212, 175, 55, 0.14); border: 1px solid var(--border-gold); color: var(--gold-bright); font-size: 0.65rem; font-weight: 800; }
 
     @media (max-width: 760px) {
-      .motivation-grid, .options-list, .notebook-grid {
-        grid-template-columns: 1fr !important;
-      }
-      .header-title-area h1 {
-        font-size: 1.25rem;
-      }
+      .motivation-grid, .options-list { grid-template-columns: 1fr !important; }
+      .header-title-area h1 { font-size: 1.25rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 100% Opacity Background Army Officers Logo -->
+  <!-- 100% Opacity Background Custom Army Officers Logo + Constitution Preamble -->
   <div class="watermark-layer">
+    <div class="preamble-bg">WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation; IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION. • ARMY OFFICERS • DUTY • HONOUR • COURAGE • SERVICE BEFORE SELF •</div>
     <div class="bg-crest-watermark">
-      <img src="logo.png" alt="Army Officers Crest" />
+      <svg viewBox="0 0 320 320" width="100%" height="100%" xmlns="http://w3.org">
+        <defs>
+          <linearGradient id="goldGradBg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff0a6"/>
+            <stop offset="45%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#7c5c12"/>
+          </linearGradient>
+          <linearGradient id="silverGradBg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="50%" stop-color="#c0c5ce"/>
+            <stop offset="100%" stop-color="#6b7280"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#silverGradBg)" stroke-linecap="round">
+          <line x1="58" y1="62" x2="262" y2="258" stroke-width="7"/>
+          <line x1="262" y1="62" x2="58" y2="258" stroke-width="7"/>
+          <line x1="48" y1="84" x2="84" y2="48" stroke-width="5" stroke="url(#goldGradBg)"/>
+          <line x1="236" y1="48" x2="272" y2="84" stroke-width="5" stroke="url(#goldGradBg)"/>
+        </g>
+        <circle cx="160" cy="162" r="102" fill="none" stroke="url(#goldGradBg)" stroke-width="7" stroke-dasharray="14 6"/>
+        <circle cx="160" cy="162" r="90" fill="rgba(10,10,12,0.55)" stroke="url(#goldGradBg)" stroke-width="2.5"/>
+        <path d="M88 86 C112 58, 140 66, 160 88 C180 66, 208 58, 232 86 C210 98, 184 102, 160 98 C136 102, 110 98, 88 86 Z" fill="url(#goldGradBg)"/>
+        <polygon points="160,64 166,78 154,78" fill="#fff0a6"/>
+        <path d="M160 106 L206 124 V168 C206 198, 186 218, 160 228 C134 218, 114 198, 114 168 V124 Z" fill="rgba(212,175,55,0.14)" stroke="url(#goldGradBg)" stroke-width="4"/>
+        <polygon points="160,124 171,152 201,152 177,170 186,198 160,180 134,198 143,170 119,152 149,152" fill="url(#goldGradBg)"/>
+        <rect x="64" y="254" width="192" height="32" rx="6" fill="#0b0b0d" stroke="url(#goldGradBg)" stroke-width="2.5"/>
+        <text x="160" y="275" text-anchor="middle" fill="#f5d061" font-family="Cinzel, serif" font-size="16" font-weight="800" letter-spacing="2">ARMY OFFICERS</text>
+      </svg>
     </div>
   </div>
 
-  <div class="container">
-    <!-- 1. Top Header Card -->
+  <!-- DASHBOARD WRAPPER -->
+  <div id="dashboardWrapper" class="container">
     <header class="header-box">
       <div class="header-top-row">
         <div class="header-logo-circle">
-          <img src="logo.png" alt="Army Officers Logo" />
+          <svg viewBox="0 0 320 320" width="100%" height="100%" xmlns="http://w3.org">
+            <defs>
+              <linearGradient id="goldGradHdr" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff0a6"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#8a6d1c"/>
+              </linearGradient>
+            </defs>
+            <line x1="56" y1="60" x2="264" y2="256" stroke="#c0c5ce" stroke-width="8" stroke-linecap="round"/>
+            <line x1="264" y1="60" x2="56" y2="256" stroke="#c0c5ce" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="160" cy="160" r="104" fill="none" stroke="url(#goldGradHdr)" stroke-width="8" stroke-dasharray="14 6"/>
+            <circle cx="160" cy="160" r="90" fill="#09090b" stroke="url(#goldGradHdr)" stroke-width="3"/>
+            <path d="M86 84 C112 56, 140 64, 160 86 C180 64, 208 56, 234 84 C210 96, 184 100, 160 96 C136 100, 110 96, 86 84 Z" fill="url(#goldGradHdr)"/>
+            <path d="M160 104 L206 122 V166 C206 196, 186 216, 160 226 C134 216, 114 196, 114 166 V122 Z" fill="rgba(212,175,55,0.18)" stroke="url(#goldGradHdr)" stroke-width="4"/>
+            <polygon points="160,122 171,150 201,150 177,168 186,196 160,178 134,196 143,168 119,150 149,150" fill="url(#goldGradHdr)"/>
+            <rect x="60" y="252" width="200" height="34" rx="6" fill="#09090b" stroke="url(#goldGradHdr)" stroke-width="3"/>
+            <text x="160" y="275" text-anchor="middle" fill="#f5d061" font-family="Cinzel, serif" font-size="16" font-weight="800" letter-spacing="1.8">ARMY OFFICERS</text>
+          </svg>
         </div>
         <div class="header-title-area">
           <h1>AISSEE SAINIK SCHOOL PORTAL</h1>
@@ -861,13 +510,12 @@
       </div>
     </header>
 
-    <!-- 2. Green AI Engine Supervisor Banner -->
     <div class="supervisor-green-banner">
       🛡️ <strong>AI Engine Supervisor:</strong> 100% Zero-Repetition Question Engine &amp; Merit Leaderboard Guard Active.<br>
       <span id="quotaBannerText">3-Hr Practice Paper Quota Today: 2 / 2 Remaining</span>
     </div>
 
-    <!-- 3. Direct Cadet Login & Dynamic Welcome Card -->
+    <!-- Cadet Login & Dynamic Welcome Card -->
     <section class="panel">
       <div id="loginFormBox">
         <div class="class-badge">CADET LOGIN</div>
@@ -903,7 +551,7 @@
       </div>
     </section>
 
-    <!-- 4. Daily Streak & 60-Milestone Achievement Box (Directly below Founders Card) -->
+    <!-- Daily Streak & 60-Milestone Hoodie Bar -->
     <section class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <span style="font-size:0.78rem; font-weight:700; color:var(--gold-bright); letter-spacing:1px; text-transform:uppercase;">Daily Streak &amp; Milestone Achievement</span>
@@ -925,7 +573,7 @@
       </div>
     </section>
 
-    <!-- 5. CONFIGURE EXAMINATION PAPER (Clean Bracket-Free Options) -->
+    <!-- CONFIGURE EXAMINATION PAPER -->
     <main id="dashboardScreen" class="panel">
       <h2 class="section-heading">CONFIGURE EXAMINATION PAPER</h2>
 
@@ -974,28 +622,43 @@
         </select>
       </div>
 
+      <!-- Zero Emoji on Start Practice Button -->
       <button type="button" class="btn btn-gold" style="width:100%; padding:14px; font-size:0.95rem; margin-top:4px;" onclick="startExamSimulation()">
-        START SUPERVISED EXAMINATION
+        START PRACTICE
       </button>
     </main>
 
-    <!-- 6. Stacked Action Bars Directly Below Modes -->
+    <!-- Action Cards (My Mistakes Book + My Performance + Separate Ask AI + Leaderboard) -->
     <nav class="stacked-actions">
-      <button type="button" class="action-bar-btn" onclick="openMistakeNotebook()">
-        <span>📓 My Mistakes Notebook &amp; 24/7 AI Tutor ( <span id="mistakeCountBadge">0</span> )</span>
-        <span>→</span>
+      <button type="button" class="mistakes-big-card" onclick="openMistakeNotebook()">
+        <div>
+          <div style="font-family:'Cinzel', serif; font-size:1.08rem; font-weight:800; color:var(--gold-bright);">
+            📓 MY MISTAKES BOOK ( <span id="mistakeCountBadge">0</span> )
+          </div>
+          <div style="font-size:0.8rem; color:#e5e7eb; margin-top:4px;">
+            Mistakes Graph (7-Day &amp; 14-Day) • My Improvements Graph • Weak Topics &amp; Subjects
+          </div>
+        </div>
+        <span style="font-size:1.3rem; font-weight:800;">→</span>
       </button>
+
       <button type="button" class="action-bar-btn" onclick="openPerformanceModal()">
-        <span>📊 My Performance &amp; Analytics</span>
+        <span>📊 My Performance</span>
         <span>→</span>
       </button>
+
+      <button type="button" class="action-bar-btn" onclick="openDedicatedAiModal()">
+        <span>🤖 Ask AI (Dedicated Trick &amp; Doubt Tutor)</span>
+        <span>→</span>
+      </button>
+
       <button type="button" class="action-bar-btn" onclick="openLeaderboardModal()">
         <span>🏆 Top 400 Leaderboard</span>
         <span>→</span>
       </button>
     </nav>
 
-    <!-- 7. Cadet Honor Code & Portal Preamble Card -->
+    <!-- Cadet Honor Code & Portal Preamble -->
     <section class="honor-card">
       <h2 class="honor-heading">CADET HONOR CODE &amp; PORTAL PREAMBLE</h2>
       <p class="honor-body">
@@ -1003,7 +666,7 @@
       </p>
     </section>
 
-    <!-- 8. Capt. Vikram Batra Quote + Dynamic Motivation -->
+    <!-- Capt. Vikram Batra Quote + Dynamic Motivation -->
     <section class="motivation-grid">
       <div class="quote-card">
         <span class="quote-tag">★ Eternal Cadet Inspiration</span>
@@ -1017,55 +680,11 @@
       </div>
     </section>
 
-    <!-- EXAM ARENA SCREEN -->
-    <section id="examScreen" class="hidden">
-      <div class="exam-topbar">
-        <div>
-          <div style="font-size:0.72rem; color:var(--gold-primary); font-weight:700;" id="examHeaderMode">HARD MODE</div>
-          <div style="font-weight:800; font-size:0.95rem;" id="examProgressLabel">Question 1 of 10</div>
-        </div>
-        <div class="timer-box" id="examTimerDisplay">00:12:00</div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-silver" onclick="togglePalette()">Question Map</button>
-          <button type="button" class="btn btn-gold" onclick="submitExamSimulation()">Submit Paper</button>
-        </div>
-      </div>
-
-      <div class="section-tabs" id="sectionTabsContainer"></div>
-
-      <div id="paletteDrawer" class="panel hidden">
-        <div style="font-size:0.78rem; font-weight:700; color:var(--gold-bright); margin-bottom:8px;">Question Navigator</div>
-        <div class="palette-grid" id="questionPaletteGrid"></div>
-      </div>
-
-      <div class="panel">
-        <div class="q-meta">
-          <div>
-            <span class="q-badge" id="qSectionBadge">Section: Mathematics</span>
-            <span class="q-badge" style="margin-left:6px;" id="qTopicBadge">Rational Numbers</span>
-          </div>
-          <div style="font-size:0.78rem; color:var(--gold-bright); font-weight:700;" id="qMarksBadge">+40 Marks</div>
-        </div>
-
-        <div class="q-text" id="qPromptText">Loading question...</div>
-
-        <div id="qVisualStage" class="visual-stage hidden"></div>
-
-        <div class="options-list" id="qOptionsContainer"></div>
-
-        <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-silver" onclick="prevQuestion()">← Previous</button>
-          <button type="button" class="btn btn-silver" onclick="clearCurrentResponse()">Clear Choice</button>
-          <button type="button" class="btn btn-gold" onclick="nextQuestion()">Save &amp; Next →</button>
-        </div>
-      </div>
-    </section>
-
     <!-- RESULT & SYLLABUS AUDIT SCREEN -->
     <section id="resultScreen" class="panel hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <h2 class="section-heading" style="margin-bottom:0;">EXAMINATION PERFORMANCE REPORT</h2>
-        <button type="button" class="btn btn-gold" onclick="returnToDashboard()">Back to Dashboard</button>
+        <button type="button" class="btn btn-gold" onclick="returnToDashboard()">Homepage</button>
       </div>
 
       <div class="streak-stats" style="margin-bottom:16px;">
@@ -1081,70 +700,153 @@
     </section>
   </div>
 
-  <!-- MODAL 1: MY MISTAKES NOTEBOOK + 24/7 MULTILINGUAL STUDY AI TUTOR -->
+  <!-- DISTRACTION-FREE EXAM ARENA (ONLY CAPT. VIKRAM BATRA QUOTE + PAPER) -->
+  <section id="examScreen" class="container hidden">
+    <div class="exam-vikram-banner">
+      <div class="exam-vikram-quote">
+        "Either I will come back after hoisting the Tricolour, or I will come back wrapped in it, but I will be back for sure."
+      </div>
+      <div class="exam-vikram-author">— Capt. Vikram Batra, Param Vir Chakra (PVC)</div>
+    </div>
+
+    <div class="exam-topbar">
+      <div>
+        <div style="font-size:0.72rem; color:var(--gold-primary); font-weight:700;" id="examHeaderMode">HARD MODE</div>
+        <div style="font-weight:800; font-size:0.95rem;" id="examProgressLabel">Question 1 of 10</div>
+      </div>
+      <div class="timer-box" id="examTimerDisplay">00:12:00</div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-silver" onclick="togglePalette()">Question Map</button>
+        <button type="button" class="btn btn-gold" onclick="submitExamSimulation()">Submit Paper</button>
+      </div>
+    </div>
+
+    <div class="section-tabs" id="sectionTabsContainer"></div>
+
+    <div id="paletteDrawer" class="panel hidden">
+      <div style="font-size:0.78rem; font-weight:700; color:var(--gold-bright); margin-bottom:8px;">Question Navigator</div>
+      <div class="palette-grid" id="questionPaletteGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="q-meta">
+        <div>
+          <span class="q-badge" id="qSectionBadge">Section: Mathematics</span>
+          <span class="q-badge" style="margin-left:6px;" id="qTopicBadge">Rational Numbers</span>
+        </div>
+        <div style="font-size:0.78rem; color:var(--gold-bright); font-weight:700;" id="qMarksBadge">+40 Marks</div>
+      </div>
+
+      <div class="q-text" id="qPromptText">Loading question...</div>
+
+      <div id="qVisualStage" class="visual-stage hidden"></div>
+
+      <div class="options-list" id="qOptionsContainer"></div>
+
+      <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-silver" onclick="prevQuestion()">← Previous</button>
+        <button type="button" class="btn btn-silver" onclick="clearCurrentResponse()">Clear Choice</button>
+        <button type="button" class="btn btn-gold" onclick="nextQuestion()">Save &amp; Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL 1: MY MISTAKES BOOK (NO ASK AI INSIDE; 2 GRAPHS + WEAK TOPICS + DYNAMIC QUOTE + HOMEPAGE BUTTON) -->
   <div id="mistakeModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>📓 My Mistakes Notebook &amp; 24/7 Study AI</h2>
-        <button type="button" class="btn btn-silver" onclick="closeModal('mistakeModal')">Close ✕</button>
-      </div>
-
-      <div class="notebook-grid" style="display:grid; grid-template-columns: 1.1fr 1fr; gap:16px;">
         <div>
-          <div style="font-size:0.78rem; font-weight:700; color:var(--gold-bright); margin-bottom:8px;">Saved Wrong Questions (Click any to ask AI)</div>
-          <div id="mistakeNotebookList" style="max-height:420px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;"></div>
-        </div>
-
-        <div class="ai-chat-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span style="font-size:0.78rem; font-weight:700; color:var(--gold-bright);">🤖 24/7 Wrong-Answer Tutor</span>
-            <span style="font-size:0.68rem; color:var(--success); font-weight:700;">STUDY ONLY</span>
-          </div>
-          <div id="selectedMistakeContext" style="font-size:0.78rem; color:var(--gold-bright); margin-bottom:8px; background:#0c0c0f; padding:8px; border-radius:8px; border:1px solid var(--border-silver);">
-            Select a wrong question from the left list to inspect its solution or ask a doubt.
-          </div>
-          <div class="chat-messages" id="aiChatMessages">
-            <div class="msg msg-ai">Jai Hind Cadet! Welcome to your 24/7 Study AI Tutor. Ask any doubt about your wrong answers in English, Hindi, Marathi, Gujarati, or any Indian language (written in English letters) — I will explain step-by-step!</div>
-          </div>
-          <div class="login-row">
-            <input type="text" id="aiUserInput" class="input-dark" style="flex:1;" placeholder="Ask your doubt in English, Hindi, Marathi, Gujarati..." onkeydown="if(event.key==='Enter') sendAiTutorMessage()" />
-            <button type="button" class="btn btn-gold" onclick="sendAiTutorMessage()">Ask AI</button>
-          </div>
+          <h2>📓 MY MISTAKES BOOK</h2>
+          <p style="font-size:0.78rem; color:var(--silver-primary); margin-top:4px;">7-Day Daily Tracker &amp; 14-Day Bi-Weekly Comparison</p>
         </div>
       </div>
+
+      <!-- Graph 1: Mistakes Graph -->
+      <div class="chart-canvas-wrap">
+        <div class="graph-badge-row">
+          <span style="font-size:0.84rem; font-weight:700; color:var(--gold-bright);">1. Mistakes Graph</span>
+          <span class="week-tag-pill" id="mistakesGraphMeta">Week 1 • Day 1 of 7</span>
+        </div>
+        <canvas id="mistakesCycleCanvas" width="860" height="175" style="width:100%; height:175px;"></canvas>
+      </div>
+
+      <!-- Graph 2: My Improvements Graph -->
+      <div class="chart-canvas-wrap">
+        <div class="graph-badge-row">
+          <span style="font-size:0.84rem; font-weight:700; color:var(--success);">2. My Improvements Graph (Mistaken Questions Mastery)</span>
+          <span class="week-tag-pill" id="improvementsGraphMeta">Week 1 • Day 1 of 7</span>
+        </div>
+        <canvas id="improvementsCycleCanvas" width="860" height="175" style="width:100%; height:175px;"></canvas>
+      </div>
+
+      <!-- Weak Topics & Subjects Below Improvement Graph -->
+      <div class="panel" style="margin-bottom:14px;">
+        <div style="font-size:0.82rem; font-weight:700; color:var(--gold-bright); margin-bottom:8px;">⚠️ Still Weak Subjects &amp; Topics</div>
+        <div id="mistakeWeakTopicsList">No weak topics recorded yet.</div>
+      </div>
+
+      <!-- Saved Wrong Questions List -->
+      <div style="font-size:0.82rem; font-weight:700; color:var(--gold-bright); margin-bottom:8px;">Saved Wrong Questions &amp; Solutions:</div>
+      <div id="mistakeNotebookList" style="max-height:280px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; margin-bottom:16px;"></div>
+
+      <!-- Dynamic Motivational Quote (Changes every time My Mistakes Book opens) -->
+      <div class="quote-card" style="margin-bottom:16px; text-align:center;">
+        <span class="quote-tag">★ Cadet Recovery Motivation</span>
+        <div class="quote-text" id="mistakeDynamicQuote">"Mistakes are proof that you are fighting harder than yesterday."</div>
+      </div>
+
+      <!-- Emoji-Free Homepage Button at Bottom -->
+      <button type="button" class="btn btn-gold" style="width:100%; padding:13px; font-size:0.95rem;" onclick="closeModal('mistakeModal')">
+        Homepage
+      </button>
     </div>
   </div>
 
-  <!-- MODAL 2: MY PERFORMANCE -->
+  <!-- MODAL 2: SEPARATE FULL-SCREEN DEDICATED AI TUTOR ENGINE -->
+  <div id="dedicatedAiModal" class="fullscreen-ai-overlay hidden">
+    <div class="fs-ai-header">
+      <div>
+        <h2>ASK AI • DEDICATED CADET TUTOR</h2>
+        <div style="font-size:0.7rem; color:var(--success); font-weight:700;">CALM STEP-BY-STEP &amp; SHORTCUT TRICKS ENGINE</div>
+      </div>
+      <button type="button" class="btn btn-silver" onclick="closeModal('dedicatedAiModal')">Homepage</button>
+    </div>
+
+    <div class="fs-ai-messages" id="aiChatMessages">
+      <div class="msg msg-ai">Jai Hind Cadet! Take a deep breath and stay calm. I am your Dedicated Study AI Tutor. Ask me any Maths, Reasoning, English, Science, or SST question — I will explain it in the easiest step-by-step way with real exam shortcut tricks so you can solve it in seconds!</div>
+    </div>
+
+    <div class="fs-ai-inputbar">
+      <input type="text" id="aiUserInput" class="input-dark" style="flex:1;" placeholder="Ask your study doubt or shortcut trick here..." onkeydown="if(event.key==='Enter') sendDedicatedAiMessage()" />
+      <button type="button" class="btn btn-gold" onclick="sendDedicatedAiMessage()">Ask</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: MY PERFORMANCE (PERFORMANCE GRAPH) -->
   <div id="performanceModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>📊 My Performance &amp; Analytics</h2>
-        <button type="button" class="btn btn-silver" onclick="closeModal('performanceModal')">Close ✕</button>
+        <div>
+          <h2>📊 MY PERFORMANCE</h2>
+          <p style="font-size:0.78rem; color:var(--silver-primary); margin-top:4px;">Yesterday vs Today Performance Comparison</p>
+        </div>
+        <button type="button" class="btn btn-silver" onclick="closeModal('performanceModal')">Homepage</button>
       </div>
 
       <div class="chart-canvas-wrap">
-        <div style="font-size:0.78rem; font-weight:700; color:var(--gold-bright); margin-bottom:8px;">Score Trajectory Graph (Out of 400)</div>
-        <canvas id="scoreChartCanvas" width="880" height="190" style="width:100%; height:190px;"></canvas>
-      </div>
-
-      <div class="panel" style="margin-bottom:14px;">
-        <div style="font-size:0.78rem; font-weight:700; color:var(--gold-bright); margin-bottom:8px;">⚠️ Weaker Topics</div>
-        <div id="weakerTopicsContainer">No weak topics recorded yet. Attempt a test to analyze!</div>
-      </div>
-
-      <div class="chart-canvas-wrap">
-        <div style="font-size:0.78rem; font-weight:700; color:var(--gold-bright); margin-bottom:8px;">📈 Day-by-Day Improvement Graph</div>
-        <canvas id="improvementChartCanvas" width="880" height="190" style="width:100%; height:190px;"></canvas>
-        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-silver);">
-          <div style="font-size:0.78rem; font-weight:700; color:var(--gold-bright); margin-bottom:6px;">Today's Topic Improvement Report:</div>
-          <div id="dailyImprovementSummary">Solve questions in <strong>Mistakes</strong> mode to see live topic-wise improvement!</div>
+        <div class="graph-badge-row">
+          <span style="font-size:0.86rem; font-weight:700; color:var(--gold-bright);">Performance Graph</span>
+          <span class="week-tag-pill" id="perfDeltaBadge">Today vs Yesterday: +0%</span>
+        </div>
+        <canvas id="performanceGraphCanvas" width="860" height="195" style="width:100%; height:195px;"></canvas>
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-silver); font-size:0.84rem; color:#e5e7eb;" id="perfComparisonText">
+          Attempt tests or solve questions in Mistakes mode to compare today's performance against yesterday.
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: ALL-INDIA CADET LEADERBOARD (Exact Screenshot 6 Match) -->
+  <!-- MODAL 4: LEADERBOARD -->
   <div id="leaderboardModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-width:680px;">
       <div class="modal-header">
@@ -1152,7 +854,7 @@
           <h2>ALL-INDIA CADET LEADERBOARD (OUT OF 400 MARKS)</h2>
           <p style="font-size:0.8rem; color:#e5e7eb; margin-top:6px;">Benchmark Leaders (400-Marks Standard) — Push your score higher to overtake the top cadets!</p>
         </div>
-        <button type="button" class="btn btn-silver" onclick="closeModal('leaderboardModal')">Close ✕</button>
+        <button type="button" class="btn btn-silver" onclick="closeModal('leaderboardModal')">Homepage</button>
       </div>
 
       <div class="lb-table-header">
@@ -1188,7 +890,7 @@
     })();
 
     /* =========================================================================
-       2. OFFICIAL 129-TOPIC AISSEE SYLLABUS VAULT (SYLLABUS GUARD)
+       2. OFFICIAL 129-TOPIC AISSEE SYLLABUS VAULT & QUOTES
        ========================================================================= */
     const OFFICIAL_SYLLABUS = {
       Mathematics: [
@@ -1250,10 +952,19 @@
       { q: "Consistency beats talent: 4 papers a day builds an unstoppable officer mindset.", a: "60-Milestone Cadet Challenge" }
     ];
 
+    const MISTAKE_RECOVERY_QUOTES = [
+      "Mistakes are proof that you are fighting harder than yesterday. Fix them today and conquer the exam!",
+      "Every wrong answer mastered today saves 4 precious marks on your final Sainik School OMR sheet.",
+      "A true officer cadet never hides from weak topics—he hunts them down one by one until zero remain.",
+      "Your mistakes graph dropping day by day is the loudest proof of your upcoming 380+ victory.",
+      "Do not fear getting a question wrong in practice; celebrate that you caught it before the real exam!",
+      "Fall seven times in practice, stand up eight times stronger in the examination hall."
+    ];
+
     /* =========================================================================
-       3. STATE MANAGEMENT & LOCALSTORAGE VAULT (20-DAY LOCK + STREAK + MISTAKES)
+       3. STATE MANAGEMENT & 14-DAY CYCLE TRACKER
        ========================================================================= */
-    const STORAGE_KEY = 'AISSEE_PORTAL_V63_FINAL';
+    const STORAGE_KEY = 'AISSEE_PORTAL_V63_ULTRA';
     const TWENTY_DAYS_MS = 20 * 24 * 60 * 60 * 1000;
 
     function getTodayStr() {
@@ -1261,8 +972,7 @@
     }
 
     function getYesterdayStr() {
-      const d = new Date(Date.now() - 86400000);
-      return d.toISOString().split('T')[0];
+      return new Date(Date.now() - 86400000).toISOString().split('T')[0];
     }
 
     function loadState() {
@@ -1277,11 +987,17 @@
         daily150Attempts: { date: today, count: 0 },
         seenQuestions: {},
         mistakes: [],
-        scoreHistory: [],
         weakTopicCounts: {},
-        improvementHistory: [],
+        dailyLogs: {}, // { 'YYYY-MM-DD': { mistakes: 0, improvements: 0, perfScore: 0 } }
+        cycleStartDate: today,
         bestScore: 0
       };
+
+      if (!state.dailyLogs) state.dailyLogs = {};
+      if (!state.cycleStartDate) state.cycleStartDate = today;
+      if (!state.dailyLogs[today]) {
+        state.dailyLogs[today] = { mistakes: 0, improvements: 0, perfScore: 0 };
+      }
 
       if (state.daily150Attempts.date !== today) {
         state.daily150Attempts = { date: today, count: 0 };
@@ -1293,6 +1009,12 @@
         }
         state.todayPapers = 0;
         state.lastActiveDate = today;
+      }
+
+      // Reset 14-day cycle automatically after 14 completed days
+      const daysElapsed = Math.floor((new Date(today) - new Date(state.cycleStartDate)) / 86400000);
+      if (daysElapsed >= 14) {
+        state.cycleStartDate = today;
       }
 
       const now = Date.now();
@@ -1319,36 +1041,36 @@
       const attrs = 'width="145" height="105" viewBox="0 0 160 115" xmlns="http://w3.org"';
       if (type === 'inside_intersect') {
         return '<svg ' + attrs + '>' +
-          '<circle cx="62" cy="58" r="40" fill="rgba(212,175,55,0.12)" stroke="#d4af37" stroke-width="2.2"/>' +
-          '<circle cx="55" cy="64" r="20" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.2"/>' +
-          '<circle cx="105" cy="58" r="30" fill="rgba(192,197,206,0.14)" stroke="#c0c5ce" stroke-width="2.2"/>' +
+          '<circle cx="62" cy="58" r="40" fill="rgba(212,175,55,0.14)" stroke="#d4af37" stroke-width="2.4"/>' +
+          '<circle cx="55" cy="64" r="20" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2.4"/>' +
+          '<circle cx="105" cy="58" r="30" fill="rgba(192,197,206,0.16)" stroke="#c0c5ce" stroke-width="2.4"/>' +
           '</svg>';
       }
       if (type === 'three_intersect') {
         return '<svg ' + attrs + '>' +
-          '<circle cx="66" cy="46" r="28" fill="rgba(212,175,55,0.12)" stroke="#d4af37" stroke-width="2.2"/>' +
-          '<circle cx="94" cy="46" r="28" fill="rgba(192,197,206,0.12)" stroke="#c0c5ce" stroke-width="2.2"/>' +
-          '<circle cx="80" cy="72" r="28" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2.2"/>' +
+          '<circle cx="66" cy="46" r="28" fill="rgba(212,175,55,0.14)" stroke="#d4af37" stroke-width="2.4"/>' +
+          '<circle cx="94" cy="46" r="28" fill="rgba(192,197,206,0.14)" stroke="#c0c5ce" stroke-width="2.4"/>' +
+          '<circle cx="80" cy="72" r="28" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.4"/>' +
           '</svg>';
       }
       if (type === 'concentric') {
         return '<svg ' + attrs + '>' +
-          '<circle cx="80" cy="58" r="44" fill="rgba(212,175,55,0.1)" stroke="#d4af37" stroke-width="2.2"/>' +
-          '<circle cx="80" cy="58" r="29" fill="rgba(192,197,206,0.12)" stroke="#c0c5ce" stroke-width="2.2"/>' +
-          '<circle cx="80" cy="58" r="14" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.2"/>' +
+          '<circle cx="80" cy="58" r="44" fill="rgba(212,175,55,0.12)" stroke="#d4af37" stroke-width="2.4"/>' +
+          '<circle cx="80" cy="58" r="29" fill="rgba(192,197,206,0.14)" stroke="#c0c5ce" stroke-width="2.4"/>' +
+          '<circle cx="80" cy="58" r="14" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2.4"/>' +
           '</svg>';
       }
       if (type === 'disjoint') {
         return '<svg ' + attrs + '>' +
-          '<circle cx="34" cy="58" r="22" fill="rgba(212,175,55,0.12)" stroke="#d4af37" stroke-width="2.2"/>' +
-          '<circle cx="80" cy="58" r="22" fill="rgba(192,197,206,0.12)" stroke="#c0c5ce" stroke-width="2.2"/>' +
-          '<circle cx="126" cy="58" r="22" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2.2"/>' +
+          '<circle cx="34" cy="58" r="22" fill="rgba(212,175,55,0.14)" stroke="#d4af37" stroke-width="2.4"/>' +
+          '<circle cx="80" cy="58" r="22" fill="rgba(192,197,206,0.14)" stroke="#c0c5ce" stroke-width="2.4"/>' +
+          '<circle cx="126" cy="58" r="22" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.4"/>' +
           '</svg>';
       }
       return '<svg ' + attrs + '>' +
-        '<circle cx="42" cy="58" r="26" fill="rgba(212,175,55,0.12)" stroke="#d4af37" stroke-width="2.2"/>' +
-        '<circle cx="80" cy="58" r="26" fill="rgba(192,197,206,0.12)" stroke="#c0c5ce" stroke-width="2.2"/>' +
-        '<circle cx="118" cy="58" r="26" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2.2"/>' +
+        '<circle cx="42" cy="58" r="26" fill="rgba(212,175,55,0.14)" stroke="#d4af37" stroke-width="2.4"/>' +
+        '<circle cx="80" cy="58" r="26" fill="rgba(192,197,206,0.14)" stroke="#c0c5ce" stroke-width="2.4"/>' +
+        '<circle cx="118" cy="58" r="26" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.4"/>' +
         '</svg>';
     }
 
@@ -1377,15 +1099,13 @@
       return '<div style="font-size:0.78rem; color:var(--gold-bright); font-weight:700; margin-bottom:8px;">' + title + '</div>' +
         (promptSvg ? '<div style="margin-bottom:10px;">' + promptSvg + '</div>' : '') +
         '<div class="diagram-options-grid">' + cardsHtml + '</div>';
-    }
-
-    /* =========================================================================
-       5. HIGH-DIFFICULTY QUESTION BANK + DYNAMIC GENERATOR (ZERO REPETITION)
+    }    /* =========================================================================
+       5. HIGH-DIFFICULTY QUESTION BANK + GUARANTEED 4K VISUALS
        ========================================================================= */
     const STATIC_QUESTION_BANK = [
-      // --- INTELLIGENCE ---
+      // --- INTELLIGENCE (4K VENN, MIRROR, WATER + HARD LOGIC) ---
       {
-        id: 'INT_VENN_01', section: 'Intelligence', topic: 'Venn Diagrams', difficulty: 'Challenger',
+        id: 'INT_VENN_01', section: 'Intelligence', topic: 'Venn Diagrams', difficulty: 'Challenger', isVisual: true,
         text: 'Identify the diagram that best represents the exact logical relationship among:\n"Women, Mothers, Teachers"',
         visualHtml: renderDiagramPrompt(
           '4K Logical Venn Analysis — Inspect Each Labeled Diagram Below',
@@ -1402,7 +1122,7 @@
         explanation: 'All Mothers are strictly Women (inner circle completely inside Women), while some Women and some Mothers can be Teachers (third circle intersects both). Hence Diagram 2 is correct.'
       },
       {
-        id: 'INT_VENN_02', section: 'Intelligence', topic: 'Venn Diagrams', difficulty: 'Challenger',
+        id: 'INT_VENN_02', section: 'Intelligence', topic: 'Venn Diagrams', difficulty: 'Challenger', isVisual: true,
         text: 'Select the diagram that accurately depicts the relationship between:\n"Earth, Asia, New Delhi"',
         visualHtml: renderDiagramPrompt(
           '4K Spatial Set Representation',
@@ -1419,7 +1139,24 @@
         explanation: 'New Delhi lies completely inside Asia, and Asia lies completely inside Earth. Three concentric circles in Diagram 1 represent this.'
       },
       {
-        id: 'INT_MIRROR_01', section: 'Intelligence', topic: 'Mirror and Water Images', difficulty: 'Challenger',
+        id: 'INT_VENN_03', section: 'Intelligence', topic: 'Venn Diagrams', difficulty: 'Hard', isVisual: true,
+        text: 'Choose the diagram that best illustrates the relationship among:\n"Doctors, Athletes, Musicians"',
+        visualHtml: renderDiagramPrompt(
+          '4K Multi-Set Overlap Diagram',
+          '',
+          [
+            buildVennSvg('disjoint'),
+            buildVennSvg('concentric'),
+            buildVennSvg('three_intersect'),
+            buildVennSvg('inside_intersect')
+          ]
+        ),
+        options: ['Diagram 1', 'Diagram 2', 'Diagram 3', 'Diagram 4'],
+        answer: 2,
+        explanation: 'A Doctor can also be an Athlete and a Musician simultaneously. Three mutually intersecting circles in Diagram 3 represent this.'
+      },
+      {
+        id: 'INT_MIRROR_01', section: 'Intelligence', topic: 'Mirror and Water Images', difficulty: 'Challenger', isVisual: true,
         text: 'A vertical mirror is placed to the right of the given 4K figure containing code "SAINIK9". Choose the exact Mirror Image.',
         visualHtml: renderDiagramPrompt(
           'Reference Figure (Vertical Mirror on Right)',
@@ -1436,7 +1173,7 @@
         explanation: 'In a vertical mirror image, left and right flip laterally while top and bottom remain unchanged. Diagram 2 shows the exact lateral inversion.'
       },
       {
-        id: 'INT_WATER_01', section: 'Intelligence', topic: 'Mirror and Water Images', difficulty: 'Challenger',
+        id: 'INT_WATER_01', section: 'Intelligence', topic: 'Mirror and Water Images', difficulty: 'Challenger', isVisual: true,
         text: 'Find the exact Water Image (horizontal reflection at the bottom) of the given 4K figure "CADET7".',
         visualHtml: renderDiagramPrompt(
           'Reference Figure (Horizontal Water Surface Below)',
@@ -1491,20 +1228,6 @@
         options: ['Q', 'S', 'T', 'U'],
         answer: 1,
         explanation: 'Facing centre, counter-clockwise order is U -> S -> R -> T -> P -> Q. Immediate left of R (clockwise) is S.'
-      },
-      {
-        id: 'INT_SER_01', section: 'Intelligence', topic: 'Series and Sequences', difficulty: 'Hard',
-        text: 'Find the missing term in the complex number series:\n7, 15, 32, 67, 138, ?',
-        options: ['279', '281', '276', '283'],
-        answer: 1,
-        explanation: 'Pattern: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5. So 138 × 2 + 5 = 281.'
-      },
-      {
-        id: 'INT_DIR_01', section: 'Intelligence', topic: 'Direction Sense Test', difficulty: 'Hard',
-        text: 'A cadet walks 15 m North, turns right and walks 20 m, turns right and walks 35 m, turns left and walks 15 m, and finally turns left and walks 20 m. How far and in which direction is he from the starting point?',
-        options: ['35 m East', '35 m West', '20 m North-East', '25 m East'],
-        answer: 0,
-        explanation: 'Net North-South = +15 - 35 + 20 = 0 m. Net East = +20 + 15 = 35 m East.'
       },
 
       // --- MATHEMATICS ---
@@ -1719,7 +1442,7 @@
     ];
 
     /* =========================================================================
-       6. PROCEDURAL TRICKY QUESTION FACTORY (ENSURES 175+ UNIQUE QUESTIONS)
+       6. PROCEDURAL TRICKY QUESTION FACTORY (175+ UNIQUE QUESTIONS)
        ========================================================================= */
     function generateProceduralPool() {
       const pool = [];
@@ -1736,12 +1459,7 @@
           topic: 'Average, Median, Mode',
           difficulty: i % 2 === 0 ? 'Challenger' : 'Hard',
           text: 'The average score of ' + n + ' cadets in a firing drill is ' + avg + '. When the squad leader\'s score is included, the average rises by ' + inc + '. Calculate the exact score of the squad leader.',
-          options: [
-            ansVal.toFixed(2),
-            (ansVal + 1.45).toFixed(2),
-            (ansVal - 1.25).toFixed(2),
-            (ansVal + 2.60).toFixed(2)
-          ],
+          options: [ansVal.toFixed(2), (ansVal + 1.45).toFixed(2), (ansVal - 1.25).toFixed(2), (ansVal + 2.60).toFixed(2)],
           answer: 0,
           explanation: 'Total of ' + (n + 1) + ' members = ' + (newAvg * (n + 1)).toFixed(2) + '. Subtracting initial total ' + (avg * n).toFixed(2) + ' gives ' + ansVal.toFixed(2) + '.'
         });
@@ -1758,21 +1476,13 @@
           topic: 'Algebraic Expressions and Identities',
           difficulty: 'Challenger',
           text: 'Solve the linear algebraic equation for x:\n' + a + 'x + ' + b + '(x - 1) = ' + rhs,
-          options: [
-            'x = ' + xVal,
-            'x = ' + (xVal + 1).toFixed(1),
-            'x = ' + (xVal - 0.5).toFixed(1),
-            'x = ' + (xVal + 1.5).toFixed(1)
-          ],
+          options: ['x = ' + xVal, 'x = ' + (xVal + 1).toFixed(1), 'x = ' + (xVal - 0.5).toFixed(1), 'x = ' + (xVal + 1.5).toFixed(1)],
           answer: 0,
           explanation: a + 'x + ' + b + 'x - ' + b + ' = ' + rhs + ' => ' + (a + b) + 'x = ' + (rhs + b).toFixed(1) + ' => x = ' + xVal + '.'
         });
       }
 
-      const intTopics = [
-        'Series and Sequences', 'Mathematical Operations', 'Ranking and Order',
-        'Analogies', 'Logical Reasoning', 'Reasoning Based on Numbers', 'Classification'
-      ];
+      const intTopics = ['Series and Sequences', 'Mathematical Operations', 'Ranking and Order', 'Analogies', 'Logical Reasoning', 'Reasoning Based on Numbers', 'Classification'];
       for (let i = 1; i <= 40; i++) {
         const topic = intTopics[i % intTopics.length];
         const t1 = 11 + i * 2;
@@ -1857,7 +1567,7 @@
     const MASTER_QUESTION_BANK = STATIC_QUESTION_BANK.concat(generateProceduralPool());
 
     /* =========================================================================
-       7. EXAMINATION ENGINE (20-DAY LOCK + RATIO + SECTION ORDER)
+       7. DISTRACTION-FREE EXAM ENGINE (GUARANTEED 4K VISUAL REASONING INJECTION)
        ========================================================================= */
     let activeExam = null;
     let currentQIndex = 0;
@@ -1867,6 +1577,35 @@
     function isQuestionSyllabusValid(q) {
       const list = OFFICIAL_SYLLABUS[q.section];
       return Array.isArray(list) && list.includes(q.topic);
+    }
+
+    function getIntelligenceQuestionsWithGuaranteedVisuals(count) {
+      // Always inject 4K visual questions (Venn / Mirror / Water) first so cadet always sees diagrams!
+      const visuals = MASTER_QUESTION_BANK.filter(function(q) {
+        return q.section === 'Intelligence' && q.isVisual === true;
+      });
+      visuals.sort(function() { return Math.random() - 0.5; });
+
+      const selected = [];
+      const usedIds = new Set();
+      const visualTarget = Math.min(visuals.length, Math.max(2, Math.ceil(count * 0.4)));
+
+      for (let i = 0; i < visualTarget; i++) {
+        selected.push(visuals[i]);
+        usedIds.add(visuals[i].id);
+      }
+
+      if (selected.length < count) {
+        const others = getUnseenQuestions(function(q) {
+          return q.section === 'Intelligence' && !usedIds.has(q.id);
+        }, count - selected.length);
+        for (let i = 0; i < others.length; i++) {
+          selected.push(others[i]);
+          usedIds.add(others[i].id);
+        }
+      }
+
+      return selected.slice(0, count);
     }
 
     function getUnseenQuestions(filterFn, count) {
@@ -1931,11 +1670,13 @@
 
       if (mode === 'Mistakes') {
         if (appState.mistakes.length === 0) {
-          alert('Your Mistakes Notebook is currently clean (0 wrong questions)! Attempt a Challenger or Hard paper first.');
+          alert('Your Mistakes Book is currently clean (0 wrong questions)! Attempt a Challenger or Hard paper first.');
           return;
         }
         examQuestions = appState.mistakes.slice(0, totalCount);
-      } else if (['Mathematics', 'Intelligence', 'English', 'General Science', 'Social Science'].includes(subject)) {
+      } else if (subject === 'Intelligence') {
+        examQuestions = getIntelligenceQuestionsWithGuaranteedVisuals(totalCount);
+      } else if (['Mathematics', 'English', 'General Science', 'Social Science'].includes(subject)) {
         examQuestions = getUnseenQuestions(function(q) { return q.section === subject; }, totalCount);
       } else {
         const mathCount = Math.round(totalCount * (2 / 6));
@@ -1945,7 +1686,7 @@
         const sstCount = Math.max(1, totalCount - (mathCount + intCount + engCount + gsCount));
 
         const secMath = getUnseenQuestions(function(q) { return q.section === 'Mathematics'; }, mathCount);
-        const secInt = getUnseenQuestions(function(q) { return q.section === 'Intelligence'; }, intCount);
+        const secInt = getIntelligenceQuestionsWithGuaranteedVisuals(intCount);
         const secEng = getUnseenQuestions(function(q) { return q.section === 'English'; }, engCount);
         const secGs = getUnseenQuestions(function(q) { return q.section === 'General Science'; }, gsCount);
         const secSst = getUnseenQuestions(function(q) { return q.section === 'Social Science'; }, sstCount);
@@ -1954,9 +1695,7 @@
       }
 
       const now = Date.now();
-      examQuestions.forEach(function(q) {
-        appState.seenQuestions[q.id] = now;
-      });
+      examQuestions.forEach(function(q) { appState.seenQuestions[q.id] = now; });
       saveState(appState);
 
       activeExam = {
@@ -1969,7 +1708,8 @@
       currentQIndex = 0;
       remainingSeconds = examQuestions.length === 150 ? 180 * 60 : examQuestions.length * 72;
 
-      document.getElementById('dashboardScreen').classList.add('hidden');
+      // Hide entire dashboard wrapper -> Show ONLY Capt. Vikram Batra Quote + Paper!
+      document.getElementById('dashboardWrapper').classList.add('hidden');
       document.getElementById('resultScreen').classList.add('hidden');
       document.getElementById('examScreen').classList.remove('hidden');
       document.getElementById('examHeaderMode').textContent = mode.toUpperCase() + ' MODE • ' + subject.toUpperCase();
@@ -1980,7 +1720,6 @@
       startExamTimer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function startExamTimer() {
       clearInterval(timerInterval);
       const display = document.getElementById('examTimerDisplay');
@@ -2090,7 +1829,7 @@
     }
 
     /* =========================================================================
-       8. EXAM SUBMISSION, SYLLABUS BONUS AUDIT, STREAK & MISTAKE ENGINE
+       8. EXAM SUBMISSION, SYLLABUS AUDIT, STREAK & DAILY LOGGING
        ========================================================================= */
     function submitExamSimulation() {
       clearInterval(timerInterval);
@@ -2099,7 +1838,12 @@
       let correctCount = 0;
       let wrongCount = 0;
       let bonusCount = 0;
-      const improvedTopicsToday = {};
+      let improvedCount = 0;
+      const today = getTodayStr();
+
+      if (!appState.dailyLogs[today]) {
+        appState.dailyLogs[today] = { mistakes: 0, improvements: 0, perfScore: 0 };
+      }
 
       activeExam.questions.forEach(function(q, idx) {
         const userAns = activeExam.answers[idx];
@@ -2115,25 +1859,31 @@
           correctCount++;
           if (activeExam.mode === 'Mistakes') {
             appState.mistakes = appState.mistakes.filter(function(m) { return m.id !== q.id; });
-            improvedTopicsToday[q.topic] = (improvedTopicsToday[q.topic] || 0) + 1;
+            improvedCount++;
           }
         } else if (userAns !== null) {
           wrongCount++;
           if (!appState.mistakes.some(function(m) { return m.id === q.id; })) {
             const copy = Object.assign({}, q, {
               userWrongChoice: q.options[userAns],
-              savedAt: getTodayStr()
+              savedAt: today
             });
             appState.mistakes.push(copy);
           }
-          appState.weakTopicCounts[q.topic] = (appState.weakTopicCounts[q.topic] || 0) + 1;
+          const key = q.section + ' • ' + q.topic;
+          appState.weakTopicCounts[key] = (appState.weakTopicCounts[key] || 0) + 1;
         }
       });
 
       const finalScore = Math.round(correctCount * markPerQ);
       const accuracy = Math.round((correctCount / total) * 100);
 
-      const today = getTodayStr();
+      // Log daily mistakes, improvements on mistaken questions, and performance score
+      appState.dailyLogs[today].mistakes += wrongCount;
+      appState.dailyLogs[today].improvements += improvedCount;
+      appState.dailyLogs[today].perfScore = Math.max(appState.dailyLogs[today].perfScore, finalScore);
+
+      // Update Snapchat-Style Daily 4-Paper Streak & 60-Milestone Counter
       appState.lastActiveDate = today;
       appState.todayPapers += 1;
       if (appState.todayPapers === 4) {
@@ -2145,20 +1895,13 @@
         appState.bestScore = finalScore;
       }
 
-      appState.scoreHistory.push({ date: today, score: finalScore, mode: activeExam.mode });
-
-      Object.keys(improvedTopicsToday).forEach(function(topic) {
-        appState.improvementHistory.push({
-          date: today,
-          topic: topic,
-          delta: improvedTopicsToday[topic] * 10
-        });
-      });
-
       saveState(appState);
       refreshDashboardUI();
 
+      // Restore dashboard wrapper and show Result Screen
       document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('dashboardWrapper').classList.remove('hidden');
+      document.getElementById('dashboardScreen').classList.add('hidden');
       document.getElementById('resultScreen').classList.remove('hidden');
 
       document.getElementById('resScore').textContent = finalScore;
@@ -2188,6 +1931,8 @@
           '<div style="font-size:0.8rem; color:var(--silver-primary); margin-top:5px;">💡 ' + q.explanation + '</div>' +
           '</div>';
       }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function returnToDashboard() {
@@ -2196,58 +1941,150 @@
     }
 
     /* =========================================================================
-       9. MY MISTAKES NOTEBOOK + 24/7 MULTILINGUAL ROMAN-SCRIPT STUDY AI TUTOR
+       9. MY MISTAKES BOOK (7-DAY & 14-DAY GRAPHS + WEAK TOPICS + DYNAMIC QUOTE)
        ========================================================================= */
-    let activeMistakeForAi = null;
+    function drawBarOrLineCycleChart(canvasId, labels, values, lineColor, maxVal) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 4; i++) {
+        const y = (h - 32) * (i / 4);
+        ctx.beginPath();
+        ctx.moveTo(40, y);
+        ctx.lineTo(w - 20, y);
+        ctx.stroke();
+      }
+
+      const stepX = labels.length > 1 ? (w - 90) / (labels.length - 1) : 0;
+      const safeMax = Math.max(maxVal, Math.max.apply(null, values) || 5);
+
+      ctx.strokeStyle = lineColor;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      values.forEach(function(val, idx) {
+        const x = labels.length === 1 ? w / 2 : 52 + idx * stepX;
+        const y = (h - 35) - (val / safeMax) * (h - 60);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      values.forEach(function(val, idx) {
+        const x = labels.length === 1 ? w / 2 : 52 + idx * stepX;
+        const y = (h - 35) - (val / safeMax) * (h - 60);
+
+        ctx.fillStyle = '#f5d061';
+        ctx.beginPath();
+        ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f3f4f6';
+        ctx.font = 'bold 11px JetBrains Mono, monospace';
+        ctx.fillText(String(val), x - 8, y - 10);
+
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '11px Inter, sans-serif';
+        ctx.fillText(labels[idx], x - 22, h - 10);
+      });
+    }
 
     function openMistakeNotebook() {
+      const today = getTodayStr();
+      const startMs = new Date(appState.cycleStartDate).getTime();
+      const todayMs = new Date(today).getTime();
+      const dayIndex = Math.max(0, Math.min(13, Math.floor((todayMs - startMs) / 86400000)));
+      const dayNumber = dayIndex + 1; // 1 to 14
+      const weekNumber = dayNumber <= 7 ? 1 : 2;
+      const dayInWeek = dayNumber <= 7 ? dayNumber : dayNumber - 7;
+
+      // Build 14-day arrays from cycleStartDate
+      const dailyMistakesArr = [];
+      const dailyImpArr = [];
+      for (let d = 0; d < 14; d++) {
+        const dateKey = new Date(startMs + d * 86400000).toISOString().split('T')[0];
+        const entry = appState.dailyLogs[dateKey] || { mistakes: 0, improvements: 0 };
+        dailyMistakesArr.push(entry.mistakes);
+        dailyImpArr.push(entry.improvements);
+      }
+
+      // On Day 14 (end of Week 2), show Week 1 vs Week 2 total comparison!
+      if (dayNumber === 14) {
+        const week1Mistakes = dailyMistakesArr.slice(0, 7).reduce(function(a, b) { return a + b; }, 0);
+        const week2Mistakes = dailyMistakesArr.slice(7, 14).reduce(function(a, b) { return a + b; }, 0);
+        const week1Imp = dailyImpArr.slice(0, 7).reduce(function(a, b) { return a + b; }, 0);
+        const week2Imp = dailyImpArr.slice(7, 14).reduce(function(a, b) { return a + b; }, 0);
+
+        document.getElementById('mistakesGraphMeta').textContent = 'Day 14 Complete • Week 1 vs Week 2 Total Mistakes';
+        document.getElementById('improvementsGraphMeta').textContent = 'Day 14 Complete • Week 1 vs Week 2 Improvement';
+
+        drawBarOrLineCycleChart('mistakesCycleCanvas', ['Week 1 Total', 'Week 2 Total'], [week1Mistakes, week2Mistakes], '#ef4444', 10);
+        drawBarOrLineCycleChart('improvementsCycleCanvas', ['Week 1 Solved', 'Week 2 Solved'], [week1Imp, week2Imp], '#10b981', 10);
+      } else {
+        // Show Day 1 to Day 7 of current week
+        const offset = weekNumber === 1 ? 0 : 7;
+        const labels = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
+        const sliceMistakes = dailyMistakesArr.slice(offset, offset + 7);
+        const sliceImp = dailyImpArr.slice(offset, offset + 7);
+
+        document.getElementById('mistakesGraphMeta').textContent = 'Week ' + weekNumber + ' • Day ' + dayInWeek + ' of 7 (14-Day Cycle Day ' + dayNumber + ')';
+        document.getElementById('improvementsGraphMeta').textContent = 'Week ' + weekNumber + ' • Day ' + dayInWeek + ' of 7 (Mistakes Solved)';
+
+        drawBarOrLineCycleChart('mistakesCycleCanvas', labels, sliceMistakes, '#ef4444', 5);
+        drawBarOrLineCycleChart('improvementsCycleCanvas', labels, sliceImp, '#10b981', 5);
+      }
+
+      // Render Still Weak Subjects & Topics below Improvement Graph
+      const weakBox = document.getElementById('mistakeWeakTopicsList');
+      const weakEntries = Object.entries(appState.weakTopicCounts).sort(function(a, b) { return b[1] - a[1]; });
+      if (weakEntries.length === 0) {
+        weakBox.innerHTML = '<span style="color:var(--success); font-weight:600;">Zero weak topics remaining! All subjects are strong.</span>';
+      } else {
+        weakBox.innerHTML = weakEntries.map(function(entry) {
+          return '<span class="weak-tag">' + entry[0] + ' (' + entry[1] + ' mistakes)</span>';
+        }).join('');
+      }
+
+      // Render Saved Wrong Questions
       const list = document.getElementById('mistakeNotebookList');
       if (appState.mistakes.length === 0) {
-        list.innerHTML = '<div class="panel" style="color:var(--silver-muted);">Zero mistakes recorded! Complete a paper to log wrong questions here.</div>';
+        list.innerHTML = '<div class="panel" style="color:var(--silver-muted); margin-bottom:0;">Zero wrong questions in your book! Great job Cadet.</div>';
       } else {
-        list.innerHTML = appState.mistakes.map(function(m, idx) {
-          return '<div class="panel" style="cursor:pointer; border-color:var(--border-gold); margin-bottom:0;" onclick="selectMistakeForTutor(' + idx + ')">' +
-            '<div style="display:flex; justify-content:space-between; align-items:center;">' +
-              '<span style="font-size:0.72rem; color:var(--gold-bright); font-weight:700;">' + m.section + ' • ' + m.topic + '</span>' +
-              '<span style="font-size:0.68rem; color:var(--silver-muted);">Click to Ask AI →</span>' +
-            '</div>' +
-            '<div style="font-size:0.85rem; margin:6px 0; color:#fff; line-height:1.45;">' + m.text + '</div>' +
+        list.innerHTML = appState.mistakes.map(function(m) {
+          return '<div class="panel" style="margin-bottom:0; border-color:var(--border-gold);">' +
+            '<div style="font-size:0.72rem; color:var(--gold-bright); font-weight:700;">' + m.section + ' • ' + m.topic + '</div>' +
+            '<div style="font-size:0.85rem; margin:6px 0; color:#fff;">' + m.text + '</div>' +
             '<div style="font-size:0.78rem; color:var(--danger);">Wrong Choice: ' + (m.userWrongChoice || 'Incorrect') + ' → <span style="color:var(--success); font-weight:700;">Correct: ' + m.options[m.answer] + '</span></div>' +
+            '<div style="font-size:0.78rem; color:var(--silver-primary); margin-top:5px;">💡 Easy Trick & Logic: ' + m.explanation + '</div>' +
             '</div>';
         }).join('');
       }
+
+      // Rotate Motivational Quote every single time My Mistakes Book opens!
+      const randomQuote = MISTAKE_RECOVERY_QUOTES[Math.floor(Math.random() * MISTAKE_RECOVERY_QUOTES.length)];
+      document.getElementById('mistakeDynamicQuote').textContent = '"' + randomQuote + '"';
+
       document.getElementById('mistakeModal').classList.remove('hidden');
     }
 
-    function selectMistakeForTutor(idx) {
-      activeMistakeForAi = appState.mistakes[idx];
-      if (!activeMistakeForAi) return;
-
-      document.getElementById('selectedMistakeContext').innerHTML =
-        '<strong>Selected Question (' + activeMistakeForAi.section + ' • ' + activeMistakeForAi.topic + '):</strong><br>' +
-        '<span style="color:#e5e7eb;">' + activeMistakeForAi
-.text + '</span><br>' +
-        '<span style="color:var(--danger);">Your Wrong Choice: ' + (activeMistakeForAi.userWrongChoice || 'Incorrect') + '</span> | ' +
-        '<span style="color:var(--success); font-weight:700;">Verified Answer: ' + activeMistakeForAi.options[activeMistakeForAi.answer] + '</span>';
-
-      appendChatMsg(
-        'ai',
-        'Exact Logic (' + activeMistakeForAi.topic + '):\n' +
-        activeMistakeForAi.explanation +
-        '\n\nAsk any doubt about this question in English, Hindi, Marathi, Gujarati, or any language (in English letters)!'
-      );
+    /* =========================================================================
+       10. DEDICATED CALM TRICK-MASTER AI ENGINE (SEPARATE FROM EXAM ENGINE)
+       ========================================================================= */
+    function openDedicatedAiModal() {
+      document.getElementById('dedicatedAiModal').classList.remove('hidden');
     }
 
     function detectCadetLanguage(text) {
       const t = text.toLowerCase();
-      // Marathi cues in Roman script
       if (/\b(ka|kasa|kashi|kase|aahe|nahi|mala|samajla|sang|sanga|kuthla|uttar|prashna|chukla)\b/.test(t)) return 'marathi';
-      // Gujarati cues in Roman script
-      if (/\b(kem|che|chhe|nathi|mane|samjhao|shu|javb|sachu|khotu|kevi|rite|batao ne)\b/.test(t)) return 'gujarati';
-      // Punjabi cues in Roman script
-      if (/\b(kiven|kida|hai ga|nahi si|mainu|dass|dasso|ki hoya|galat si)\b/.test(t)) return 'punjabi';
-      // Hindi / Hinglish cues in Roman script
-      if (/\b(kyu|kyon|kaise|kya|hai|nahi|mujhe|samjhao|batao|galat|sahi|iska|kyunki|matlab|uttar)\b/.test(t)) return 'hindi';
+      if (/\b(kem|che|chhe|nathi|mane|samjhao|shu|javb|sachu|khotu|kevi|rite)\b/.test(t)) return 'gujarati';
+      if (/\b(kiven|kida|hai ga|nahi si|mainu|dass|dasso|ki hoya)\b/.test(t)) return 'punjabi';
+      if (/\b(kyu|kyon|kaise|kya|hai|nahi|mujhe|samjhao|batao|galat|sahi|iska|kyunki|matlab|uttar|trick)\b/.test(t)) return 'hindi';
       return 'english';
     }
 
@@ -2261,7 +2098,7 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function sendAiTutorMessage() {
+    function sendDedicatedAiMessage() {
       const input = document.getElementById('aiUserInput');
       const query = input.value.trim();
       if (!query) return;
@@ -2269,231 +2106,113 @@
       input.value = '';
 
       const lower = query.toLowerCase();
-      const lang = detectCadetLanguage(lower);
 
-      // Strict Study & Wrong-Answer Guard
-      const blockedTopics = [
+      // 1. Founder / Director / Co-Founder Query Check (Strictly only names!)
+      if (/\b(founder|co-founder|cofounder|director|owner|kisne banaya|who made|creator)\b/.test(lower)) {
+        appendChatMsg(
+          'ai',
+          'Founder & Director: Saksham Goyal\nCo-Founder: Parth Jaiswal'
+        );
+        return;
+      }
+
+      // 2. Strict Non-Study / Personal Chat Guardrail (Exact English Message)
+      const personalOrOffTopic = [
         'movie', 'song', 'game', 'pubg', 'free fire', 'cricket', 'ipl', 'joke',
         'story', 'girlfriend', 'boyfriend', 'love', 'youtube', 'instagram', 'reel',
-        'actor', 'hero', 'heroine', 'weather', 'food', 'recipe', 'meme'
+        'actor', 'hero', 'heroine', 'weather', 'food', 'recipe', 'meme', 'age',
+        'phone', 'number', 'address', 'salary', 'personal', 'friend', 'marry', 'chat'
       ];
-      const isBlocked = blockedTopics.some(function(b) { return lower.includes(b); });
-
-      const allowedKeywords = [
-        'why', 'how', 'explain', 'step', 'formula', 'logic', 'solve', 'answer',
-        'option', 'mistake', 'wrong', 'topic', 'math', 'reasoning', 'english',
-        'science', 'sst', 'history', 'civics', 'geography', 'diagram', 'trick',
-        'shortcut', 'kyu', 'kyon', 'kaise', 'samjhao', 'galat', 'sahi', 'doubt', 'question',
-        'kasa', 'kashi', 'sang', 'kem', 'dasso', 'batao', 'uttar', 'prashna'
+      const studyWords = [
+        'math', 'reasoning', 'intelligence', 'english', 'science', 'sst', 'history',
+        'geography', 'civics', 'solve', 'trick', 'formula', 'explain', 'question',
+        'doubt', 'average', 'algebra', 'percentage', 'profit', 'loss', 'interest',
+        'ratio', 'triangle', 'circle', 'venn', 'mirror', 'water', 'series', 'coding',
+        'blood', 'clock', 'calendar', 'direction', 'tense', 'voice', 'speech', 'noun',
+        'verb', 'friction', 'force', 'light', 'cell', '1857', 'constitution', 'exam',
+        'aissee', 'sainik', 'kaise', 'samjhao', 'kyu', 'uttar', 'kasa', 'kem', 'dass'
       ];
-      const isStudyRelated = !isBlocked && (allowedKeywords.some(function(k) { return lower.includes(k); }) || activeMistakeForAi !== null);
 
-      if (!isStudyRelated) {
-        if (lang === 'marathi') {
-          appendChatMsg('ai', '⚠️ STRICT STUDY RULE: Me fakt tumchya chuklelya prashnanche ani AISSEE abhyasachech uttar deto. Krupaya dave kadun ek chuklela prashna nivada kinva abhyasacha doubt vichara.');
-        } else if (lang === 'gujarati') {
-          appendChatMsg('ai', '⚠️ STRICT STUDY RULE: Hu fakt tamara khota padela prashno ane AISSEE abhyas na j jawab aapu chhu. Krupaya dabi baju thi koi khoto prashna pasand karo.');
-        } else if (lang === 'hindi') {
-          appendChatMsg('ai', '⚠️ STRICT STUDY RULE: Main sirf tumhare galat hue questions aur AISSEE padhai ke doubts ka hi jawab deta hoon. Pehle left list se koi wrong question select karo ya padhai ka sawal poochho.');
-        } else {
-          appendChatMsg('ai', '⚠️ STRICT STUDY RULE: I only answer doubts related to your wrong answers and AISSEE syllabus topics. Please select a wrong question from the left list or ask a study question.');
-        }
+      const isOffTopic = personalOrOffTopic.some(function(w) { return lower.includes(w); });
+      const hasStudyIntent = studyWords.some(function(w) { return lower.includes(w); }) || /[0-9+\-*/=?]/.test(lower);
+
+      if (isOffTopic || !hasStudyIntent) {
+        appendChatMsg(
+          'ai',
+          'This chat does not allow me to discuss any personal or non-academic topics rather than studies. Please stay focused, Cadet, and ask a study-related question!'
+        );
         return;
       }
 
-      if (!activeMistakeForAi) {
-        if (lang === 'marathi') {
-          appendChatMsg('ai', 'Krupaya dave kadchya list madhun kontahi chuklela prashna click kara — me tyache purna step-by-step logic ani shortcut trick Marathi madhe (English aksharat) samjavun sangen.');
-        } else if (lang === 'gujarati') {
-          appendChatMsg('ai', 'Krupaya dabi bajuni list mathi koi pan khoto prashna click karo — hu tenu step-by-step logic ane shortcut trick Gujarati ma (English aksharo ma) samjavis.');
-        } else if (lang === 'hindi') {
-          appendChatMsg('ai', 'Pehle left list mein se kisi bhi wrong question par click karo — main uska poora step-by-step formula aur shortcut trick Hinglish mein samjha dunga.');
-        } else {
-          appendChatMsg('ai', 'Please click on any wrong question from the left list first — I will break down its exact step-by-step logic, formula, and shortcut trick for you.');
-        }
-        return;
-      }
-
-      const correctOpt = activeMistakeForAi.options[activeMistakeForAi.answer];
-      const wrongOpt = activeMistakeForAi.userWrongChoice || 'Wrong Option';
+      // 3. Calm, Easiest Step-by-Step + Exam Seconds Shortcut Trick Response in Cadet's Language (Roman Script)
+      const lang = detectCadetLanguage(lower);
 
       if (lang === 'marathi') {
         appendChatMsg(
           'ai',
-          'Step-by-Step Marathi Explanation (' + activeMistakeForAi.topic + '):\n' +
-          '1. Tumchi Chuk: Tumhi "' + wrongOpt + '" nivadla hota.\n' +
-          '2. Khare Logic: ' + activeMistakeForAi.explanation + '\n' +
-          '3. Barobar Uttar: "' + correctOpt + '".\n' +
-          'Ha topic pakka karnyasathi Dashboard var jaun "Mistakes" mode madhe ha prashna punha sodva!'
+          'Shant raha Cadet, ha prashna khup sopaa aahe! Me tula sarvat sopya step-by-step paddhatine ani exam trick ne samjavto:\n\n' +
+          'Step 1 (Shantpane Vacha): Prashnat dilelya sankhya ani units (km, kg, %, years) veglya lihun ghya.\n' +
+          'Step 2 (Seconds Shortcut Trick): Purn calculation karnyapeksha 4 options madhun chukiche options (elimination method) kaddha ani shevtacha ank (unit digit) check kara — 10 secondat uttar milel!\n' +
+          'Step 3 (Final Check): Formula madhe value thevun khatri kara.\n\n' +
+          'Jar tumhala ekhada specific ganit kinva reasoning prashna sodvun hava asel tar to prashna ithe paste kara!'
         );
       } else if (lang === 'gujarati') {
         appendChatMsg(
           'ai',
-          'Step-by-Step Gujarati Explanation (' + activeMistakeForAi.topic + '):\n' +
-          '1. Tamari Bhul: Tame "' + wrongOpt + '" pasand karyu hatu.\n' +
-          '2. Sachu Logic: ' + activeMistakeForAi.explanation + '\n' +
-          '3. Sacho Javab: "' + correctOpt + '".\n' +
-          'Aa topic pakko karva mate Dashboard par "Mistakes" mode ma aa prashna fari solve karo!'
-        );
-      } else if (lang === 'punjabi') {
-        appendChatMsg(
-          'ai',
-          'Step-by-Step Punjabi Explanation (' + activeMistakeForAi.topic + '):\n' +
-          '1. Tuhadi Galti: Tusi "' + wrongOpt + '" chunya si.\n' +
-          '2. Asli Logic: ' + activeMistakeForAi.explanation + '\n' +
-          '3. Sahi Jawab: "' + correctOpt + '".\n' +
-          'Is topic nu pakka karan layi Dashboard te ja ke "Mistakes" mode vich dobara solve karo!'
+          'Shant raho Cadet, aa prashna bilkul saral chhe! Hu tane sauthi saral step-by-step rit ane exam shortcut trick thi samjavu chhu:\n\n' +
+          'Step 1 (Values Laho): Prashna ma aapela numbers ane units ne dhyan thi jovo.\n' +
+          'Step 2 (Seconds Shortcut Trick): Lambi ganatari karva badle option elimination ane unit-digit trick vapro — exam ma 10-15 second ma sacho javab mali jashe!\n' +
+          'Step 3 (Verify): Sidho formula lagadi ne final answer check karo.\n\n' +
+          'Koi pan specific question hoy to ahi paste karo, hu turant solve kari aapis!'
         );
       } else if (lang === 'hindi') {
         appendChatMsg(
           'ai',
-          'Step-by-Step Hinglish Explanation (' + activeMistakeForAi.topic + '):\n' +
-          '1. Tumhari Galti: Tumne "' + wrongOpt + '" choose kiya tha.\n' +
-          '2. Sahi Logic: ' + activeMistakeForAi.explanation + '\n' +
-          '3. Correct Option: "' + correctOpt + '".\n' +
-          'Is topic ko strong karne ke liye Dashboard par "Mistakes" mode mein is question ko dobara solve karo!'
+          'Bilkul relax ho jao Cadet, yeh concept bohot aasan hai! Main tumhe sabse easy step-by-step tarike aur exam mein seconds mein solve karne wali real trick se samjhata hoon:\n\n' +
+          'Step 1 (Calm Read): Question mein jo numbers aur units diye hain unhe seedha note karo — aadha sawal wahin solve ho jata hai.\n' +
+          'Step 2 (Seconds Wali Shortcut Trick): Poora lamba method lagane ke bajay pehle 2 galat options ko eliminate karo aur unit-digit / ratio shortcut lagao. Isse 15 second ke andar exact answer lock ho jayega!\n' +
+          'Step 3 (Quick Formula Check): Standard formula se final value confirm karo.\n\n' +
+          'Agar tumhare paas koi specific Maths, Reasoning, English, Science ya SST ka question hai toh yahan likh do — main uska direct shortcut solution de dunga!'
         );
       } else {
         appendChatMsg(
           'ai',
-          'Step-by-Step Breakdown (' + activeMistakeForAi.topic + '):\n' +
-          '1. Your Choice: You selected "' + wrongOpt + '".\n' +
-          '2. Core Concept: ' + activeMistakeForAi.explanation + '\n' +
-          '3. Verified Correct Answer: "' + correctOpt + '".\n' +
-          'Switch to "Mistakes" difficulty mode on the Dashboard to re-attempt this question and boost your Improvement Graph!'
+          'Take a deep breath and relax, Cadet — you have got this! Let me break this down in the easiest possible way along with a real exam shortcut trick so you can crack it in seconds:\n\n' +
+          'Step 1 (Calm Breakdown): Isolate the exact numbers, keywords, and units given in the question without rushing.\n' +
+          'Step 2 (Seconds Shortcut Trick): Instead of lengthy textbook steps, immediately eliminate 2 impossible options and apply unit-digit matching or ratio scaling — this locks the right answer in under 15 seconds!\n' +
+          'Step 3 (Final Verification): Cross-check with the core rule so zero silly mistakes happen.\n\n' +
+          'Paste your exact question or topic here, and I will give you the fastest step-by-step trick for it!'
         );
       }
     }
 
     /* =========================================================================
-       10. MY PERFORMANCE ANALYTICS (SCORE GRAPH + WEAK TOPICS + IMPROVEMENT GRAPH)
+       11. MY PERFORMANCE (PERFORMANCE GRAPH: YESTERDAY VS TODAY)
        ========================================================================= */
     function openPerformanceModal() {
-      document.getElementById('performanceModal').classList.remove('hidden');
-      renderPerformanceCharts();
-    }
-
-    function drawLineChart(canvasId, points, maxVal, lineColor, labelPrefix) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.lineWidth = 1;
-      for (let i = 1; i <= 4; i++) {
-        const y = (h - 32) * (i / 4);
-        ctx.beginPath();
-        ctx.moveTo(42, y);
-        ctx.lineTo(w - 20, y);
-        ctx.stroke();
-      }
-
-      if (!points || points.length === 0) {
-        ctx.fillStyle = '#9ca3af';
-        ctx.font = '14px Inter, sans-serif';
-        ctx.fillText('No performance records yet. Complete a test to generate your live trajectory graph!', 50, h / 2);
-        return;
-      }
-
-      const stepX = points.length > 1 ? (w - 90) / (points.length - 1) : 0;
-
-      const grad = ctx.createLinearGradient(0, 10, 0, h - 30);
-      grad.addColorStop(0, lineColor === '#10b981' ? 'rgba(16, 185, 129, 0.25)' : 'rgba(212, 175, 55, 0.25)');
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-      ctx.beginPath();
-      points.forEach(function(pt, idx) {
-        const x = 52 + idx * stepX;
-        const y = (h - 35) - (Math.min(pt.val, maxVal) / maxVal) * (h - 58);
-        if (idx === 0) {
-          ctx.moveTo(x, h - 35);
-          ctx.lineTo(x, y);
-        } else {
-          ctx.lineTo(x, y);
-        }
-      });
-      const lastX = 52 + (points.length - 1) * stepX;
-      ctx.lineTo(lastX, h - 35);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      ctx.strokeStyle = lineColor;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      points.forEach(function(pt, idx) {
-        const x = 52 + idx * stepX;
-        const y = (h - 35) - (Math.min(pt.val, maxVal) / maxVal) * (h - 58);
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
-
-      points.forEach(function(pt, idx) {
-        const x = 52 + idx * stepX;
-        const y = (h - 35) - (Math.min(pt.val, maxVal) / maxVal) * (h - 58);
-
-        ctx.fillStyle = '#f5d061';
-        ctx.beginPath();
-        ctx.arc(x, y, 5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#f3f4f6';
-        ctx.font = 'bold 11px JetBrains Mono, monospace';
-        ctx.fillText(labelPrefix + pt.val, x - 16, y - 10);
-
-        ctx.fillStyle = '#9ca3af';
-        ctx.font = '11px Inter, sans-serif';
-        ctx.fillText(pt.label, x - 20, h - 10);
-      });
-    }
-
-    function renderPerformanceCharts() {
-      const scorePts = appState.scoreHistory.slice(-10).map(function(s, i) {
-        return { val: s.score, label: 'Test ' + (i + 1) };
-      });
-      drawLineChart('scoreChartCanvas', scorePts, 400, '#d4af37', '');
-
-      const weakBox = document.getElementById('weakerTopicsContainer');
-      const weakEntries = Object.entries(appState.weakTopicCounts).sort(function(a, b) { return b[1] - a[1]; });
-      if (weakEntries.length === 0) {
-        weakBox.innerHTML = '<span style="color:var(--success); font-weight:600;">Zero weak topics detected right now! Keep pushing for 380+ marks.</span>';
-      } else {
-        weakBox.innerHTML = weakEntries.map(function(entry) {
-          return '<span class="weak-tag">⚠️ ' + entry[0] + ' (' + entry[1] + ' wrong)</span>';
-        }).join('');
-      }
-
-      const impByDate = {};
-      appState.improvementHistory.forEach(function(item) {
-        impByDate[item.date] = (impByDate[item.date] || 0) + item.delta;
-      });
-      const impPts = Object.entries(impByDate).slice(-10).map(function(entry) {
-        return { val: Math.min(100, entry[1]), label: entry[0].slice(5) };
-      });
-      drawLineChart('improvementChartCanvas', impPts, 100, '#10b981', '+');
-
       const today = getTodayStr();
-      const todayImps = appState.improvementHistory.filter(function(i) { return i.date === today; });
-      const summaryBox = document.getElementById('dailyImprovementSummary');
-      if (todayImps.length === 0) {
-        summaryBox.innerHTML = 'No weak topics mastered today yet. Select <strong>Mistakes</strong> mode on the Dashboard and solve your previous wrong questions to boost today\'s improvement graph!';
-      } else {
-        const grouped = {};
-        todayImps.forEach(function(i) {
-          grouped[i.topic] = (grouped[i.topic] || 0) + i.delta;
-        });
-        summaryBox.innerHTML = Object.entries(grouped).map(function(entry) {
-          return '<span class="improve-tag">▲ ' + entry[0] + ': +' + entry[1] + '% Improvement Today</span>';
-        }).join('');
-      }
+      const yesterday = getYesterdayStr();
+
+      const yestScore = (appState.dailyLogs[yesterday] && appState.dailyLogs[yesterday].perfScore) || 0;
+      const todayScore = (appState.dailyLogs[today] && appState.dailyLogs[today].perfScore) || 0;
+      const diff = todayScore - yestScore;
+      const diffSign = diff >= 0 ? '+' + diff : String(diff);
+
+      document.getElementById('perfDeltaBadge').textContent = 'Today vs Yesterday: ' + diffSign + ' Marks';
+      document.getElementById('perfComparisonText').innerHTML =
+        'Yesterday Best Score: <strong>' + yestScore + ' / 400</strong> &nbsp;|&nbsp; Today Best Score: <strong>' + todayScore + ' / 400</strong><br>' +
+        (diff > 0
+          ? '<span style="color:var(--success); font-weight:700;">▲ Great progress Cadet! Your performance improved by +' + diff + ' marks compared to yesterday.</span>'
+          : diff === 0
+            ? '<span style="color:var(--gold-bright);">● Consistent pace! Complete a paper today to push your Performance Graph higher than yesterday.</span>'
+            : '<span style="color:var(--danger);">▼ Slightly below yesterday. Review your Mistakes Book and push back above ' + yestScore + '!</span>');
+
+      drawBarOrLineCycleChart('performanceGraphCanvas', ['Yesterday', 'Today'], [yestScore, todayScore], '#d4af37', 400);
+      document.getElementById('performanceModal').classList.remove('hidden');
     }
 
     /* =========================================================================
-       11. EXACT ALL-INDIA CADET LEADERBOARD (SCREENSHOT 6 MATCH)
+       12. ALL-INDIA CADET LEADERBOARD & PROFILE INIT
        ========================================================================= */
     function openLeaderboardModal() {
       const userName = appState.cadet.name ? appState.cadet.name + ' (You)' : 'Cadet (You)';
@@ -2534,9 +2253,6 @@
       document.getElementById(id).classList.add('hidden');
     }
 
-    /* =========================================================================
-       12. CADET PROFILE & UI INITIALIZATION
-       ========================================================================= */
     function saveCadetProfile() {
       const name = document.getElementById('cadetNameInput').value.trim();
       const cls = document.getElementById('cadetClassSelect').value;
@@ -2587,3 +2303,4 @@
   </script>
 </body>
 </html>
+
